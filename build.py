@@ -392,15 +392,21 @@ EAGER_PHOTOS = 3  # the photographs of the gallery's first row
 
 
 def photo_nodes(spec, lang):
-    """The first photograph of each product, for image search: what it shows
-    and whose it is."""
+    """The first photograph of each product, for image search: what it shows,
+    whose it is, and where to ask for leave to use it (the page's contact
+    section; all rights are reserved, so that is also the licence's page)."""
+    w = spec["pages"][lang]
+    ask = url(f'{w["path"]}#{w["ids"]["contact"]}')
     return [{"@type": "ImageObject",
              "contentUrl": url(f"{spec['photo_dir']}{product['photos'][0]}-2000.jpg"),
              "name": spec["photo_alt"][lang].format(
                  product_name(spec, product["slug"], lang)),
              "creditText": "YUXA Consultancy",
              "copyrightNotice": "YUXA Consultancy",
-             "creator": {"@id": ORGANISATION}}
+             "creator": {"@type": "Organization", "@id": ORGANISATION,
+                         "name": "YUXA Consultancy"},
+             "license": ask,
+             "acquireLicensePage": ask}
             for product in spec["products"]]
 
 
