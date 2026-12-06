@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <radialGradient id="k-bg" cx="65%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#2a241d"/>
+      <stop offset="55%" stop-color="#1a1e1d"/>
+      <stop offset="100%" stop-color="#131716"/>
+    </radialGradient>
+    <radialGradient id="k-glow-amber" cx="72%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#e0a85a" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#e0a85a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="k-glow-cyan" cx="24%" cy="76%" r="40%">
+      <stop offset="0%" stop-color="#6fcfd2" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#6fcfd2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="k-wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cfa465" stop-opacity=".26"/>
+      <stop offset="55%" stop-color="#e0a85a" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#f2c47c" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="k-cavity" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c4e1c" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#c98d3e" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .grid-minor{stroke:#eaf2ef;stroke-width:.6;opacity:.045}
+    .grid-major{stroke:#eaf2ef;stroke-width:.9;opacity:.09}
+    .station{stroke:#8fa2b2;stroke-width:.9;stroke-dasharray:3 5;opacity:.34}
+    .axis-dash{stroke:#eaf2ef;stroke-width:.9;stroke-dasharray:6 5;opacity:.25}
+    .guide-cyan{fill:none;stroke:#6fcfd2;stroke-width:1.25;stroke-dasharray:4 4;opacity:.68}
+    .egg-big{fill:none;stroke:#e0b02f;stroke-width:1.1;stroke-dasharray:4 4;opacity:.45}
+    .egg-small{fill:none;stroke:#f59acf;stroke-width:1.1;stroke-dasharray:3 4;opacity:.45}
+    .rim-datum{stroke:#50cf89;stroke-width:1.6;opacity:.85}
+    .spoon-fill{fill:url(#k-wood);stroke:#f0c37a;stroke-width:2.1;stroke-linejoin:round}
+    .spoon-cavity{fill:url(#k-cavity);stroke:#d89c4c;stroke-width:1.4;stroke-linejoin:round}
+    .side-cavity{fill:none;stroke:#f59acf;stroke-width:1.5;stroke-dasharray:4 3;opacity:.85}
+    .spine{fill:none;stroke:#f6dab0;stroke-width:1.1;opacity:.65}
+    .h-emerald{fill:#50cf89;stroke:#141817;stroke-width:1.2}
+    .h-emerald-halo{fill:#50cf89;fill-opacity:.18}
+    .h-cyan{fill:#6fcfd2;stroke:#141817;stroke-width:1.2}
+    .h-cyan-halo{fill:#6fcfd2;fill-opacity:.18}
+    .h-gold{fill:#e0b02f;stroke:#141817;stroke-width:1.2}
+    .h-gold-halo{fill:#e0b02f;fill-opacity:.18}
+    .h-rose{fill:#f59acf;stroke:#141817;stroke-width:1.2}
+    .h-rose-halo{fill:#f59acf;fill-opacity:.2}
+    .label{fill:#9fb2be;font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+    .micro{fill:#6fcfd2;font:600 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+    .micro-muted{fill:#9fb2be;font:400 8.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+  </style>
+  <rect width="600" height="400" fill="url(#k-bg)"/>
+  <rect width="600" height="400" fill="url(#k-glow-amber)"/>
+  <rect width="600" height="400" fill="url(#k-glow-cyan)"/>
+  <line class="grid-minor" x1="30" y1="0" x2="30" y2="400"/><line class="grid-minor" x1="60" y1="0" x2="60" y2="400"/><line class="grid-minor" x1="90" y1="0" x2="90" y2="400"/><line class="grid-major" x1="120" y1="0" x2="120" y2="400"/><line class="grid-minor" x1="150" y1="0" x2="150" y2="400"/><line class="grid-minor" x1="180" y1="0" x2="180" y2="400"/><line class="grid-minor" x1="210" y1="0" x2="210" y2="400"/><line class="grid-major" x1="240" y1="0" x2="240" y2="400"/><line class="grid-minor" x1="270" y1="0" x2="270" y2="400"/><line class="grid-minor" x1="300" y1="0" x2="300" y2="400"/><line class="grid-minor" x1="330" y1="0" x2="330" y2="400"/><line class="grid-major" x1="360" y1="0" x2="360" y2="400"/><line class="grid-minor" x1="390" y1="0" x2="390" y2="400"/><line class="grid-minor" x1="420" y1="0" x2="420" y2="400"/><line class="grid-minor" x1="450" y1="0" x2="450" y2="400"/><line class="grid-major" x1="480" y1="0" x2="480" y2="400"/><line class="grid-minor" x1="510" y1="0" x2="510" y2="400"/><line class="grid-minor" x1="540" y1="0" x2="540" y2="400"/><line class="grid-minor" x1="570" y1="0" x2="570" y2="400"/><line class="grid-minor" x1="0" y1="25" x2="600" y2="25"/><line class="grid-minor" x1="0" y1="50" x2="600" y2="50"/><line class="grid-minor" x1="0" y1="75" x2="600" y2="75"/><line class="grid-major" x1="0" y1="100" x2="600" y2="100"/><line class="grid-minor" x1="0" y1="125" x2="600" y2="125"/><line class="grid-minor" x1="0" y1="150" x2="600" y2="150"/><line class="grid-minor" x1="0" y1="175" x2="600" y2="175"/><line class="grid-major" x1="0" y1="200" x2="600" y2="200"/><line class="grid-minor" x1="0" y1="225" x2="600" y2="225"/><line class="grid-minor" x1="0" y1="250" x2="600" y2="250"/><line class="grid-minor" x1="0" y1="275" x2="600" y2="275"/><line class="grid-major" x1="0" y1="300" x2="600" y2="300"/><line class="grid-minor" x1="0" y1="325" x2="600" y2="325"/><line class="grid-minor" x1="0" y1="350" x2="600" y2="350"/><line class="grid-minor" x1="0" y1="375" x2="600" y2="375"/>
+  <line class="station" x1="76" y1="42" x2="76" y2="352"/><text class="label" x="76" y="34" text-anchor="middle">a</text><line class="station" x1="248" y1="42" x2="248" y2="352"/><text class="label" x="248" y="34" text-anchor="middle">h</text><line class="station" x1="316" y1="42" x2="316" y2="352"/><text class="label" x="316" y="34" text-anchor="middle">d1</text><line class="station" x1="434" y1="42" x2="434" y2="352"/><text class="label" x="434" y="34" text-anchor="middle">f1</text><line class="station" x1="528" y1="42" x2="528" y2="352"/><text class="label" x="528" y="34" text-anchor="middle">e</text>
+  <polyline class="guide-cyan" points="76,132 162,92 232,116"/><polyline class="guide-cyan" points="316,123 398,54 528,132"/><line class="axis-dash" x1="56" y1="132" x2="548" y2="132"/>
+  <path class="spoon-fill" d="M76,132 C102,108 174,102 232,116 L256,123 L316,123 C330,74 394,58 456,74 C494,84 516,108 528,132 C516,156 494,180 456,190 C394,206 330,190 316,141 L256,141 L232,148 C174,162 102,156 76,132 Z"/>
+  <path class="spoon-cavity" d="M334,132 C344,92 396,76 448,89 C482,98 502,115 512,132 C502,149 482,166 448,175 C396,188 344,172 334,132 Z"/>
+  <line class="spine" x1="88" y1="132" x2="314" y2="132"/>
+  <ellipse class="egg-big" cx="426" cy="274" rx="102" ry="52" transform="rotate(-4 426 274)"/><ellipse class="egg-small" cx="424" cy="267" rx="86" ry="43" transform="rotate(-4 424 267)"/><line class="rim-datum" x1="306" y1="266" x2="546" y2="266"/>
+  <path class="spoon-fill" d="M76,258 C138,248 202,256 248,266 L316,266 L528,266 C512,298 468,328 416,326 C364,324 334,300 316,282 L248,278 C196,274 134,268 76,264 Z"/>
+  <path class="side-cavity" d="M332,266 C354,296 388,312 426,310 C466,308 496,288 512,266"/>
+  <circle class="h-emerald-halo" cx="76" cy="132" r="8.5"/><circle class="h-emerald" cx="76" cy="132" r="3.8"/><circle class="h-cyan-halo" cx="162" cy="92" r="8.5"/><circle class="h-cyan" cx="162" cy="92" r="3.8"/><circle class="h-gold-halo" cx="232" cy="116" r="8.5"/><circle class="h-gold" cx="232" cy="116" r="3.8"/><circle class="h-gold-halo" cx="316" cy="123" r="8.5"/><circle class="h-gold" cx="316" cy="123" r="3.8"/><circle class="h-cyan-halo" cx="398" cy="54" r="8.5"/><circle class="h-cyan" cx="398" cy="54" r="3.8"/><circle class="h-emerald-halo" cx="528" cy="132" r="8.5"/><circle class="h-emerald" cx="528" cy="132" r="3.8"/><circle class="h-emerald-halo" cx="76" cy="258" r="8.5"/><circle class="h-emerald" cx="76" cy="258" r="3.8"/><circle class="h-gold-halo" cx="248" cy="266" r="8.5"/><circle class="h-gold" cx="248" cy="266" r="3.8"/><circle class="h-rose-halo" cx="316" cy="266" r="8.5"/><circle class="h-rose" cx="316" cy="266" r="3.8"/><circle class="h-cyan-halo" cx="416" cy="326" r="8.5"/><circle class="h-cyan" cx="416" cy="326" r="3.8"/><circle class="h-emerald-halo" cx="528" cy="266" r="8.5"/><circle class="h-emerald" cx="528" cy="266" r="3.8"/>
+  <g transform="translate(58, 304)"><rect x="0" y="0" width="124" height="58" rx="6" fill="#141817" fill-opacity=".75" stroke="#6fcfd2" stroke-opacity=".28" stroke-width="1"/><path d="M18,22 C28,46 96,46 106,22 C96,35 28,35 18,22 Z" fill="#e0a85a" fill-opacity=".28" stroke="#e0a85a" stroke-width="1.5"/><line x1="12" y1="22" x2="112" y2="22" stroke="#50cf89" stroke-width="1" stroke-dasharray="3 3"/><text class="micro" x="62" y="14" text-anchor="middle">D–D</text><text class="micro-muted" x="62" y="51" text-anchor="middle">1:1 MM CAD/CAM</text></g>
+  <text class="micro" x="556" y="378" text-anchor="end">2D / 3D CAD</text>
+</svg>

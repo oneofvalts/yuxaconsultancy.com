@@ -5,7 +5,7 @@ theorem, which his graduation project formalized in Lean.
 Two triangles in perspective from a point have their three pairs of
 corresponding sides meeting on one line, the axis. Writes
 assets/desargues.svg (600 x 400, the aspect ratio of the photographs) in
-the house colours of style.css, with their dark variants:
+the luminous ef-elea-dark spectrum (matching the YouTube banner art):
 
     python3 tools/make_desargues.py
 
@@ -16,15 +16,25 @@ points come out collinear because the theorem says so; figure() checks it.
 from pathlib import Path
 
 WIDTH, HEIGHT = 600, 400
-# Panel, muted, ink and accent of style.css: light, then dark.
-LIGHT = {"bg": "#e3e9d6", "muted": "#676470", "ink": "#221321", "accent": "#00601f"}
-DARK = {"bg": "#303332", "muted": "#969faf", "ink": "#eaf2ef", "accent": "#7fca5a"}
+
+# Luminous ef-elea-dark studio palette (consistent across light & dark page themes).
+BG = "#191d1c"
+GRID = "#eaf2ef"
+MUTED = "#8fa2b2"
+GREEN = "#50cf89"
+GREEN_WARMER = "#7fca5a"
+CYAN = "#6fcfd2"
+GOLD = "#e0b02f"
+ROSE = "#f59acf"
+CORAL = "#ff7a5f"
+LAVENDER = "#cfaaff"
+INK = "#eaf2ef"
 
 # The centre, the first triangle and how far out along each ray the second
 # triangle's vertices lie; chosen so that every point falls well inside.
-CENTRE = (58, 192)
-TRIANGLE = ((222, 277), (115, 253), (223, 197))
-RATIOS = (1.85, 2.58, 1.42)
+CENTRE = (58, 196)
+TRIANGLE = ((218, 282), (118, 250), (226, 194))
+RATIOS = (1.84, 2.52, 1.44)
 
 
 def meet(p, q, r, s):
@@ -58,14 +68,8 @@ def dot(p, cls, r):
     return f'<circle class="{cls}" cx="{num(p[0])}" cy="{num(p[1])}" r="{r}"/>'
 
 
-def rules(colours):
-    return (f".bg{{fill:{colours['bg']}}}.ray,.ext{{stroke:{colours['muted']}}}"
-            f".tri{{stroke:{colours['ink']}}}.pt{{fill:{colours['ink']}}}"
-            f".axis{{stroke:{colours['accent']}}}.hit{{fill:{colours['accent']}}}")
-
-
 def figure(centre, triangle, ratios):
-    """The SVG of the configuration."""
+    """The SVG of the luminous Desargues configuration."""
     first = triangle
     second = tuple(along(centre, v, t) for v, t in zip(first, ratios))
     sides = ((0, 1), (1, 2), (2, 0))
@@ -83,27 +87,94 @@ def figure(centre, triangle, ratios):
         edges = ((0, 0), (0, HEIGHT)), ((WIDTH, 0), (WIDTH, HEIGHT))
     axis = [meet(*ends, *edge) for edge in edges]
 
-    shapes = [f'<rect class="bg" width="{WIDTH}" height="{HEIGHT}"/>', line(*axis, "axis")]
-    # Rays from the centre through each pair of vertices, a little beyond.
-    shapes += [line(centre, along(centre, v, 1.06), "ray") for v in second]
-    # Each pair of corresponding sides, extended from the side to the axis.
+    # Subtle ambient coordinate grid.
+    grid_lines = []
+    for x in range(40, WIDTH, 40):
+        grid_lines.append(f'<line class="grid" x1="{x}" y1="0" x2="{x}" y2="{HEIGHT}"/>')
+    for y in range(40, HEIGHT, 40):
+        grid_lines.append(f'<line class="grid" x1="0" y1="{y}" x2="{WIDTH}" y2="{y}"/>')
+
+    defs = f"""<defs>
+<radialGradient id="g-bg" cx="24%" cy="52%" r="76%">
+  <stop offset="0%" stop-color="#22322c"/>
+  <stop offset="52%" stop-color="#191e1d"/>
+  <stop offset="100%" stop-color="#141817"/>
+</radialGradient>
+<radialGradient id="g-aura-1" cx="76%" cy="22%" r="48%">
+  <stop offset="0%" stop-color="{CYAN}" stop-opacity=".18"/>
+  <stop offset="100%" stop-color="{CYAN}" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="g-aura-2" cx="20%" cy="80%" r="44%">
+  <stop offset="0%" stop-color="{LAVENDER}" stop-opacity=".14"/>
+  <stop offset="100%" stop-color="{LAVENDER}" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="g-axis" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="{GOLD}"/>
+  <stop offset="50%" stop-color="{GREEN_WARMER}"/>
+  <stop offset="100%" stop-color="{CYAN}"/>
+</linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+  <feGaussianBlur stdDeviation="3.2" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>"""
+
+    shapes = [
+        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#g-bg)"/>',
+        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#g-aura-1)"/>',
+        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#g-aura-2)"/>',
+        *grid_lines,
+        # Soft halo under the Desargues axis + crisp luminous axis.
+        f'<line class="axis-glow" x1="{num(axis[0][0])}" y1="{num(axis[0][1])}" '
+        f'x2="{num(axis[1][0])}" y2="{num(axis[1][1])}" filter="url(#glow)"/>',
+        line(*axis, "axis"),
+    ]
+
+    # Perspective rays from the centre through pairs of corresponding vertices.
+    shapes += [line(centre, along(centre, v, 1.15), "ray") for v in second]
+
+    # Corresponding sides extended to meet on the Desargues axis.
     for (i, j), hit in zip(sides, hits):
         for tri in (first, second):
             shapes.append(line(nearer(hit, tri[i], tri[j]), hit, "ext"))
-    for tri in (first, second):
-        points = " ".join(f"{num(x)},{num(y)}" for x, y in tri)
-        shapes.append(f'<polygon class="tri" points="{points}"/>')
-    shapes += [dot(v, "pt", 4) for v in first + second]
-    shapes.append(dot(centre, "pt", 5))
-    shapes += [dot(hit, "hit", 5.5) for hit in hits]
 
-    style = ("line,polygon{fill:none;stroke-linecap:round;stroke-linejoin:round}"
-             ".ray{stroke-width:1.25;opacity:.6}"
-             ".ext{stroke-width:1.25;stroke-dasharray:3 5}"
-             ".tri{stroke-width:2.25}.axis{stroke-width:2.5}"
-             + rules(LIGHT) + "@media (prefers-color-scheme:dark){" + rules(DARK) + "}")
+    # Two perspective triangles in translucent emerald and cyan.
+    pts1 = " ".join(f"{num(x)},{num(y)}" for x, y in first)
+    pts2 = " ".join(f"{num(x)},{num(y)}" for x, y in second)
+    shapes.append(f'<polygon class="tri1" points="{pts1}"/>')
+    shapes.append(f'<polygon class="tri2" points="{pts2}"/>')
+
+    # Vertices of both triangles.
+    shapes += [dot(v, "pt1", 4.2) for v in first]
+    shapes += [dot(v, "pt2", 4.2) for v in second]
+
+    # Perspective centre with luminous ring.
+    shapes.append(dot(centre, "centre-ring", 11))
+    shapes.append(dot(centre, "centre", 5.2))
+
+    # Collinear intersection points on the axis with glow halos.
+    for hit in hits:
+        shapes.append(dot(hit, "hit-ring", 10.5))
+        shapes.append(dot(hit, "hit", 5.2))
+
+    style = (
+        "line,polygon{fill:none;stroke-linecap:round;stroke-linejoin:round}"
+        f".grid{{stroke:{GRID};stroke-width:.7;opacity:.05}}"
+        f".ray{{stroke:{MUTED};stroke-width:1.25;opacity:.48}}"
+        f".ext{{stroke:{LAVENDER};stroke-width:1.35;stroke-dasharray:4 5;opacity:.65}}"
+        f".tri1{{fill:{GREEN};fill-opacity:.14;stroke:{GREEN};stroke-width:2.3}}"
+        f".tri2{{fill:{CYAN};fill-opacity:.14;stroke:{CYAN};stroke-width:2.3}}"
+        f".axis-glow{{stroke:url(#g-axis);stroke-width:5.5;opacity:.45}}"
+        f".axis{{stroke:url(#g-axis);stroke-width:2.6}}"
+        f".pt1{{fill:{INK};stroke:{GREEN};stroke-width:1.6}}"
+        f".pt2{{fill:{INK};stroke:{CYAN};stroke-width:1.6}}"
+        f".centre-ring{{fill:{CORAL};fill-opacity:.16;stroke:{CORAL};stroke-width:1.2;opacity:.85}}"
+        f".centre{{fill:{CORAL}}}"
+        f".hit-ring{{fill:{GOLD};fill-opacity:.18;stroke:{GOLD};stroke-width:1.2;opacity:.85}}"
+        f".hit{{fill:{GOLD}}}"
+    )
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" '
-            f'width="{WIDTH}" height="{HEIGHT}"><style>{style}</style>'
+            f'width="{WIDTH}" height="{HEIGHT}">{defs}<style>{style}</style>'
             + "".join(shapes) + "</svg>\n")
 
 

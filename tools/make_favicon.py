@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Draw the site icon: a white Go Medium "Y" on the accent colour.
+"""Draw the site icon: a white Go Medium "Y" on a luminous emerald-teal badge.
 
 Writes assets/favicon.svg. Needs fontTools and the Go fonts from TeX Live:
 
     python3 tools/make_favicon.py [path/to/Go-Medium.ttf]
 
-The PNG touch icon is rendered from the SVG (see README.md).
+The PNG touch icon is rendered from the SVG with rsvg-convert.
 """
 import sys
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 GO_MEDIUM = "/usr/share/texmf-dist/fonts/truetype/bh/gofonts/Go-Medium.ttf"
-ACCENT = "#00601F"
 SIZE = 64          # viewBox side
 GLYPH_HEIGHT = 40  # cap height of the drawn letter, in viewBox units
 
@@ -26,8 +26,6 @@ def main() -> None:
     name = font.getBestCmap()[ord("Y")]
     glyph = glyph_set[name]
 
-    # Bounding box of the outline, in font units.
-    from fontTools.pens.boundsPen import BoundsPen
     bounds = BoundsPen(glyph_set)
     glyph.draw(bounds)
     x_min, y_min, x_max, y_max = bounds.bounds
@@ -42,8 +40,12 @@ def main() -> None:
 
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}">'
-        f'<rect width="{SIZE}" height="{SIZE}" rx="12" fill="{ACCENT}"/>'
-        f'<path fill="#fff" d="{pen.getCommands()}"/></svg>\n'
+        '<defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">'
+        '<stop offset="0%" stop-color="#0b7a4b"/>'
+        '<stop offset="100%" stop-color="#00523c"/>'
+        '</linearGradient></defs>'
+        f'<rect width="{SIZE}" height="{SIZE}" rx="14" fill="url(#g)"/>'
+        f'<path fill="#f4fbf6" d="{pen.getCommands()}"/></svg>\n'
     )
     out = Path(__file__).resolve().parent.parent / "assets" / "favicon.svg"
     out.write_text(svg)
