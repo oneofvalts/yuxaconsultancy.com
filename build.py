@@ -1190,10 +1190,9 @@ def policy_clauses(sections, tag):
     return f'<div class="policy-clauses">{"".join(items)}</div>'
 
 
-def rhythm_privacy_page():
+def rhythm_policy_page(policy):
     app = C.RITIM_APP
-    policy = C.RITIM_PRIVACY
-    path = app["privacy_path"]
+    path = policy["path"]
     prefix = prefix_of(path)
     tr = C.PAGES["tr"]
     app_path = route_path("ritim", "tr")
@@ -1204,7 +1203,7 @@ def rhythm_privacy_page():
         '<div class="app-hero-title">'
         f'<img class="app-icon-sm" src="{prefix}{app["icon"]}" width="60" height="60" alt="">'
         f'<div><a class="kicker" href="{prefix}{app_path}">Ritim Kaşık</a>'
-        '<h1>Gizlilik Politikası</h1></div></div>',
+        f'<h1>{policy["heading"]}</h1></div></div>',
         '<div class="policy-meta">'
         f'<span>Son güncelleme: {policy["updated"]}</span>'
         f'<code>{app["package_id"]}</code>'
@@ -1218,7 +1217,7 @@ def rhythm_privacy_page():
         canonical=url(path), locale=tr["locale"], body=body, image=app["image"],
         jsonld=[
             organisation(full=False),
-            breadcrumbs("tr", ("Ritim Kaşık", app_path), ("Gizlilik Politikası", path)),
+            breadcrumbs("tr", ("Ritim Kaşık", app_path), (policy["heading"], path)),
         ],
         page_class="page-privacy",
     )
@@ -1405,7 +1404,7 @@ def main() -> None:
         for lang in C.LANGS
     })
     pages[C.KASIK_PRIVACY["path"]] = privacy_page
-    pages[C.RITIM_APP["privacy_path"]] = rhythm_privacy_page
+    pages[C.RITIM_PRIVACY["path"]] = lambda: rhythm_policy_page(C.RITIM_PRIVACY)
 
     old = ROOT / "sitemap.xml"
     known = dict(

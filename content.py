@@ -1965,6 +1965,8 @@ RITIM_APP = {
 
 # Turkish text from the Ritim Kaşık Google Play release package.
 RITIM_PRIVACY = {
+    "path": RITIM_APP["privacy_path"],
+    "heading": "Gizlilik Politikası",
     "title": "Ritim Kaşık – Gizlilik Politikası – YUXA",
     "description": (
         "Ritim Kaşık gizlilik politikası. Mikrofon izni, cihazdaki kayıtlar, "
