@@ -7,6 +7,7 @@ Reads content.py and writes, next to this file:
 - Home pages: index.html, en/, fr/
 - Practice pages: matematik/, en/maths/, fr/maths/; sanat/, en/art/, fr/art/
 - App pages: ritim-kasik/ in each language, konya-kasigi/, en/konya-spoon-studio/, fr/konya-spoon-studio/
+- Terms of service: ritim-kasik/terms/
 - App privacy policies: konya-kasigi/privacy/, ritim-kasik/privacy/
 - Hash-preserving redirects: ahsap/ -> sanat/, en/woodwork/ -> en/art/, fr/bois/ -> fr/art/
 - 404.html, sitemap.xml and robots.txt
@@ -1141,7 +1142,10 @@ def rhythm_body(spec, lang, page, w, prefix):
             f'<p class="section-lead">{t(w["upgrade"])}</p>',
             f'<p class="lead">{t(w["extras"])}</p>',
             f'<p>{t(w["mic"])}</p>',
-            f'<a href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["home_promo"]["privacy_link"])}</a>',
+            '<div class="buttons">'
+            f'<a class="btn" href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["home_promo"]["privacy_link"])}</a>'
+            f'<a class="btn" href="{prefix}{C.RITIM_TERMS["path"]}" hreflang="tr">{t(w["terms_link"])}</a>'
+            '</div>',
         ),
         section(
             ids["contact"], t(w["contact"]),
@@ -1190,7 +1194,7 @@ def policy_clauses(sections, tag):
     return f'<div class="policy-clauses">{"".join(items)}</div>'
 
 
-def rhythm_policy_page(policy):
+def rhythm_policy_page(policy, related):
     app = C.RITIM_APP
     path = policy["path"]
     prefix = prefix_of(path)
@@ -1208,6 +1212,7 @@ def rhythm_policy_page(policy):
         f'<span>Son güncelleme: {policy["updated"]}</span>'
         f'<code>{app["package_id"]}</code>'
         f'<a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div>',
+        f'<a href="{prefix}{related["path"]}">{related["heading"]}</a>',
         policy_clauses(policy["sections"], "h2"),
         '</div></div></main>',
         footer(tr["footer"]),
@@ -1404,7 +1409,8 @@ def main() -> None:
         for lang in C.LANGS
     })
     pages[C.KASIK_PRIVACY["path"]] = privacy_page
-    pages[C.RITIM_PRIVACY["path"]] = lambda: rhythm_policy_page(C.RITIM_PRIVACY)
+    pages[C.RITIM_PRIVACY["path"]] = lambda: rhythm_policy_page(C.RITIM_PRIVACY, C.RITIM_TERMS)
+    pages[C.RITIM_TERMS["path"]] = lambda: rhythm_policy_page(C.RITIM_TERMS, C.RITIM_PRIVACY)
 
     old = ROOT / "sitemap.xml"
     known = dict(

@@ -4,6 +4,7 @@ PAGES holds, in each language, the home page and shared site chrome; TEAM
 lists the people of YUXA; WORK_PAGES holds one page per practice area;
 APP_PAGES holds dedicated product pages (such as Konya Spoon Studio);
 KASIK_PRIVACY and RITIM_PRIVACY hold the app privacy policies.
+RITIM_TERMS holds the Turkish terms for Ritim Kaşık.
 
 Strings may contain inline HTML. French strings are written with ordinary
 spaces; build.py adds the unbreakable spaces French typography wants before
@@ -1860,6 +1861,7 @@ RITIM_APP = {
             ),
             "platform": '<span><span lang="en">Android</span> 8.0 ve üzeri</span>',
             "cover_alt": "Sol ve sağ el için birer çift şimşir kaşık",
+            "terms_link": "Kullanım koşulları",
             "sample": "İki elle Tık-tı-kı",
             "free": "Ücretsiz özellikler",
             "features": [
@@ -1901,6 +1903,7 @@ RITIM_APP = {
             ),
             "platform": "Android 8.0 or later",
             "cover_alt": "Two pairs of boxwood spoons, one for each hand",
+            "terms_link": "Terms of service (Turkish)",
             "sample": "Tık-tı-kı with both hands",
             "free": "Free features",
             "features": [
@@ -1943,6 +1946,7 @@ RITIM_APP = {
             ),
             "platform": "Android 8.0 ou version ultérieure",
             "cover_alt": "Deux paires de cuillères en buis, une pour chaque main",
+            "terms_link": "Conditions d’utilisation (turc)",
             "sample": "Tık-tı-kı à deux mains",
             "free": "Fonctions gratuites",
             "features": [
@@ -2036,6 +2040,122 @@ RITIM_PRIVACY = {
                 (
                     'Gizlilik politikamızla ilgili sorularınız için Google Play mağaza sayfasındaki '
                     'geliştirici iletişim adresinden bize ulaşabilirsiniz.'
+                ),
+            ],
+        ),
+    ],
+}
+
+RITIM_TERMS = {
+    "path": "ritim-kasik/terms/",
+    "heading": "Kullanım Koşulları",
+    "title": "Ritim Kaşık – Kullanım Koşulları – YUXA",
+    "description": (
+        "Ritim Kaşık Android uygulamasının kullanım koşulları. Ücretsiz özellikler, "
+        "Usta satın alımı, geri ödeme, kayıtlar ve müzik kullanım hakları."
+    ),
+    "updated": "18 Aralık 2026",
+    "sections": [
+        (
+            "1. Uygulamanın kapsamı",
+            [
+                (
+                    "Bu koşullar, YUXA Consultancy’nin sunduğu Ritim Kaşık Android "
+                    "uygulamasını kullanırken geçerlidir. Kaşık çalabilir, akordu elle "
+                    "yapabilir, ritim çalışabilir ve hazır ezgilere eşlik edebilirsiniz. "
+                    "Bu özellikler, sahne kaydı ve son kaydınızı dinleme ücretsizdir."
+                ),
+            ],
+        ),
+        (
+            "2. Usta satın alımı ve erişim",
+            [
+                (
+                    "Usta, mikrofonla nota ve tempo analizi yapmanızı, telefonunuzdan "
+                    "parça eklemenizi ve kaydınızı MP3 olarak dışa aktarmanızı sağlar. "
+                    "Google Play, onay ekranında gördüğünüz tutarı bir kez tahsil eder. "
+                    "Abonelik veya otomatik yenileme yoktur."
+                ),
+                (
+                    "Google Play satın alımın tamamlandığını doğruladığında Usta açılır. "
+                    "Ödeme beklemedeyken bu özellikler açılmaz. Uygulamayı yeniden "
+                    "kurduğunuzda satın alımı yaptığınız Google Play hesabını kullanın. "
+                    "Erişim otomatik olarak açılmazsa internete bağlanıp Usta ekranında "
+                    "“Satın alımı geri yükle” seçeneğine dokunun."
+                ),
+            ],
+        ),
+        (
+            "3. Geri ödeme ve tüketici hakları",
+            [
+                (
+                    'Geri ödeme talebinizi bize iletebilir veya '
+                    '<a href="https://support.google.com/googleplay/answer/2479637?hl=tr">'
+                    'Google Play’in geri ödeme sayfasındaki</a> adımları izleyebilirsiniz. '
+                    "Google Play satın alıma bağlı erişimi kaldırırsa uygulama bunu "
+                    "doğruladığında Usta özellikleri kapanır. Ücretsiz özellikleri "
+                    "kullanmaya ve daha önce dışa aktardığınız MP3 dosyalarını paylaşmaya "
+                    "devam edebilirsiniz."
+                ),
+                (
+                    "Bu koşullar, tüketici olarak kanundan doğan haklarınızı ve yetkili "
+                    "mercilere başvurma hakkınızı sınırlamaz."
+                ),
+            ],
+        ),
+        (
+            "4. Kayıtlarınızı saklama",
+            [
+                (
+                    "Uygulama son sahne kaydını cihazınızda geçici olarak tutar. "
+                    "Her yeni kayıt öncekinin yerini alır. Bir kaydı saklamak istiyorsanız "
+                    "yeni bir kayıt başlatmadan önce Usta ile MP3 olarak dışa aktarın. "
+                    "Uygulamayı kaldırmadan veya verilerini silmeden önce saklamak "
+                    "istediğiniz dosyaları uygulama dışında yedekleyin. Satın alımı "
+                    "geri yüklemek silinen kayıtları geri getirmez."
+                ),
+            ],
+        ),
+        (
+            "5. Uygulama ve müzik üzerindeki haklar",
+            [
+                (
+                    "Uygulamayı cihazınızda müzik yapmak ve kayıt almak için "
+                    "kullanabilirsiniz. Bu kullanım izni, uygulamanın kendisini veya "
+                    "içindeki ses örneklerini ayrı dosyalar olarak yeniden dağıtma "
+                    "hakkı vermez. Kanunun izin verdiği kullanımlar saklıdır."
+                ),
+                (
+                    "Kendi icranız üzerindeki haklarınız sizde kalır. Bir parçayı "
+                    "uygulamaya eklemek veya bir ezgiye eşlik etmek, o müziği "
+                    "yayımlama hakkını kendiliğinden vermez. Kaydınızı paylaşmadan "
+                    "önce kullandığınız müzik için gerekli izinlere sahip olduğunuzdan "
+                    "emin olun."
+                ),
+            ],
+        ),
+        (
+            "6. Mikrofon ve diğer müzik hizmetleri",
+            [
+                (
+                    "Mikrofonla analiz için izniniz gerekir. Uygulama nota ve tempoyu "
+                    "tahmin eder. Ortam gürültüsü ve cihazınızın mikrofonu sonucu "
+                    "etkileyebilir. Mikrofon sesi sahne kaydına eklenmez."
+                ),
+                (
+                    "YouTube veya Spotify’ı açtığınızda ilgili hizmetin kullanım "
+                    "koşulları geçerlidir. Usta satın alımı bu hizmetlere abonelik "
+                    "veya bu hizmetlerdeki müziği kaydetme izni sağlamaz."
+                ),
+            ],
+        ),
+        (
+            "7. İletişim",
+            [
+                (
+                    "Bu koşullar, satın alım veya kayıtlarınızla ilgili sorularınız için "
+                    f'<a href="mailto:{EMAIL}">{EMAIL}</a> adresinden bize yazabilirsiniz. '
+                    "Ödeme desteği isterken kart bilgilerinizi veya şifrenizi göndermeyin."
                 ),
             ],
         ),
