@@ -966,7 +966,7 @@ section h2 {
 }
 
 /* ==========================================================================
-   Home — Konya Spoon Studio Spotlight Card
+   Home — Android apps
    ========================================================================== */
 
 .app-spotlight {
@@ -1066,6 +1066,50 @@ section h2 {
   aspect-ratio: 3 / 2;
   object-fit: cover;
   transition: transform 0.5s ease;
+}
+
+.app-spotlight + .app-spotlight {
+  margin-top: 2rem;
+}
+
+.app-spotlight-ritim .app-spotlight-visual img {
+  aspect-ratio: auto;
+}
+
+/* Ritim Kaşık */
+.rhythm-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.rhythm-sample {
+  margin: 0;
+  overflow: hidden;
+  color-scheme: dark;
+  color: #ffdfa6;
+  background: #190f0b;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.rhythm-sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rhythm-sample figcaption {
+  margin: 1rem 0 0.5rem;
+  font-weight: 500;
+}
+
+.rhythm-sample audio {
+  display: block;
+  width: calc(100% - 2.5rem);
+  margin: 0 auto 1.25rem;
 }
 
 .app-spotlight:hover .app-spotlight-visual img {
@@ -2171,6 +2215,7 @@ footer.site .social .ico {
 
 @media (max-width: 60rem) {
   .panels,
+  .rhythm-intro,
   .app-spotlight,
   .yt-stage,
   .contact-card,
@@ -2207,6 +2252,43 @@ footer.site .social .ico {
   }
 }
 
+@media (max-width: 56rem) {
+  header.site .wrap {
+    gap: 0.6rem 0.9rem;
+  }
+
+  nav.sections {
+    order: 3;
+    width: 100%;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  nav.sections a {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  :root {
+    --header-offset: 7.25rem;
+  }
+
+  section, .product {
+    scroll-margin-top: var(--header-offset);
+  }
+
+  .shelf {
+    top: var(--header-offset);
+  }
+}
+
+@media (max-width: 35rem) {
+  :root {
+    --header-offset: 9.75rem;
+  }
+}
+
 @media (max-width: 52rem) {
   .shelf-and-products {
     display: block;
@@ -2214,7 +2296,6 @@ footer.site .social .ico {
 
   .shelf {
     position: sticky;
-    top: 4rem;
     z-index: 20;
     display: flex;
     gap: 1.25rem;
@@ -2267,7 +2348,7 @@ footer.site .social .ico {
   }
 
   .product {
-    scroll-margin-top: 12rem;
+    scroll-margin-top: calc(var(--header-offset) + 8rem);
   }
 }
 
@@ -2289,19 +2370,8 @@ footer.site .social .ico {
     padding: 3rem 0;
   }
 
-  header.site .wrap {
-    gap: 0.6rem 0.9rem;
-  }
-
-  nav.sections {
-    order: 3;
-    width: 100%;
-    padding-top: 0.35rem;
-    border-top: 1px solid var(--line);
-  }
-
-  nav.sections a {
-    padding: 0.35rem 0.65rem;
+  .rhythm-intro .btn {
+    padding-inline: 0.85rem;
     font-size: 0.9rem;
   }
 

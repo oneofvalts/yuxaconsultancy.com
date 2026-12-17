@@ -6,7 +6,7 @@
 Reads content.py and writes, next to this file:
 - Home pages: index.html, en/, fr/
 - Practice pages: matematik/, en/maths/, fr/maths/; sanat/, en/art/, fr/art/
-- App pages: konya-kasigi/, en/konya-spoon-studio/, fr/konya-spoon-studio/
+- App pages: ritim-kasik/ in each language, konya-kasigi/, en/konya-spoon-studio/, fr/konya-spoon-studio/
 - Bilingual app privacy policy: konya-kasigi/privacy/
 - Hash-preserving redirects: ahsap/ -> sanat/, en/woodwork/ -> en/art/, fr/bois/ -> fr/art/
 - 404.html, sitemap.xml and robots.txt
@@ -633,24 +633,28 @@ def app_spotlight(spec, lang, prefix):
     w = spec["pages"][lang]
     promo = w["home_promo"]
     app_href = f"{prefix}{w['path']}"
-    privacy_href = f"{prefix}{spec['privacy_path']}{w['privacy_anchor']}"
+    privacy_link = ""
+    if "privacy_path" in spec:
+        privacy_href = f"{prefix}{spec['privacy_path']}{w['privacy_anchor']}"
+        privacy_link = (
+            f'<a class="btn" href="{privacy_href}"><span>{t(promo["privacy_link"])}</span>{ICONS["chevron"]}</a>'
+        )
     promo_chips = "".join(f'<span class="chip">{t(c)}</span>' for c in promo["chips"])
     return (
-        '<article class="app-spotlight" data-spotlight data-reveal>'
+        f'<article class="app-spotlight app-spotlight-{spec["key"]}" data-spotlight data-reveal>'
         '<div class="app-spotlight-copy">'
         '<div class="app-spotlight-head">'
         f'<img class="app-icon-sm" src="{prefix}{spec["icon"]}" width="56" height="56" alt="" decoding="async">'
         f'<div><p class="kicker kicker-amber">{t(promo["kicker"])}</p>'
-        f'<h2><a href="{app_href}">{t(promo["title"])}</a></h2></div>'
+        f'<h2><a href="{app_href}">{t(w["heading"])}</a></h2></div>'
         "</div>"
         f'<p class="app-spotlight-sub">{t(promo["subtitle"])}</p>'
         f'<p>{t(promo["text"])}</p>'
         f'<div class="chips">{promo_chips}</div>'
         '<div class="buttons">'
         f'<a class="btn primary" href="{app_href}"><span>{t(promo["cta"])}</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="{privacy_href}"><span>{t(promo["privacy_link"])}</span>{ICONS["chevron"]}</a>'
-        "</div></div>"
-        f'<a class="app-spotlight-visual" href="{app_href}" aria-label="{esc(t(promo["title"]))}">'
+        f'{privacy_link}</div></div>'
+        f'<a class="app-spotlight-visual" href="{app_href}" aria-label="{esc(t(w["heading"]))}">'
         f'{cover_img(spec["cover"], w["cover_alt"], prefix)}'
         "</a></article>"
     )
@@ -1106,12 +1110,55 @@ def studio_body(spec, lang, page, w, prefix):
     ])
 
 
+def rhythm_body(spec, lang, page, w, prefix):
+    t = lambda s: typo(lang, s)  # noqa: E731
+    ids = w["ids"]
+    features = "".join(
+        '<article class="export-card" data-spotlight data-reveal>'
+        f'<h3>{t(title)}</h3><p>{t(text)}</p></article>'
+        for title, text in w["features"]
+    )
+    return "\n".join([
+        header(lang=lang, prefix=prefix, current=spec["key"]),
+        '<main id="main">',
+        '<div class="hero hero-amber"><div class="hero-aurora" aria-hidden="true"></div>'
+        '<div class="wrap rhythm-intro"><div>'
+        f'<p class="kicker kicker-amber">{t(w["platform"])}</p>'
+        f'<h1>{t(w["heading"])}</h1>'
+        f'<p class="lead">{t(w["lead"])}</p>'
+        '<div class="buttons">'
+        f'<a class="btn primary" href="#{ids["features"]}"><span>{t(w["free"])}</span>{ICONS["chevron"]}</a>'
+        f'<a class="btn" href="#usta"><span>{t(w["usta"])}</span></a>'
+        '</div></div>'
+        '<figure class="rhythm-sample">'
+        f'{cover_img(spec["cover"], w["cover_alt"], prefix, eager=True)}'
+        f'<figcaption id="sample">{t(w["sample"])}</figcaption>'
+        f'<audio controls preload="metadata" aria-labelledby="sample" src="{prefix}{spec["audio"]}"></audio>'
+        '</figure></div></div>',
+        section(ids["features"], t(w["free"]), f'<div class="exports-grid">{features}</div>'),
+        section(
+            "usta", t(w["usta"]),
+            f'<p class="section-lead">{t(w["upgrade"])}</p>',
+            f'<p class="lead">{t(w["extras"])}</p>',
+            f'<p>{t(w["mic"])}</p>',
+        ),
+        section(
+            ids["contact"], t(w["contact"]),
+            contact_buttons(page, email_label=C.EMAIL, subject=w["heading"], booking=False),
+            cls="band-contact",
+        ),
+        "</main>",
+        footer(t(page["footer"])),
+    ])
+
+
 def app_page(key, lang):
     spec = C.APP_PAGES[key]
     page = C.PAGES[lang]
     w = spec["pages"][lang]
     prefix = prefix_of(w["path"])
-    body = studio_body(spec, lang, page, w, prefix)
+    render_body = {"ritim": rhythm_body, "kasik": studio_body}[key]
+    body = render_body(spec, lang, page, w, prefix)
     app_ld = app_node(spec, lang)
     jsonld = [
         app_ld,

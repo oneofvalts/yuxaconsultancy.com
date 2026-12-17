@@ -57,7 +57,7 @@ PAGES = {
         "description": (
             "Abdullah Uyu ile matematik ve bilgisayar eğitimi, Lean 4 biçimselleştirme "
             "ve yapay zekâ destekli bütünlüklü çözümler; Durmuş Uyu’dan el oyması sanat "
-            "eserleri ve atölyeler; Konya Kaşığı Atölyesi Android uygulaması."
+            "eserleri ve atölyeler; Konya Kaşığı Atölyesi ve Ritim Kaşık Android uygulamaları."
         ),
         "skip": "İçeriğe geç",
         "home": "Ana sayfa",
@@ -70,6 +70,7 @@ PAGES = {
             ("maths", "Matematik"),
             ("art", "Sanat"),
             ("kasik", "Konya Kaşığı"),
+            ("ritim", "Ritim Kaşık"),
             ("contact", "İletişim"),
         ],
         "hero": {
@@ -108,7 +109,7 @@ PAGES = {
         "description": (
             "Mathematics and computing tuition, Lean 4 formalization, and end-to-end "
             "AI and research solutions with Abdullah Uyu; handcrafted art and workshops "
-            "with Durmuş Uyu; Konya Spoon Studio for Android."
+            "with Durmuş Uyu; Konya Spoon Studio and Ritim Kaşık for Android."
         ),
         "skip": "Skip to content",
         "home": "Home",
@@ -121,6 +122,7 @@ PAGES = {
             ("maths", "Maths"),
             ("art", "Art"),
             ("kasik", "Konya Spoon Studio"),
+            ("ritim", "Ritim Kaşık"),
             ("contact", "Contact"),
         ],
         "hero": {
@@ -159,7 +161,7 @@ PAGES = {
         "description": (
             "Cours de mathématiques et d’informatique, formalisation en Lean 4 et "
             "solutions complètes en IA et recherche avec Abdullah Uyu ; art artisanal "
-            "et ateliers avec Durmuş Uyu ; application Android Konya Spoon Studio."
+            "et ateliers avec Durmuş Uyu ; applications Android Konya Spoon Studio et Ritim Kaşık."
         ),
         "skip": "Aller au contenu",
         "home": "Accueil",
@@ -172,6 +174,7 @@ PAGES = {
             ("maths", "Maths"),
             ("art", "Art"),
             ("kasik", "Konya Spoon Studio"),
+            ("ritim", "Ritim Kaşık"),
             ("contact", "Contact"),
         ],
         "hero": {
@@ -1128,7 +1131,6 @@ KASIK_APP = {
                     "privacy": "gizlilik", "contact": "iletisim"},
             "home_promo": {
                 "kicker": "Android Uygulaması / Geliştirme Aşamasında",
-                "title": "Konya Kaşığı Atölyesi",
                 "subtitle": "Geleneksel Konya ahşap kaşıkları için parametrik 3B CAD/CAM atölyesi.",
                 "text": (
                     "Ahşap oyma ustaları, kaşık yapımcıları ve CNC üreticileri için "
@@ -1307,7 +1309,6 @@ KASIK_APP = {
                     "privacy": "privacy", "contact": "contact"},
             "home_promo": {
                 "kicker": "Android App / In Development",
-                "title": "Konya Spoon Studio",
                 "subtitle": "Parametric 3D CAD/CAM studio for traditional Anatolian Konya wooden spoons.",
                 "text": (
                     "A standalone, completely offline native Android application we are "
@@ -1486,7 +1487,6 @@ KASIK_APP = {
                     "privacy": "confidentialite", "contact": "contact"},
             "home_promo": {
                 "kicker": "Application Android / En développement",
-                "title": "Konya Spoon Studio",
                 "subtitle": "Atelier CAO/FAO 3D paramétrique pour cuillères traditionnelles de Konya.",
                 "text": (
                     "Une application Android autonome et 100 % hors ligne conçue pour "
@@ -1825,5 +1825,139 @@ KASIK_PRIVACY = {
     },
 }
 
+RITIM_APP = {
+    "key": "ritim",
+    "languages": ["tr"],
+    "schema": {"applicationCategory": "MultimediaApplication"},
+    "package_id": "com.ritimkasik.app",
+    "icon": "assets/ritim-kasik/icon.jpg",
+    "cover": "assets/ritim-kasik/spoons.jpg",
+    "image": "assets/ritim-kasik/preview.jpg",
+    "audio": "assets/ritim-kasik/tik-ti-ki.mp3",
+    "pages": {
+        "tr": {
+            "path": "ritim-kasik/",
+            "ids": {"features": "ucretsiz", "contact": "iletisim"},
+            "title": "Ritim Kaşık – Android telefonunuzda kaşık çalın – YUXA",
+            "description": (
+                "Ritim Kaşık ile telefonunuzda şimşir kaşık çalın. Örnek ritimleri "
+                "yavaşlatın, hazır ezgilere eşlik edin ve çaldıklarınızı dinleyin."
+            ),
+            "heading": "Ritim Kaşık",
+            "home_promo": {
+                "kicker": "Android uygulaması",
+                "subtitle": "Telefonunuzda iki elle şimşir kaşık çalın.",
+                "text": "Örnek ritimleri yavaşlatıp çalışın. Hazır ezgilerden birini seçin, kaşıkla eşlik edin ve kaydınızı dinleyin.",
+                "chips": ["İki elle çalma", "Akort", "Kayıt"],
+                "cta": "Ritim Kaşık’ı tanıyın",
+            },
+            "lead": (
+                "Ekranın soluna ve sağına dokunarak iki elinizle ritim tutun. "
+                "Parmağınızı kaydırdığınızda kaşık saplarının birbirine sürtünmesini "
+                "duyarsınız. Sesleri gerçek şimşir kaşıklarla kaydettik."
+            ),
+            "platform": '<span><span lang="en">Android</span> 8.0 ve üzeri</span>',
+            "cover_alt": "Sol ve sağ el için birer çift şimşir kaşık",
+            "sample": "İki elle Tık-tı-kı",
+            "free": "Ücretsiz özellikler",
+            "features": [
+                ("Ritmi çalışın", "Önce tek elle deneyin. Örnek ritmi yavaşlatıp ekrandaki vuruşları izleyin, sonra diğer elinizi de katın."),
+                ("Kaşıkları akort edin", "Sol ve sağ el için ayrı ayrı nota seçin. İnce ayarla her iki sesi de çaldığınız ezgiye uydurun."),
+                ("Kendinizi dinleyin", "Hazır bir ezgiye eşlik ederken kayda girin. Son kaydınızı tekrar dinleyebilirsiniz. Yeni kayıt öncekinin yerini alır."),
+            ],
+            "usta": "Ritim Kaşık Usta",
+            "upgrade": "Usta’yı Google Play üzerinden tek ödemeyle açabilirsiniz. Abonelik gerekmez.",
+            "extras": (
+                "Uygulama, mikrofonla dinlediği müziğin notasını ve temposunu tahmin eder. "
+                "Telefonunuzdan bir parça seçip üzerine çalabilir ve kaydınızı "
+                "192 kbps stereo MP3 olarak saklayabilirsiniz."
+            ),
+            "mic": "Mikrofon sesi telefonunuzda işlenir ve kayda eklenmez.",
+            "contact": "Ritim Kaşık hakkında bize yazın",
+        },
+        "en": {
+            "path": "en/ritim-kasik/",
+            "ids": {"features": "free", "contact": "contact"},
+            "title": "Ritim Kaşık – Play Turkish wooden spoons on Android – YUXA",
+            "description": (
+                "Play Turkish boxwood spoons on your phone with Ritim Kaşık. "
+                "Slow down practice rhythms, play along to a tune and listen back."
+            ),
+            "heading": "Ritim Kaşık",
+            "home_promo": {
+                "kicker": "Android app",
+                "subtitle": "Play Turkish boxwood spoons with both hands on your phone.",
+                "text": "Slow down a rhythm to practise it. Choose a backing track, play along and listen back to your recording.",
+                "chips": ["Two-handed playing", "Tuning", "Recording"],
+                "cta": "Explore Ritim Kaşık",
+            },
+            "lead": (
+                "Tap the left and right sides of the screen to play a pair of spoons "
+                "in each hand. Slide a finger to hear the handles rub together. "
+                "We recorded the sounds with real boxwood spoons."
+            ),
+            "platform": "Android 8.0 or later",
+            "cover_alt": "Two pairs of boxwood spoons, one for each hand",
+            "sample": "Tık-tı-kı with both hands",
+            "free": "Free features",
+            "features": [
+                ("Practise the rhythm", "Start with one hand. Slow down a practice rhythm and follow the beats on screen before bringing in your other hand."),
+                ("Tune the spoons", "Choose a different note for each hand. Fine-tune both pitches to match the melody."),
+                ("Listen back", "Record yourself playing along to a backing track. You can replay your latest take until you make another recording."),
+            ],
+            "usta": "Ritim Kaşık Usta",
+            "upgrade": "Unlock Usta with a single purchase on Google Play. No subscription is required.",
+            "extras": (
+                "Use the microphone to identify notes and estimate the tempo of music "
+                "around you. Play along to a track from your phone and save your "
+                "recording as a 192 kbps stereo MP3."
+            ),
+            "mic": "Microphone audio is processed on your phone and left out of the recording.",
+            "contact": "Get in touch about Ritim Kaşık",
+        },
+        "fr": {
+            "path": "fr/ritim-kasik/",
+            "ids": {"features": "gratuit", "contact": "contact"},
+            "title": "Ritim Kaşık – Jouez des cuillères turques sur Android – YUXA",
+            "description": (
+                "Jouez des cuillères en buis sur votre téléphone avec Ritim Kaşık. "
+                "Ralentissez les rythmes, accompagnez une mélodie et réécoutez votre jeu."
+            ),
+            "heading": "Ritim Kaşık",
+            "home_promo": {
+                "kicker": "Application Android",
+                "subtitle": "Jouez des cuillères turques en buis à deux mains sur votre téléphone.",
+                "text": "Ralentissez un rythme pour vous entraîner. Choisissez une mélodie, accompagnez-la et réécoutez votre enregistrement.",
+                "chips": ["Jeu à deux mains", "Accordage", "Enregistrement"],
+                "cta": "Découvrir Ritim Kaşık",
+            },
+            "lead": (
+                "Touchez les côtés gauche et droit de l’écran pour jouer avec une paire "
+                "de cuillères dans chaque main. Faites glisser le doigt pour entendre "
+                "les manches frotter l’un contre l’autre. Nous avons enregistré les sons "
+                "avec de véritables cuillères en buis."
+            ),
+            "platform": "Android 8.0 ou version ultérieure",
+            "cover_alt": "Deux paires de cuillères en buis, une pour chaque main",
+            "sample": "Tık-tı-kı à deux mains",
+            "free": "Fonctions gratuites",
+            "features": [
+                ("Travailler le rythme", "Commencez d’une main. Ralentissez le rythme et suivez les frappes à l’écran avant de faire intervenir l’autre main."),
+                ("Accorder les cuillères", "Choisissez une note pour chaque main. Ajustez ensuite la hauteur des deux sons pour les accorder à la mélodie."),
+                ("Réécouter votre jeu", "Enregistrez-vous en accompagnant l’une des mélodies proposées. Vous pouvez réécouter la dernière prise jusqu’à ce que la suivante la remplace."),
+            ],
+            "usta": "Ritim Kaşık Usta",
+            "upgrade": "Un achat unique sur Google Play débloque Usta, sans abonnement.",
+            "extras": (
+                "Utilisez le micro pour repérer les notes et estimer le tempo de la "
+                "musique que vous entendez. Accompagnez un morceau de votre téléphone "
+                "et enregistrez le résultat en MP3 stéréo à 192 kbps."
+            ),
+            "mic": "Le son du micro est traité sur votre téléphone et ne figure pas dans l’enregistrement.",
+            "contact": "Écrivez-nous à propos de Ritim Kaşık",
+        },
+    },
+}
+
 WORK_PAGES = {"maths": MATHS, "art": ART}
-APP_PAGES = {"kasik": KASIK_APP}
+APP_PAGES = {"ritim": RITIM_APP, "kasik": KASIK_APP}
