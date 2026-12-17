@@ -597,13 +597,12 @@ def app_node(spec, lang):
         "@type": "SoftwareApplication",
         "@id": url(spec["pages"]["tr"]["path"]) + "#app",
         "name": w["heading"],
-        "alternateName": ["Konya Spoon Studio", "Konya Kaşığı Atölyesi"],
-        "applicationCategory": "DesignApplication",
+        **spec["schema"],
         "operatingSystem": "Android",
         "identifier": spec["package_id"],
         "description": w["description"],
         "url": url(w["path"]),
-        "inLanguage": ["tr", "en"],
+        "inLanguage": spec["languages"],
         "publisher": {"@id": ORGANISATION},
     }
 
@@ -627,6 +626,34 @@ def route_alternates(key):
         *((code, url(route_path(key, code))) for code in C.LANGS),
         ("x-default", url(route_path(key, "tr"))),
     ]
+
+
+def app_spotlight(spec, lang, prefix):
+    t = lambda s: typo(lang, s)  # noqa: E731
+    w = spec["pages"][lang]
+    promo = w["home_promo"]
+    app_href = f"{prefix}{w['path']}"
+    privacy_href = f"{prefix}{spec['privacy_path']}{w['privacy_anchor']}"
+    promo_chips = "".join(f'<span class="chip">{t(c)}</span>' for c in promo["chips"])
+    return (
+        '<article class="app-spotlight" data-spotlight data-reveal>'
+        '<div class="app-spotlight-copy">'
+        '<div class="app-spotlight-head">'
+        f'<img class="app-icon-sm" src="{prefix}{spec["icon"]}" width="56" height="56" alt="" decoding="async">'
+        f'<div><p class="kicker kicker-amber">{t(promo["kicker"])}</p>'
+        f'<h2><a href="{app_href}">{t(promo["title"])}</a></h2></div>'
+        "</div>"
+        f'<p class="app-spotlight-sub">{t(promo["subtitle"])}</p>'
+        f'<p>{t(promo["text"])}</p>'
+        f'<div class="chips">{promo_chips}</div>'
+        '<div class="buttons">'
+        f'<a class="btn primary" href="{app_href}"><span>{t(promo["cta"])}</span>{ICONS["chevron"]}</a>'
+        f'<a class="btn" href="{privacy_href}"><span>{t(promo["privacy_link"])}</span>{ICONS["chevron"]}</a>'
+        "</div></div>"
+        f'<a class="app-spotlight-visual" href="{app_href}" aria-label="{esc(t(promo["title"]))}">'
+        f'{cover_img(spec["cover"], w["cover_alt"], prefix)}'
+        "</a></article>"
+    )
 
 
 def home_page(lang):
@@ -657,33 +684,7 @@ def home_page(lang):
             "</div></article>"
         )
 
-    # Konya Spoon Studio flagship showcase card.
-    kasik = C.KASIK_APP
-    kp = kasik["pages"][lang]
-    promo = kp["home_promo"]
-    kasik_href = f"{prefix}{kp['path']}"
-    privacy_href = f"{prefix}{kasik['privacy_path']}{kp['privacy_anchor']}"
-    promo_chips = "".join(f'<span class="chip">{t(c)}</span>' for c in promo["chips"])
-    app_band = (
-        '<article class="app-spotlight" data-spotlight data-reveal>'
-        '<div class="app-spotlight-copy">'
-        '<div class="app-spotlight-head">'
-        f'<img class="app-icon-sm" src="{prefix}{kasik["icon"]}" width="56" height="56" alt="" decoding="async">'
-        f'<div><p class="kicker kicker-amber">{t(promo["kicker"])}</p>'
-        f'<h2><a href="{kasik_href}">{t(promo["title"])}</a></h2></div>'
-        "</div>"
-        f'<p class="app-spotlight-sub">{t(promo["subtitle"])}</p>'
-        f'<p>{t(promo["text"])}</p>'
-        f'<div class="chips">{promo_chips}</div>'
-        '<div class="buttons">'
-        f'<a class="btn primary" href="{kasik_href}"><span>{t(promo["cta"])}</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="{privacy_href}"><span>{t(promo["privacy_link"])}</span>{ICONS["chevron"]}</a>'
-        "</div></div>"
-        f'<a class="app-spotlight-visual" href="{kasik_href}" aria-label="{esc(t(promo["title"]))}">'
-        f'{cover_img(kasik["cover"], kp["cover_alt"], prefix)}'
-        "</a></article>"
-    )
-
+    app_band = "".join(app_spotlight(app, lang, prefix) for app in C.APP_PAGES.values())
     upcoming = "".join(
         f'<p><span class="label">{t(page["upcoming_label"])}</span> '
         f'<strong>{t(event["title"])}</strong> {t(event["text"])} '
@@ -739,7 +740,7 @@ def home_page(lang):
         website(),
         organisation(),
         *(person_node(m, lang) for m in C.TEAM),
-        app_node(C.KASIK_APP, lang),
+        *(app_node(app, lang) for app in C.APP_PAGES.values()),
     ]
     return document(
         lang=lang,
@@ -989,13 +990,9 @@ def work_page(key, lang):
     )
 
 
-def app_page(key, lang):
-    """Dedicated showcase page for Konya Spoon Studio (Konya Kaşığı Atölyesi)."""
-    spec = C.APP_PAGES[key]
-    page = C.PAGES[lang]
-    w = spec["pages"][lang]
+def studio_body(spec, lang, page, w, prefix):
+    key = spec["key"]
     t = lambda s: typo(lang, s)  # noqa: E731
-    prefix = prefix_of(w["path"])
     ids = w["ids"]
     privacy_href = f"{prefix}{spec['privacy_path']}{w['privacy_anchor']}"
 
@@ -1071,7 +1068,7 @@ def app_page(key, lang):
         "</div></div>"
     )
 
-    body = "\n".join([
+    return "\n".join([
         header(lang=lang, prefix=prefix, current=key),
         '<main id="main">',
         f'<div class="hero {spec["ornament"]} hero-amber"><div class="hero-aurora" aria-hidden="true"></div>'
@@ -1108,6 +1105,13 @@ def app_page(key, lang):
         footer(t(page["footer"])),
     ])
 
+
+def app_page(key, lang):
+    spec = C.APP_PAGES[key]
+    page = C.PAGES[lang]
+    w = spec["pages"][lang]
+    prefix = prefix_of(w["path"])
+    body = studio_body(spec, lang, page, w, prefix)
     app_ld = app_node(spec, lang)
     jsonld = [
         app_ld,

@@ -1102,6 +1102,11 @@ ART = {
 # Konya Spoon Studio (Konya Kaşığı Atölyesi) — Paid Android CAD/CAM application.
 KASIK_APP = {
     "key": "kasik",
+    "languages": ["tr", "en"],
+    "schema": {
+        "alternateName": ["Konya Spoon Studio", "Konya Kaşığı Atölyesi"],
+        "applicationCategory": "DesignApplication",
+    },
     "package_id": "com.goofysalamander.kasik",
     "icon": "assets/kasik-icon.svg",
     "cover": "assets/kasik-cover.svg",
