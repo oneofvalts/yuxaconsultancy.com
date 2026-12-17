@@ -3,7 +3,7 @@
 PAGES holds, in each language, the home page and shared site chrome; TEAM
 lists the people of YUXA; WORK_PAGES holds one page per practice area;
 APP_PAGES holds dedicated product pages (such as Konya Spoon Studio);
-PRIVACY_POLICY holds the authoritative bilingual policy for the app.
+KASIK_PRIVACY and RITIM_PRIVACY hold the app privacy policies.
 
 Strings may contain inline HTML. French strings are written with ordinary
 spaces; build.py adds the unbreakable spaces French typography wants before
@@ -1833,6 +1833,7 @@ RITIM_APP = {
     "icon": "assets/ritim-kasik/icon.jpg",
     "cover": "assets/ritim-kasik/spoons.jpg",
     "image": "assets/ritim-kasik/preview.jpg",
+    "privacy_path": "ritim-kasik/privacy/",
     "audio": "assets/ritim-kasik/tik-ti-ki.mp3",
     "pages": {
         "tr": {
@@ -1850,6 +1851,7 @@ RITIM_APP = {
                 "text": "Örnek ritimleri yavaşlatıp çalışın. Hazır ezgilerden birini seçin, kaşıkla eşlik edin ve kaydınızı dinleyin.",
                 "chips": ["İki elle çalma", "Akort", "Kayıt"],
                 "cta": "Ritim Kaşık’ı tanıyın",
+                "privacy_link": "Gizlilik politikası",
             },
             "lead": (
                 "Ekranın soluna ve sağına dokunarak iki elinizle ritim tutun. "
@@ -1890,6 +1892,7 @@ RITIM_APP = {
                 "text": "Slow down a rhythm to practise it. Choose a backing track, play along and listen back to your recording.",
                 "chips": ["Two-handed playing", "Tuning", "Recording"],
                 "cta": "Explore Ritim Kaşık",
+                "privacy_link": "Privacy policy (Türkçe)",
             },
             "lead": (
                 "Tap the left and right sides of the screen to play a pair of spoons "
@@ -1930,6 +1933,7 @@ RITIM_APP = {
                 "text": "Ralentissez un rythme pour vous entraîner. Choisissez une mélodie, accompagnez-la et réécoutez votre enregistrement.",
                 "chips": ["Jeu à deux mains", "Accordage", "Enregistrement"],
                 "cta": "Découvrir Ritim Kaşık",
+                "privacy_link": "Politique de confidentialité (turc)",
             },
             "lead": (
                 "Touchez les côtés gauche et droit de l’écran pour jouer avec une paire "
@@ -1957,6 +1961,83 @@ RITIM_APP = {
             "contact": "Écrivez-nous à propos de Ritim Kaşık",
         },
     },
+}
+
+# Turkish text from the Ritim Kaşık Google Play release package.
+RITIM_PRIVACY = {
+    "title": "Ritim Kaşık – Gizlilik Politikası – YUXA",
+    "description": (
+        "Ritim Kaşık gizlilik politikası. Mikrofon izni, cihazdaki kayıtlar, "
+        "Google Play üzerinden Usta satın alımı ve müzik hizmetleri."
+    ),
+    "updated": "Aralık 2026",
+    "sections": [
+        (
+            "1. Cihazda kullanılan bilgiler",
+            [
+                (
+                    'Ritim Kaşık’ta kaşık çalmak, ritim çalışmak ve hazır ezgilere eşlik etmek için '
+                    'internet bağlantısı gerekmez. Akort ve sahne tercihlerinizi cihazınızda '
+                    'saklarız.'
+                ),
+                (
+                    'Usta ile mikrofon analizini başlattığınızda mikrofon izni isteriz. Ses, nota '
+                    've tempo tahmini için cihazınızda işlenir. Mikrofon sesini kayda eklemeyiz '
+                    'veya geliştiriciye göndermeyiz. İzni Android ayarlarından kaldırabilirsiniz.'
+                ),
+                (
+                    'Telefondan seçtiğiniz parçayı cihazınızda çözümleriz. Sahne kaydı, kaşık '
+                    'seslerini ve varsa çalan altyapıyı içerir. Son kayıt uygulamanın geçici '
+                    'depolama alanında tutulur. Yeni kayıt öncekinin yerini alır.'
+                ),
+                (
+                    'MP3 dışa aktarımında dosya uygulamaya ve desteklenen cihazlarda Müzik '
+                    'klasörüne kaydedilir. Uygulama içindeki kopyayı stüdyodan, ortak klasördekini '
+                    'dosya yöneticinizden silebilirsiniz. Paylaşmayı seçerseniz dosya seçtiğiniz '
+                    'uygulamaya aktarılır.'
+                ),
+            ],
+        ),
+        (
+            "2. Google Play ve Usta satın alımı",
+            [
+                (
+                    'Google Play, Usta için tek seferlik ödemeyi işler. Uygulama kart bilgilerinizi '
+                    'almaz. Fiyatı göstermek, tamamlanan işlemi onaylamak ve satın alımı geri '
+                    'yüklemek için Google Play ile iletişim kurar. Ürün, işlem kimliği ve satın '
+                    'alma durumu bu kontrollerde kullanılır. Uygulama, çevrimdışı kullanım için '
+                    'cihazınızda Usta erişiminin onaylandığını belirten bir işaret tutar. Uygulama '
+                    'verilerini temizlemek bu işareti kaldırır. Aynı Google Play hesabıyla erişimi '
+                    'geri yükleyebilirsiniz. Google hizmetleri hakkında bilgi için <a '
+                    'href="https://policies.google.com/privacy?hl=tr">Google Gizlilik '
+                    'Politikası</a> sayfasını inceleyin.'
+                ),
+            ],
+        ),
+        (
+            "3. Müzik hizmetleri",
+            [
+                (
+                    'YouTube veya Spotify’ı açtığınızda, arama ve bağlantı bilgileriniz ilgili '
+                    'hizmete iletilebilir. Mini oynatıcılar internet bağlantısını ve tarayıcı '
+                    'depolama alanını kullanabilir. Spotify’ın cihazınızda paylaştığı parça '
+                    'bilgileri uygulamada gösterilebilir. Bu hizmetlerin veri uygulamaları için <a '
+                    'href="https://policies.google.com/privacy?hl=tr">Google</a> ve <a '
+                    'href="https://www.spotify.com/tr/legal/privacy-policy/">Spotify</a> gizlilik '
+                    'politikalarına bakabilirsiniz.'
+                ),
+            ],
+        ),
+        (
+            "4. İletişim",
+            [
+                (
+                    'Gizlilik politikamızla ilgili sorularınız için Google Play mağaza sayfasındaki '
+                    'geliştirici iletişim adresinden bize ulaşabilirsiniz.'
+                ),
+            ],
+        ),
+    ],
 }
 
 WORK_PAGES = {"maths": MATHS, "art": ART}
