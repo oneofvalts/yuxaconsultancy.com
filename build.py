@@ -668,6 +668,7 @@ def home_page(lang):
         alternates=home_alternates(),
         about=ORGANISATION,
         page_class="page-home",
+        scripts=["assets/symbols.js"],
     )
 
 
@@ -786,7 +787,7 @@ def work_page(key, lang):
     person = next(m for m in C.TEAM if m["name"] == spec["person"])
     buttons = dict(subject=w["mail_subject"], booking=spec["booking"])
 
-    sections, scripts = [], []
+    sections, scripts = [], ["assets/symbols.js"]
     if "products" in spec:
         sections.append(
             section(
@@ -1017,6 +1018,7 @@ def app_page(key, lang):
         alternates=route_alternates(key),
         about=app_ld["@id"],
         page_class="page-app",
+        scripts=["assets/symbols.js"],
     )
 
 

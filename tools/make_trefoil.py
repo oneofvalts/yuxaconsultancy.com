@@ -252,6 +252,13 @@ def grain(arc, lines=14):
     return stroke(path, LINE)
 
 
+def string():
+    """The centre line, unpainted. symbols.js reads it to keep off the knot."""
+    path = Pen()
+    path.curve(centre, 0, 2 * pi, step=0.21, closed=True)
+    return f'<path d="{path}" stroke="none" data-tube="{round(2 * TUBE * UNIT)}"/>'
+
+
 def drawing(colours=None):
     """The SVG; colours maps an arc's name to a fixed colour."""
     arcs = {"maths": 0, "computing": 1, "art": 2}
@@ -269,7 +276,7 @@ def drawing(colours=None):
     box = [round(v) for v in (left, top, right - left, bottom - top)]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, box))}" '
             f'width="{box[2] // 10}" height="{box[3] // 10}" fill="none" stroke-linecap="round" '
-            f'stroke-linejoin="round">{"".join(groups)}</svg>\n')
+            f'stroke-linejoin="round">{"" if colours else string()}{"".join(groups)}</svg>\n')
 
 
 if __name__ == "__main__":

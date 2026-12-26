@@ -27,6 +27,12 @@
   src: url("fonts/GoMono-Regular.woff2") format("woff2");
   font-display: swap;
 }
+/* The drifting symbols, loaded by symbols.js */
+@font-face {
+  font-family: "Lean symbols";
+  src: url("fonts/Symbols.woff2") format("woff2");
+}
+
 /* Colours: a palette of our own on light paper, and in the dark theme that of
    ef-elea-dark, https://github.com/protesilaos/ef-themes, unchanged. */
 :root {
@@ -423,6 +429,12 @@ header button:hover, .menu-toggle[aria-expanded="true"] { background: var(--wash
 }
 .columns h3 { font-size: 1.45rem; }
 .columns p, .features p { font-size: 1rem; }
+
+/* The layer of symbols.js, between the background of the page and its content */
+.symbols { position: absolute; inset: 0; overflow: clip; z-index: -1; pointer-events: none; }
+.symbols canvas { display: block; opacity: 0; transition: opacity 1.4s; }
+.symbols.ready canvas { opacity: 1; }
+@media print, (forced-colors: active) { .symbols { display: none; } }
 
 /* Services and applications */
 .service {
