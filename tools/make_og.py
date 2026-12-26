@@ -6,18 +6,19 @@
 Writes:
 - assets/og.png         (Home, Maths and Computer science pages, with the knot of the home page)
 - assets/og-art.jpg     (Sanat / Art pages, pairing the kuksas photo with a dark panel)
-- assets/og-kasik.png   (Konya Spoon Studio pages, pairing the CAD blueprint with app icon)
+- assets/og-kasik.png   (Konya Spoon Studio pages, with the drawing of make_kasik_art.py)
 
 Requires rsvg-convert and ImageMagick (`magick`). Uses installed Go and
 Source Serif 4 fonts when rendering SVGs via librsvg.
 
-The first two use the ef-elea-dark colours of style.css.
+They use the ef-elea-dark colours of style.css.
 """
 import base64
 import subprocess
 import tempfile
 from pathlib import Path
 
+from make_kasik_art import PANEL
 from make_trefoil import drawing as trefoil
 
 PAPER, INK, MUTED = "#222524", "#eaf2ef", "#969faf"
@@ -109,31 +110,19 @@ def og_art() -> str:
 
 
 def og_kasik() -> str:
-    icon_uri = b64(ASSETS / "kasik-icon.svg", "image/svg+xml")
     cover_uri = b64(ASSETS / "kasik-cover.svg", "image/svg+xml")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <defs>
-    <radialGradient id="kbg" cx="25%" cy="25%" r="85%">
-      <stop offset="0%" stop-color="#26211b"/>
-      <stop offset="55%" stop-color="#151918"/>
-      <stop offset="100%" stop-color="#101413"/>
-    </radialGradient>
-    <clipPath id="kplate"><rect x="624" y="141" width="516" height="344" rx="20"/></clipPath>
-  </defs>
-  <rect width="1200" height="630" fill="url(#kbg)"/>
-  <g clip-path="url(#kplate)">
-    <image href="{cover_uri}" x="624" y="141" width="516" height="344" preserveAspectRatio="xMidYMid meet"/>
+  <rect width="1200" height="630" fill="{PAPER}"/>
+  <rect width="660" height="630" fill="{PANEL}"/>
+  <image href="{cover_uri}" x="0" y="95" width="660" height="440"/>
+  <text x="708" y="128" fill="{FIELDS['maths']}" font-family="Go, sans-serif" font-size="60" font-weight="500" letter-spacing="8">YUXA</text>
+  <g fill="{INK}" font-family="'Source Serif 4', Georgia, serif" font-size="62" font-weight="600" letter-spacing="-2">
+    <text x="706" y="256">Konya Kaşığı</text>
+    <text x="706" y="324">Atölyesi</text>
   </g>
-  <rect x="624" y="141" width="516" height="344" rx="20" fill="none" stroke="#e6b45a" stroke-opacity=".38" stroke-width="2"/>
-  <image href="{icon_uri}" x="76" y="102" width="84" height="84"/>
-  <text x="180" y="142" fill="#e6b45a" font-family="Go, sans-serif" font-size="18" font-weight="700">Android CAD/CAM</text>
-  <text x="180" y="176" fill="#98a6b3" font-family="Go, sans-serif" font-size="22">YUXA Consultancy</text>
-  <text x="76" y="272" fill="#edf5f1" font-family="'Source Serif 4', Georgia, serif" font-size="48" font-weight="600">Konya Kaşığı</text>
-  <text x="76" y="330" fill="#edf5f1" font-family="'Source Serif 4', Georgia, serif" font-size="48" font-weight="600">Atölyesi</text>
-  <text x="76" y="388" fill="#f4ca7c" font-family="Go, sans-serif" font-size="26" font-weight="500">Konya Spoon Studio</text>
-  <text x="76" y="446" fill="#98a6b3" font-family="Go, sans-serif" font-size="21">OpenGL ES 3.0 / A4 1:1 PDF / STL / DXF</text>
-  <text x="76" y="478" fill="#50cf89" font-family="Go, sans-serif" font-size="21">%100 Çevrimdışı / 100% Offline</text>
-  <text x="76" y="544" fill="#6fcfd2" font-family="Go, sans-serif" font-size="21" font-weight="700">yuxaconsultancy.com/konya-kasigi</text>
+  <text x="708" y="378" fill="{MUTED}" font-family="Go, sans-serif" font-size="30">Konya Spoon Studio</text>
+  <text x="708" y="482" fill="{INK}" font-family="Go, sans-serif" font-size="26" font-weight="500">Android</text>
+  <text x="708" y="566" fill="{INK}" font-family="Go, sans-serif" font-size="24">yuxaconsultancy.com/konya-kasigi</text>
 </svg>
 """
 
@@ -141,7 +130,7 @@ def og_kasik() -> str:
 def main() -> None:
     render_svg(og_main(), ASSETS / "og.png", colours=128)
     render_svg(og_art(), ASSETS / "og-art.jpg", jpg=True)
-    render_svg(og_kasik(), ASSETS / "og-kasik.png")
+    render_svg(og_kasik(), ASSETS / "og-kasik.png", colours=128)
 
 
 if __name__ == "__main__":

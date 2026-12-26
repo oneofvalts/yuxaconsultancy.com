@@ -429,7 +429,7 @@ pre code { font-size: 1em; }
 }
 .apps { margin-top: 2rem; }
 .app-visual img { aspect-ratio: 2 / 1; object-fit: cover; }
-.app-visual img[src$=".svg"] { object-fit: contain; background: #141817; }
+.app-visual img[src$=".svg"] { object-fit: contain; background: #15245f; }
 .channel { grid-template-columns: 1.08fr 1fr; }
 .columns {
   display: grid;

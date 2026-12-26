@@ -1605,8 +1605,8 @@ KASIK_APP = {
                 "model birlikte güncellenir."
             ),
             "cover_alt": (
-                "Konya Kaşığı Atölyesi parametrik CAD görünümü: geleneksel Konya kaşığının "
-                "üst plan, yan kesit, teğet kılavuzları ve D-D kesit çizimi."
+                "Konya kaşığının üstten ve yandan çizimi, teğet üçgenleri ve yumurta "
+                "eğrileriyle birlikte."
             ),
             "cta_privacy": "Gizlilik politikası",
             "cta_contact": "Bize yazın",
@@ -1790,8 +1790,8 @@ KASIK_APP = {
                 "together."
             ),
             "cover_alt": (
-                "Konya Spoon Studio parametric CAD drawing showing top plan view, side "
-                "elevation, tangent construction guides and cross-section D-D."
+                "A Konya spoon drawn from above and from the side, with its tangent "
+                "triangles and egg curves."
             ),
             "cta_privacy": "Privacy policy",
             "cta_contact": "Contact us",
@@ -1969,8 +1969,8 @@ KASIK_APP = {
                 "cuilleron, les plans et le modèle 3D se mettent à jour."
             ),
             "cover_alt": (
-                "Dessin CAO paramétrique de Konya Spoon Studio : vue de dessus, profil "
-                "latéral, guides tangents et coupe D-D."
+                "Une cuillère de Konya dessinée de dessus et de profil, avec ses triangles "
+                "tangents et ses courbes en œuf."
             ),
             "cta_privacy": "Politique de confidentialité",
             "cta_contact": "Nous écrire",
