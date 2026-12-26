@@ -31,8 +31,7 @@
 <link rel="preload" href="../../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=42493c17">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/en/konya-spoon-studio/", "url": "https://yuxaconsultancy.com/en/konya-spoon-studio/", "name": "3D spoon design with Konya Spoon Studio for Android", "description": "Offline 3D CAD/CAM for traditional Konya spoons on Android. Create full-size PDF drawings, STL meshes and DXF templates from one model.", "inLanguage": "en", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og-kasik.png", "about": {"@id": "https://yuxaconsultancy.com/konya-kasigi/#app"}}, {"@type": "SoftwareApplication", "@id": "https://yuxaconsultancy.com/konya-kasigi/#app", "name": "Konya Spoon Studio", "alternateName": ["Konya Spoon Studio", "Konya Kaşığı Atölyesi"], "applicationCategory": "DesignApplication", "operatingSystem": "Android", "identifier": "com.goofysalamander.kasik", "description": "Offline 3D CAD/CAM for traditional Konya spoons on Android. Create full-size PDF drawings, STL meshes and DXF templates from one model.", "url": "https://yuxaconsultancy.com/en/konya-spoon-studio/", "inLanguage": ["tr", "en"], "publisher": {"@id": "https://yuxaconsultancy.com/#organisation"}}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yuxaconsultancy.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Konya Spoon Studio", "item": "https://yuxaconsultancy.com/en/konya-spoon-studio/"}]}]}</script>
 </head>
 <body>
@@ -42,7 +41,46 @@
 <button class="menu-toggle" type="button" aria-label="Main menu" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" class="sections" aria-label="Main menu"><a href="../../en/maths/">Maths</a><a href="../../en/art/">Art</a><a href="../../en/konya-spoon-studio/" aria-current="page">Konya Spoon Studio</a><a href="../../en/ritim-kasik/">Ritim Kaşık</a><a href="#contact">Contact</a></nav>
 <div class="header-tools"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../konya-kasigi/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/konya-spoon-studio/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../../fr/konya-spoon-studio/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Switch between dark and light theme" title="Switch between dark and light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div>
-</div></header>
+</div></header><script>
+// The initial theme is applied in the head before the first paint.
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const toggle = document.querySelector(".theme-toggle");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  toggle.hidden = false;
+  sync();
+  system.addEventListener("change", sync);
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try {
+      localStorage.setItem("yuxa-theme", root.dataset.theme);
+    } catch {}
+    sync();
+  });
+
+  // With no script the links are shown in the normal flow.
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("navigation");
+  const open = () => menu.getAttribute("aria-expanded") === "true";
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  menu.hidden = false;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!open())));
+  document.addEventListener("click", event => {
+    if (open() && !menu.contains(event.target)) close();
+  });
+  document.addEventListener("focusin", event => {
+    if (open() && event.target !== menu && !nav.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (open() && event.key === "Escape") {
+      close();
+      menu.focus();
+    }
+  });
+})();
+</script>
 <main id="main">
 <div class="wrap"><div class="app-intro"><div><h1>Konya Spoon Studio</h1><p class="lead">Design a traditional Konya spoon on your Android phone or tablet. Adjust the handle and bowl dimensions to update the drawings and the 3D model together.</p><p>We’re developing the app for release as a paid download on Google Play.</p><div class="buttons"><a class="btn primary" href="#contact">Contact us</a><a class="btn" href="../../konya-kasigi/privacy/#english">Privacy policy</a></div></div><img src="../../assets/kasik-cover.svg" width="600" height="400" alt="Konya Spoon Studio parametric CAD drawing showing top plan view, side elevation, tangent construction guides and cross-section D-D." decoding="async" fetchpriority="high"></div><dl class="specs"><div><dt>Parametric controls</dt><dd>69</dd></div><div><dt>Real-time 3D viewport</dt><dd>OpenGL ES 3.0</dd></div><div><dt>PDF, STL, DXF, PNG, JSON</dt><dd>5 formats</dd></div><div><dt>No internet, no tracking</dt><dd>0 permissions</dd></div></dl></div>
 <section id="features"><div class="wrap">

@@ -31,8 +31,7 @@
 <link rel="preload" href="../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=42493c17">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/matematik/", "url": "https://yuxaconsultancy.com/matematik/", "name": "Matematik dersleri, Lean 4 ve yapay zekâ danışmanlığı", "description": "Abdullah Uyu’dan Türkçe, İngilizce ve Fransızca matematik ve programlama dersleri. Lean 4 ile ispat, matematiksel modelleme ve yapay zekâ danışmanlığı.", "inLanguage": "tr", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og.png", "about": {"@id": "https://yuxaconsultancy.com/matematik/#person"}}, {"@type": "Person", "@id": "https://yuxaconsultancy.com/matematik/#person", "name": "Abdullah Uyu", "jobTitle": "Matematik ve programlama eğitmeni, Lean 4 ve yapay zekâ danışmanı", "url": "https://yuxaconsultancy.com/matematik/", "worksFor": {"@id": "https://yuxaconsultancy.com/#organisation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Galatasaray Üniversitesi"}, "knowsLanguage": ["tr", "fr", "en"], "knowsAbout": ["Mathematics", "Computer Science", "Formal Verification", "Lean 4", "Artificial Intelligence"]}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://yuxaconsultancy.com/"}, {"@type": "ListItem", "position": 2, "name": "Matematik", "item": "https://yuxaconsultancy.com/matematik/"}]}]}</script>
 </head>
 <body>
@@ -42,21 +41,60 @@
 <button class="menu-toggle" type="button" aria-label="Ana menü" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" class="sections" aria-label="Ana menü"><a href="../matematik/" aria-current="page">Matematik</a><a href="../sanat/">Sanat</a><a href="../konya-kasigi/">Konya Kaşığı</a><a href="../ritim-kasik/">Ritim Kaşık</a><a href="#iletisim">İletişim</a></nav>
 <div class="header-tools"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../matematik/" hreflang="tr" lang="tr" title="Türkçe" aria-current="page">TR</a><a href="../en/maths/" hreflang="en" lang="en" title="English">EN</a><a href="../fr/maths/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Koyu veya açık temaya geç" title="Koyu veya açık temaya geç"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div>
-</div></header>
+</div></header><script>
+// The initial theme is applied in the head before the first paint.
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const toggle = document.querySelector(".theme-toggle");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  toggle.hidden = false;
+  sync();
+  system.addEventListener("change", sync);
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try {
+      localStorage.setItem("yuxa-theme", root.dataset.theme);
+    } catch {}
+    sync();
+  });
+
+  // With no script the links are shown in the normal flow.
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("navigation");
+  const open = () => menu.getAttribute("aria-expanded") === "true";
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  menu.hidden = false;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!open())));
+  document.addEventListener("click", event => {
+    if (open() && !menu.contains(event.target)) close();
+  });
+  document.addEventListener("focusin", event => {
+    if (open() && event.target !== menu && !nav.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (open() && event.key === "Escape") {
+      close();
+      menu.focus();
+    }
+  });
+})();
+</script>
 <main id="main">
 <div class="wrap intro"><div>
 <p class="author">Abdullah Uyu</p>
 <h1>Matematik ve bilgisayar bilimleri</h1>
-<p class="lead">Türkçe, İngilizce ve Fransızca özel ders veriyorum. Araştırma grupları ve şirketlerle Lean 4, matematiksel modelleme ve yapay zekâ projelerinde çalışıyorum.</p>
+<p class="lead">Türkçe, İngilizce ve Fransızca özel ders veriyorum. Araştırma grupları ve şirketlerle Lean 4, matematiksel modelleme ve yapay zekâ projelerinde çalışıyorum.</p>
 <div class="buttons"><a class="btn primary" href="https://wa.me/message/E5OQUKF24TRFM1" target="_blank" rel="noopener"><span>WhatsApp</span></a><a class="btn" href="https://calendar.app.google/b4TrMwy2mpcnn3G67" target="_blank" rel="noopener"><span>Randevu al</span></a><a class="btn" href="mailto:contact@yuxaconsultancy.com?subject=Dan%C4%B1%C5%9Fmanl%C4%B1k%20ve%20e%C4%9Fitim%20talebi"><span>E-posta</span></a></div>
 </div><div class="drawing" aria-hidden="true"><span class="cardioid"></span></div></div>
 <section id="hizmetler"><div class="wrap">
 <h2>Dersler ve danışmanlık</h2>
-<article class="service" id="egitim"><div><h3>Matematik ve programlama</h3><p>Lise ve üniversite öğrencileriyle birebir veya küçük gruplar hâlinde çalışıyorum.</p></div><div class="features"><div><h4>Üniversite matematiği</h4><p>Analiz, lineer cebir, olasılık, ayrık matematik ve diferansiyel denklemler dersleri veriyorum. Galatasaray Üniversitesi öğrencileriyle Fransızca terimleri kullanıyoruz.</p></div><div><h4>Programlama</h4><p>Python, C ve C++ ile programlama, veri yapıları ve algoritma tasarımı üzerine çalışıyoruz.</p></div><div><h4>Sınav hazırlığı</h4><p>IB Matematik AA ve AI derslerine, Fransız lise müfredatına ve GSÜ hazırlık sınavlarına yönelik ders veriyorum.</p></div><div><h4>Ders notları</h4><p>Her dersten sonra işlediğimiz konuları ve soru çözümlerini PDF olarak gönderiyorum.</p></div></div></article><article class="service" id="lean4"><div><h3>Lean 4 ile biçimselleştirme</h3><p>Matematiksel tanımları ve ispatları Lean 4’te yazıyor, bu yöntemi öğrenmek isteyenlere ders veriyorum.</p></div><div class="features"><div><h4>Lean 4 ve Mathlib</h4><p>Birebir ve grup derslerinde bağımlı tipler, ispat taktikleri ve Mathlib’de teorem arama üzerine çalışıyoruz.</p></div><div><h4>İspatların doğrulanması</h4><p>Makale ve ders notlarındaki tanım, yardımcı önerme ve teoremleri Lean 4’e aktarıp ispatlarını denetliyorum.</p></div><div><h4>Proje desteği</h4><p>Araştırma gruplarıyla Lean projeleri kuruyor, kodu gözden geçiriyor ve hangi sonuçların önce ispatlanacağını belirliyoruz.</p></div><div><h4>Yapay zekâ destekli ispat</h4><p>Yapay zekânın önerdiği ispat adımlarını Lean 4’te sınamak için araçlar geliştiriyorum.</p></div></div></article><article class="service" id="cozumler"><div><h3>Yapay zekâ ve teknik danışmanlık</h3><p>Bir araştırma veya yazılım projesinde problemin tanımından sonuçların sunumuna kadar ekibinizle çalışıyorum.</p></div><div class="features"><div><h4>Otomasyon</h4><p>Tekrarlanan işleri belirleyip kullandığınız yazılımlara iş akışları ve yapay zekâ ajanları ekliyorum.</p></div><div><h4>Matematiksel modelleme</h4><p>Araştırma sorusunu netleştiriyor, kaynakları değerlendiriyor ve probleme uygun bir matematiksel model kuruyoruz.</p></div><div><h4>Teknik yayınlar</h4><p>Projenin sonuçlarını grafik ve şekillerle açıklıyor, raporu veya makaleyi yayıma hazırlıyorum.</p></div><div><h4>Çalışma biçimi</h4><p>Tek bir teknik soruyu bir görüşmede ele alabilir veya proje boyunca düzenli çalışabiliriz.</p></div></div></article>
+<article class="service" id="egitim"><div><h3>Matematik ve programlama</h3><p>Lise ve üniversite öğrencileriyle birebir veya küçük gruplar hâlinde çalışıyorum.</p></div><div class="features"><div><h4>Üniversite matematiği</h4><p>Analiz, lineer cebir, olasılık, ayrık matematik ve diferansiyel denklemler dersleri veriyorum. Galatasaray Üniversitesi öğrencileriyle Fransızca terimleri kullanıyoruz.</p></div><div><h4>Programlama</h4><p>Python, C ve C++ ile programlama, veri yapıları ve algoritma tasarımı üzerine çalışıyoruz.</p></div><div><h4>Sınav hazırlığı</h4><p>IB Matematik AA ve AI derslerine, Fransız lise müfredatına ve GSÜ hazırlık sınavlarına yönelik ders veriyorum.</p></div><div><h4>Ders notları</h4><p>Her dersten sonra işlediğimiz konuları ve soru çözümlerini PDF olarak gönderiyorum.</p></div></div></article><article class="service" id="lean4"><div><h3>Lean 4 ile biçimselleştirme</h3><p>Matematiksel tanımları ve ispatları Lean 4’te yazıyor, bu yöntemi öğrenmek isteyenlere ders veriyorum.</p></div><div class="features"><div><h4>Lean 4 ve Mathlib</h4><p>Birebir ve grup derslerinde bağımlı tipler, ispat taktikleri ve Mathlib’de teorem arama üzerine çalışıyoruz.</p></div><div><h4>İspatların doğrulanması</h4><p>Makale ve ders notlarındaki tanım, yardımcı önerme ve teoremleri Lean 4’e aktarıp ispatlarını denetliyorum.</p></div><div><h4>Proje desteği</h4><p>Araştırma gruplarıyla Lean projeleri kuruyor, kodu gözden geçiriyor ve hangi sonuçların önce ispatlanacağını belirliyoruz.</p></div><div><h4>Yapay zekâ destekli ispat</h4><p>Yapay zekânın önerdiği ispat adımlarını Lean 4’te sınamak için araçlar geliştiriyorum.</p></div></div></article><article class="service" id="cozumler"><div><h3>Yapay zekâ ve teknik danışmanlık</h3><p>Bir araştırma veya yazılım projesinde problemin tanımından sonuçların sunumuna kadar ekibinizle çalışıyorum.</p></div><div class="features"><div><h4>Otomasyon</h4><p>Tekrarlanan işleri belirleyip kullandığınız yazılımlara iş akışları ve yapay zekâ ajanları ekliyorum.</p></div><div><h4>Matematiksel modelleme</h4><p>Araştırma sorusunu netleştiriyor, kaynakları değerlendiriyor ve probleme uygun bir matematiksel model kuruyoruz.</p></div><div><h4>Teknik yayınlar</h4><p>Projenin sonuçlarını grafik ve şekillerle açıklıyor, raporu veya makaleyi yayıma hazırlıyorum.</p></div><div><h4>Çalışma biçimi</h4><p>Tek bir teknik soruyu bir görüşmede ele alabilir veya proje boyunca düzenli çalışabiliriz.</p></div></div></article>
 </div></section>
 <section><div class="wrap">
 
-<div class="channel"><a href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me" tabindex="-1" aria-hidden="true"><img src="../assets/youtube-banner.jpg" width="1400" height="788" alt="YUXA YouTube kanal görseli: Desargues teoremi, lambda eğrisi, doğal tümdengelim, Hopf liflemesi ve otomat diyagramı." decoding="async" loading="lazy"></a><div><h2>YouTube’da matematik dersleri</h2><p>Geometri problemlerini çizimlerle çözüyor, Öklid’in ispatlarını inceliyor ve Lean 4 ile teorem ispatlıyoruz.</p><a class="action" href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>YouTube kanalına git</a></div></div>
+<div class="channel"><a href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/youtube-banner.webp"><img src="../assets/youtube-banner.jpg" width="1400" height="788" alt="YUXA YouTube kanal görseli: Desargues teoremi, lambda eğrisi, doğal tümdengelim, Hopf liflemesi ve otomat diyagramı." decoding="async" loading="lazy"></picture></a><div><h2>YouTube’da matematik dersleri</h2><p>Geometri problemlerini çizimlerle çözüyor, Öklid’in ispatlarını inceliyor ve Lean 4 ile teorem ispatlıyoruz.</p><a class="action" href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>YouTube kanalına git</a></div></div>
 </div></section>
 <section id="iletisim" class="contact"><div class="wrap">
 <h2>İletişim</h2>

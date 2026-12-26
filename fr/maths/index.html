@@ -31,8 +31,7 @@
 <link rel="preload" href="../../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=42493c17">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/fr/maths/", "url": "https://yuxaconsultancy.com/fr/maths/", "name": "Cours de maths, Lean 4 et conseil en IA", "description": "Abdullah Uyu donne des cours de maths et de programmation en français, en turc et en anglais. Il travaille sur des preuves en Lean 4, la modélisation et l’IA.", "inLanguage": "fr", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og.png", "about": {"@id": "https://yuxaconsultancy.com/matematik/#person"}}, {"@type": "Person", "@id": "https://yuxaconsultancy.com/matematik/#person", "name": "Abdullah Uyu", "jobTitle": "Professeur de maths et de programmation, consultant en Lean 4 et IA", "url": "https://yuxaconsultancy.com/fr/maths/", "worksFor": {"@id": "https://yuxaconsultancy.com/#organisation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Galatasaray Üniversitesi"}, "knowsLanguage": ["tr", "fr", "en"], "knowsAbout": ["Mathematics", "Computer Science", "Formal Verification", "Lean 4", "Artificial Intelligence"]}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://yuxaconsultancy.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Maths", "item": "https://yuxaconsultancy.com/fr/maths/"}]}]}</script>
 </head>
 <body>
@@ -42,21 +41,60 @@
 <button class="menu-toggle" type="button" aria-label="Menu principal" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" class="sections" aria-label="Menu principal"><a href="../../fr/maths/" aria-current="page">Maths</a><a href="../../fr/art/">Art</a><a href="../../fr/konya-spoon-studio/">Konya Spoon Studio</a><a href="../../fr/ritim-kasik/">Ritim Kaşık</a><a href="#contact">Contact</a></nav>
 <div class="header-tools"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../matematik/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/maths/" hreflang="en" lang="en" title="English">EN</a><a href="../../fr/maths/" hreflang="fr" lang="fr" title="Français" aria-current="page">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Basculer entre le thème sombre et le thème clair" title="Basculer entre le thème sombre et le thème clair"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div>
-</div></header>
+</div></header><script>
+// The initial theme is applied in the head before the first paint.
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const toggle = document.querySelector(".theme-toggle");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  toggle.hidden = false;
+  sync();
+  system.addEventListener("change", sync);
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try {
+      localStorage.setItem("yuxa-theme", root.dataset.theme);
+    } catch {}
+    sync();
+  });
+
+  // With no script the links are shown in the normal flow.
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("navigation");
+  const open = () => menu.getAttribute("aria-expanded") === "true";
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  menu.hidden = false;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!open())));
+  document.addEventListener("click", event => {
+    if (open() && !menu.contains(event.target)) close();
+  });
+  document.addEventListener("focusin", event => {
+    if (open() && event.target !== menu && !nav.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (open() && event.key === "Escape") {
+      close();
+      menu.focus();
+    }
+  });
+})();
+</script>
 <main id="main">
 <div class="wrap intro"><div>
 <p class="author">Abdullah Uyu</p>
 <h1>Mathématiques et informatique</h1>
-<p class="lead">Je donne des cours en français, en turc et en anglais. Je travaille aussi avec des chercheurs et des entreprises sur les preuves en Lean 4, la modélisation et l’IA.</p>
+<p class="lead">Je donne des cours en français, en turc et en anglais. Je travaille aussi avec des chercheurs et des entreprises sur les preuves en Lean 4, la modélisation et l’IA.</p>
 <div class="buttons"><a class="btn primary" href="https://wa.me/message/E5OQUKF24TRFM1" target="_blank" rel="noopener"><span>WhatsApp</span></a><a class="btn" href="https://calendar.app.google/b4TrMwy2mpcnn3G67" target="_blank" rel="noopener"><span>Rendez-vous</span></a><a class="btn" href="mailto:contact@yuxaconsultancy.com?subject=Demande%20de%20conseil%20ou%20de%20cours"><span>E-mail</span></a></div>
 </div><div class="drawing" aria-hidden="true"><span class="cardioid"></span></div></div>
 <section id="services"><div class="wrap">
 <h2>Cours et conseil</h2>
-<article class="service" id="cours"><div><h3>Maths et programmation</h3><p>Je donne des cours particuliers ou en petits groupes aux élèves du secondaire et aux étudiants.</p></div><div class="features"><div><h4>Mathématiques à l’université</h4><p>J’enseigne l’analyse, l’algèbre linéaire, les probabilités, les mathématiques discrètes et les équations différentielles.</p></div><div><h4>Programmation</h4><p>Nous étudions les structures de données et la conception d’algorithmes en écrivant des programmes en Python, C et C++.</p></div><div><h4>Préparation aux examens</h4><p>Je prépare les élèves au baccalauréat français, aux épreuves de maths de l’IB (AA et AI) et aux examens de l’année préparatoire de l’Université Galatasaray.</p></div><div><h4>Notes de cours</h4><p>Après chaque séance, j’envoie un PDF avec les notions abordées et les solutions des exercices.</p></div></div></article><article class="service" id="lean4"><div><h3>Formalisation en Lean 4</h3><p>Je traduis des raisonnements mathématiques en preuves que Lean peut vérifier. J’enseigne aussi cette méthode aux étudiants et aux chercheurs.</p></div><div class="features"><div><h4>Lean 4 et Mathlib</h4><p>En cours individuel ou en groupe, nous étudions les types dépendants, les tactiques de preuve et la recherche de théorèmes dans Mathlib.</p></div><div><h4>Vérification de preuves</h4><p>Je formalise les définitions, lemmes et théorèmes d’articles ou de notes de cours et j’en vérifie les preuves dans Lean.</p></div><div><h4>Appui aux équipes</h4><p>J’aide les équipes de recherche à organiser leurs projets Lean, à relire le code et à choisir les premiers résultats à démontrer.</p></div><div><h4>Aide de l’IA</h4><p>Je développe des outils pour tester dans Lean 4 les étapes de preuve proposées par des modèles d’IA.</p></div></div></article><article class="service" id="solutions"><div><h3>IA et conseil technique</h3><p>Je travaille avec votre équipe sur des projets de recherche ou de développement, de la définition du problème à la présentation des résultats.</p></div><div class="features"><div><h4>Automatisation</h4><p>Je repère les tâches répétitives et j’intègre des automatisations et des agents d’IA aux logiciels de votre équipe.</p></div><div><h4>Modélisation mathématique</h4><p>Nous précisons la question de recherche, étudions la bibliographie et construisons un modèle mathématique du problème.</p></div><div><h4>Publications techniques</h4><p>Je prépare les figures et la mise en page des rapports et des articles qui présentent les résultats du projet.</p></div><div><h4>Modalités</h4><p>Nous pouvons examiner une question précise lors d’un entretien ou nous réunir régulièrement au cours du projet.</p></div></div></article>
+<article class="service" id="cours"><div><h3>Maths et programmation</h3><p>Je donne des cours particuliers ou en petits groupes aux élèves du secondaire et aux étudiants.</p></div><div class="features"><div><h4>Mathématiques à l’université</h4><p>J’enseigne l’analyse, l’algèbre linéaire, les probabilités, les mathématiques discrètes et les équations différentielles.</p></div><div><h4>Programmation</h4><p>Nous étudions les structures de données et la conception d’algorithmes en écrivant des programmes en Python, C et C++.</p></div><div><h4>Préparation aux examens</h4><p>Je prépare les élèves au baccalauréat français, aux épreuves de maths de l’IB (AA et AI) et aux examens de l’année préparatoire de l’Université Galatasaray.</p></div><div><h4>Notes de cours</h4><p>Après chaque séance, j’envoie un PDF avec les notions abordées et les solutions des exercices.</p></div></div></article><article class="service" id="lean4"><div><h3>Formalisation en Lean 4</h3><p>Je traduis des raisonnements mathématiques en preuves que Lean peut vérifier. J’enseigne aussi cette méthode aux étudiants et aux chercheurs.</p></div><div class="features"><div><h4>Lean 4 et Mathlib</h4><p>En cours individuel ou en groupe, nous étudions les types dépendants, les tactiques de preuve et la recherche de théorèmes dans Mathlib.</p></div><div><h4>Vérification de preuves</h4><p>Je formalise les définitions, lemmes et théorèmes d’articles ou de notes de cours et j’en vérifie les preuves dans Lean.</p></div><div><h4>Appui aux équipes</h4><p>J’aide les équipes de recherche à organiser leurs projets Lean, à relire le code et à choisir les premiers résultats à démontrer.</p></div><div><h4>Aide de l’IA</h4><p>Je développe des outils pour tester dans Lean 4 les étapes de preuve proposées par des modèles d’IA.</p></div></div></article><article class="service" id="solutions"><div><h3>IA et conseil technique</h3><p>Je travaille avec votre équipe sur des projets de recherche ou de développement, de la définition du problème à la présentation des résultats.</p></div><div class="features"><div><h4>Automatisation</h4><p>Je repère les tâches répétitives et j’intègre des automatisations et des agents d’IA aux logiciels de votre équipe.</p></div><div><h4>Modélisation mathématique</h4><p>Nous précisons la question de recherche, étudions la bibliographie et construisons un modèle mathématique du problème.</p></div><div><h4>Publications techniques</h4><p>Je prépare les figures et la mise en page des rapports et des articles qui présentent les résultats du projet.</p></div><div><h4>Modalités</h4><p>Nous pouvons examiner une question précise lors d’un entretien ou nous réunir régulièrement au cours du projet.</p></div></div></article>
 </div></section>
 <section><div class="wrap">
 
-<div class="channel"><a href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me" tabindex="-1" aria-hidden="true"><img src="../../assets/youtube-banner.jpg" width="1400" height="788" alt="Bannière YouTube de YUXA : théorème de Desargues, courbe lambda, déduction naturelle, fibration de Hopf et automate." decoding="async" loading="lazy"></a><div><h2>Cours de maths sur YouTube</h2><p>Nous résolvons des problèmes de géométrie à l’aide de figures, étudions les démonstrations d’Euclide et prouvons des théorèmes en Lean 4.</p><a class="action" href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>Voir sur YouTube</a></div></div>
+<div class="channel"><a href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../assets/youtube-banner.webp"><img src="../../assets/youtube-banner.jpg" width="1400" height="788" alt="Bannière YouTube de YUXA : théorème de Desargues, courbe lambda, déduction naturelle, fibration de Hopf et automate." decoding="async" loading="lazy"></picture></a><div><h2>Cours de maths sur YouTube</h2><p>Nous résolvons des problèmes de géométrie à l’aide de figures, étudions les démonstrations d’Euclide et prouvons des théorèmes en Lean 4.</p><a class="action" href="https://www.youtube.com/@yuxaconsultancy" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>Voir sur YouTube</a></div></div>
 </div></section>
 <section id="contact" class="contact"><div class="wrap">
 <h2>Contact</h2>

@@ -25,8 +25,7 @@
 <link rel="preload" href="../../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=42493c17">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/konya-kasigi/privacy/", "url": "https://yuxaconsultancy.com/konya-kasigi/privacy/", "name": "Konya Spoon Studio Privacy Policy / Konya Kaşığı Atölyesi Gizlilik Politikası", "description": "Privacy Policy for Konya Spoon Studio (Konya Kaşığı Atölyesi, com.goofysalamander.kasik): 100% offline Android CAD/CAM app with zero data collection.", "inLanguage": "en", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og.png"}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://yuxaconsultancy.com/"}, {"@type": "ListItem", "position": 2, "name": "Konya Kaşığı", "item": "https://yuxaconsultancy.com/konya-kasigi/"}, {"@type": "ListItem", "position": 3, "name": "Privacy Policy / Gizlilik Politikası", "item": "https://yuxaconsultancy.com/konya-kasigi/privacy/"}]}]}</script>
 </head>
 <body>
@@ -36,7 +35,46 @@
 <button class="menu-toggle" type="button" aria-label="Ana menü" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" class="sections" aria-label="Ana menü"><a href="../../matematik/">Matematik</a><a href="../../sanat/">Sanat</a><a href="../../konya-kasigi/">Konya Kaşığı</a><a href="../../ritim-kasik/">Ritim Kaşık</a><a href="../../#iletisim">İletişim</a></nav>
 <div class="header-tools"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/" hreflang="en" lang="en" title="English">EN</a><a href="../../fr/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Koyu veya açık temaya geç" title="Koyu veya açık temaya geç"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div>
-</div></header>
+</div></header><script>
+// The initial theme is applied in the head before the first paint.
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const toggle = document.querySelector(".theme-toggle");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  toggle.hidden = false;
+  sync();
+  system.addEventListener("change", sync);
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try {
+      localStorage.setItem("yuxa-theme", root.dataset.theme);
+    } catch {}
+    sync();
+  });
+
+  // With no script the links are shown in the normal flow.
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("navigation");
+  const open = () => menu.getAttribute("aria-expanded") === "true";
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  menu.hidden = false;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!open())));
+  document.addEventListener("click", event => {
+    if (open() && !menu.contains(event.target)) close();
+  });
+  document.addEventListener("focusin", event => {
+    if (open() && event.target !== menu && !nav.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (open() && event.key === "Escape") {
+      close();
+      menu.focus();
+    }
+  });
+})();
+</script>
 <main id="main">
 <div class="hero"><div class="wrap"><div class="app-hero-title"><img class="app-icon" src="../../assets/kasik-icon.svg" width="60" height="60" alt="" decoding="async"><div><p class="subheading">Konya Spoon Studio / Konya Kaşığı Atölyesi</p><h1>Privacy Policy / Gizlilik Politikası</h1></div></div><div class="policy-meta"><span><strong>Effective Date / Yürürlük:</strong> <code>2026-12-06</code></span><span><strong>Package ID:</strong> <code>com.goofysalamander.kasik</code></span><span><strong>Contact / İletişim:</strong> <a href="mailto:goofysalamandersoftware@gmail.com">goofysalamandersoftware@gmail.com</a></span></div><div class="buttons"><a class="btn primary" href="#english"><span>English</span></a><a class="btn" href="#turkce"><span>Türkçe</span></a><a class="btn" href="../../konya-kasigi/"><span>Konya Kaşığı Atölyesi</span></a><a class="btn" href="../../en/konya-spoon-studio/"><span>Konya Spoon Studio (EN)</span></a></div></div></div>
 <section id="english" lang="en" class="policy-lang"><div class="wrap"><h2>Konya Spoon Studio Privacy Policy</h2><div class="policy-clauses"><article class="policy-clause"><h3>1. Zero Data Collection and 100% Offline Operation</h3><p><strong>Konya Spoon Studio</strong> is a standalone, completely offline parametric CAD/CAM application. The app <strong>does not request the <code>INTERNET</code> permission</strong> and <strong>does not connect to any server</strong>.</p><p>We <strong>do not collect, transmit, store externally, sell, or share</strong> any personal data, device identifiers, advertising IDs, analytics, crash telemetry, location data, or user-created design files.</p></article><article class="policy-clause"><h3>2. Local On-Device Storage</h3><p>Your saved spoon designs (<code>saved_designs.json</code>) and interface preferences (language, theme, active parameters) are stored strictly in your device’s private application storage. If you have Android Backup enabled on your device, Android may back up those local design files and preferences to your personal Google account according to your system settings.</p></article><article class="policy-clause"><h3>3. Exports and File Access</h3><p>The app does not request broad device storage permissions. When you choose <strong>Save to Device</strong>, <strong>Open .json File</strong>, or <strong>Share</strong>, Android’s system Storage Access Framework (SAF) or system Share sheet lets you grant access solely to the specific file or destination you pick. Temporary files created solely for sharing are stored in the app’s private cache and automatically pruned.</p></article><article class="policy-clause"><h3>4. Third-Party Services and Ads</h3><p>Konya Spoon Studio contains <strong>no third-party advertising SDKs, no analytics SDKs, no tracking SDKs, and no third-party account logins</strong>. Purchase billing and installation are handled exclusively by Google Play under Google’s Privacy Policy.</p></article><article class="policy-clause"><h3>5. Children’s Privacy</h3><p>Konya Spoon Studio is a woodworking and CAD design tool intended for adult makers and craftspeople (18+). Because the app collects no data of any kind, it does not knowingly collect personal information from children or any other users.</p></article><article class="policy-clause"><h3>6. Changes and Contact</h3><p>If this Privacy Policy is updated in a future release, the updated version will be published at the same URL with a revised effective date. For privacy questions or support requests, contact: <a href="mailto:goofysalamandersoftware@gmail.com">goofysalamandersoftware@gmail.com</a>.</p></article></div></div></section>

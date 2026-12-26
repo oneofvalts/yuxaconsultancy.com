@@ -191,7 +191,7 @@ header button:hover, .menu-toggle[aria-expanded="true"] { background: var(--wash
   :root { --header: 3.875rem; }
   header.site .wrap { flex-wrap: wrap; gap: 0; }
   .header-tools { margin-left: auto; }
-  .menu-toggle { order: 1; display: grid; margin-right: -0.5rem; }
+  .menu-toggle { order: 1; display: grid; }
   .sections {
     order: 2;
     width: 100%;
@@ -416,7 +416,6 @@ footer .wrap { flex-wrap: wrap; }
 .shelf h3 { font-size: 1.25rem; margin-bottom: 0.65rem; }
 .tab {
   display: grid;
-  grid-template-columns: 3rem 1fr;
   align-items: center;
   gap: 0.75rem;
   padding: 0.35rem;
@@ -426,10 +425,15 @@ footer .wrap { flex-wrap: wrap; }
   line-height: 1.35;
   text-decoration: none;
 }
+.thumbnails .tab { grid-template-columns: 3rem 1fr; min-height: 3.7rem; }
+.thumbnails .tab span { grid-column: 2; }
 .tab img { width: 3rem; height: 3rem; object-fit: cover; border-radius: 0.2rem; }
 .tab:hover, .tab[aria-current] { background: var(--wash); color: var(--accent); }
 .tab[aria-current] { font-weight: 500; }
 .product-picker { display: none; }
+/* Keep later galleries out of layout while the rest of the HTML arrives. */
+.product-picker:disabled ~ .products .product + .product,
+main:has(.product-picker:disabled) #album .gallery { display: none; }
 .product + .product { padding-top: 2rem; }
 .product[hidden] + .product { padding-top: 0; }
 .product h3 {

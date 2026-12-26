@@ -21,6 +21,7 @@ import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
+from zlib import crc32
 
 import content as C
 
@@ -75,6 +76,7 @@ THEME_INIT_SCRIPT = (
 
 def typo(lang: str, text: str) -> str:
     """Keep numbers next to units and apply French spacing rules."""
+    text = text.replace("Lean 4", "Lean" + NBSP + "4")
     text = re.sub(r"(\d) (TL|dk|min|h|mm|cm³|mL|ml)\b", r"\1" + NBSP + r"\2", text)
     if lang == "fr":
         text = re.sub(r"(\d) (\d{3})\b", r"\1" + NNBSP + r"\2", text)
@@ -150,12 +152,16 @@ def product_name(spec, slug: str, lang: str) -> str:
 
 def cover_img(path: str, alt: str, prefix: str, eager: bool = False) -> str:
     width, height = media_size(path)
-    return (
+    image = (
         f'<img src="{prefix}{path}" width="{width}" height="{height}" '
         f'alt="{esc(alt)}" decoding="async"'
         + (' fetchpriority="high"' if eager else ' loading="lazy"')
         + ">"
     )
+    webp = Path(path).with_suffix(".webp")
+    if (ROOT / webp).is_file():
+        return f'<picture><source type="image/webp" srcset="{prefix}{webp}">{image}</picture>'
+    return image
 
 
 SIZES = {}
@@ -169,6 +175,17 @@ def copy_size(path: str) -> tuple[int, int]:
             )
         SIZES[path] = jpeg_size(ROOT / path)
     return SIZES[path]
+
+
+def asset(path):
+    """Let returning visitors reuse a file until its contents change."""
+    return f"{path}?v={crc32((ROOT / path).read_bytes()):08x}"
+
+
+def inline_script(name):
+    """Set up controls as their markup arrives, before a long gallery loads."""
+    source = (ROOT / "assets" / name).read_text(encoding="utf-8")
+    return f"<script>\n{source}</script>"
 
 
 def document(
@@ -233,9 +250,8 @@ def document(
             f'<link rel="preload" href="{prefix}assets/fonts/{font}.woff2" as="font" '
             'type="font/woff2" crossorigin>'
         )
-    head.append(f'<link rel="stylesheet" href="{prefix}assets/style.css">')
-    all_scripts = ("assets/site.js", *scripts)
-    head += [f'<script src="{prefix}{path}" defer></script>' for path in all_scripts]
+    head.append(f'<link rel="stylesheet" href="{prefix}{asset("assets/style.css")}">')
+    head += [f'<script src="{prefix}{asset(path)}" defer></script>' for path in scripts]
     if jsonld:
         webpage = {
             "@type": "WebPage",
@@ -322,6 +338,7 @@ def header(*, lang, prefix, current):
         f'<nav class="langs" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
         f'{theme_btn}</div>\n'
         "</div></header>"
+        + inline_script("site.js")
     )
 
 
@@ -635,12 +652,8 @@ def products(spec, lang, prefix, w):
             if product["category"] != key:
                 continue
             name = product_name(spec, product["slug"], lang)
-            path = f"{spec['photo_dir']}{product['photos'][0]}-400.jpg"
-            width, height = copy_size(path)
             tabs.append(
                 f'<li><a class="tab" href="#{product["slug"]}">'
-                f'<img src="{prefix}{path}" width="{width}" height="{height}" '
-                f'alt="" decoding="async" loading="lazy">'
                 f"<span>{esc(t(name))}</span></a></li>"
             )
         groups.append(
@@ -667,7 +680,8 @@ def products(spec, lang, prefix, w):
     return (
         '<div class="shelf-and-products">'
         f'<nav class="shelf" aria-label="{esc(w["index_label"])}">{"".join(groups)}</nav>'
-        f'<div class="products">{"".join(panels)}</div></div>'
+        + inline_script("products.js")
+        + f'<div class="products">{"".join(panels)}</div></div>'
     )
 
 
@@ -712,7 +726,6 @@ def work_page(key, lang):
                 "" if "album" in spec else viewer(lang, w["gallery_title"]),
             )
         )
-        scripts.append("assets/products.js")
     if "album" in spec:
         sections.append(
             section(

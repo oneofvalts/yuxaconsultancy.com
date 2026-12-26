@@ -53,6 +53,16 @@ This repository is public. No phone numbers, no addresses, nothing private: not 
 - `assets/site.js`: Theme switching and mobile navigation. Scrolling is native and content is visible immediately.
 - `assets/products.js` and `assets/viewer.js`: Product shelf tabs and fullscreen photo viewer on the Art pages.
 
+The build embeds the navigation and product controls beside their markup to avoid layout shifts while the catalogue loads. The stylesheet and viewer URLs change when their contents change.
+
+The banner and spoon illustration have smaller WebP copies with a JPEG fallback. Rebuild them after replacing either source.
+
+```sh
+for image in assets/youtube-banner.jpg assets/ritim-kasik/spoons.jpg; do
+  magick "$image" -resize '1120x>' -strip -quality 84 -define webp:method=6 "${image%.jpg}.webp"
+done
+```
+
 ## Domain
 
 `CNAME` holds `yuxaconsultancy.com`. DNS lives at Squarespace pointing at GitHub Pages next to Google Workspace's mail records.

@@ -31,8 +31,7 @@
 <link rel="preload" href="../../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=42493c17">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/en/ritim-kasik/", "url": "https://yuxaconsultancy.com/en/ritim-kasik/", "name": "Play Turkish wooden spoons on Android with Ritim Kaşık", "description": "Play Turkish boxwood spoons on your phone with Ritim Kaşık. Slow down practice rhythms, play along to a tune and listen back.", "inLanguage": "en", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/ritim-kasik/preview.jpg", "about": {"@id": "https://yuxaconsultancy.com/ritim-kasik/#app"}}, {"@type": "SoftwareApplication", "@id": "https://yuxaconsultancy.com/ritim-kasik/#app", "name": "Ritim Kaşık", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android", "identifier": "com.ritimkasik.app", "description": "Play Turkish boxwood spoons on your phone with Ritim Kaşık. Slow down practice rhythms, play along to a tune and listen back.", "url": "https://yuxaconsultancy.com/en/ritim-kasik/", "inLanguage": ["tr"], "publisher": {"@id": "https://yuxaconsultancy.com/#organisation"}}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yuxaconsultancy.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Ritim Kaşık", "item": "https://yuxaconsultancy.com/en/ritim-kasik/"}]}]}</script>
 </head>
 <body>
@@ -42,9 +41,48 @@
 <button class="menu-toggle" type="button" aria-label="Main menu" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" class="sections" aria-label="Main menu"><a href="../../en/maths/">Maths</a><a href="../../en/art/">Art</a><a href="../../en/konya-spoon-studio/">Konya Spoon Studio</a><a href="../../en/ritim-kasik/" aria-current="page">Ritim Kaşık</a><a href="#contact">Contact</a></nav>
 <div class="header-tools"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../ritim-kasik/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/ritim-kasik/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../../fr/ritim-kasik/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Switch between dark and light theme" title="Switch between dark and light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div>
-</div></header>
+</div></header><script>
+// The initial theme is applied in the head before the first paint.
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const toggle = document.querySelector(".theme-toggle");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  toggle.hidden = false;
+  sync();
+  system.addEventListener("change", sync);
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try {
+      localStorage.setItem("yuxa-theme", root.dataset.theme);
+    } catch {}
+    sync();
+  });
+
+  // With no script the links are shown in the normal flow.
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("navigation");
+  const open = () => menu.getAttribute("aria-expanded") === "true";
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  menu.hidden = false;
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!open())));
+  document.addEventListener("click", event => {
+    if (open() && !menu.contains(event.target)) close();
+  });
+  document.addEventListener("focusin", event => {
+    if (open() && event.target !== menu && !nav.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (open() && event.key === "Escape") {
+      close();
+      menu.focus();
+    }
+  });
+})();
+</script>
 <main id="main">
-<div class="wrap app-intro"><div><p class="platform">Android 8.0 or later</p><h1>Ritim Kaşık</h1><p class="lead">Tap the left and right sides of the screen to play a pair of spoons in each hand. Slide a finger to hear the handles rub together. We recorded the sounds with real boxwood spoons.</p><div class="buttons"><a class="btn primary" href="#free"><span>Free features</span></a><a class="btn" href="#usta"><span>Ritim Kaşık Usta</span></a></div></div><figure class="rhythm-sample"><img src="../../assets/ritim-kasik/spoons.jpg" width="1400" height="568" alt="Two pairs of boxwood spoons, one for each hand" decoding="async" fetchpriority="high"><figcaption id="sample">Tık-tı-kı with both hands</figcaption><audio controls preload="none" aria-labelledby="sample" src="../../assets/ritim-kasik/tik-ti-ki.mp3"></audio></figure></div>
+<div class="wrap app-intro"><div><p class="platform">Android 8.0 or later</p><h1>Ritim Kaşık</h1><p class="lead">Tap the left and right sides of the screen to play a pair of spoons in each hand. Slide a finger to hear the handles rub together. We recorded the sounds with real boxwood spoons.</p><div class="buttons"><a class="btn primary" href="#free"><span>Free features</span></a><a class="btn" href="#usta"><span>Ritim Kaşık Usta</span></a></div></div><figure class="rhythm-sample"><picture><source type="image/webp" srcset="../../assets/ritim-kasik/spoons.webp"><img src="../../assets/ritim-kasik/spoons.jpg" width="1400" height="568" alt="Two pairs of boxwood spoons, one for each hand" decoding="async" fetchpriority="high"></picture><figcaption id="sample">Tık-tı-kı with both hands</figcaption><audio controls preload="none" aria-labelledby="sample" src="../../assets/ritim-kasik/tik-ti-ki.mp3"></audio></figure></div>
 <section id="free"><div class="wrap">
 <h2>Free features</h2>
 <div class="columns"><article><h3>Practise the rhythm</h3><p>Start with one hand. Slow down a practice rhythm and follow the beats on screen before bringing in your other hand.</p></article><article><h3>Tune the spoons</h3><p>Choose a different note for each hand. Fine-tune both pitches to match the melody.</p></article><article><h3>Listen back</h3><p>Record yourself playing along to a backing track. You can replay your latest take until you make another recording.</p></article></div>
