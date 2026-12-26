@@ -33,7 +33,7 @@ BOOKING_LINK = "https://calendar.app.google/b4TrMwy2mpcnn3G67"
 # YUXA's accounts: (key, display name, handle, URL).
 # Shown in the footer and linked in the structured data.
 SOCIAL = [
-    ("youtube", "YouTube", "@yuxaconsultancy", "https://www.youtube.com/@yuxaconsultancy"),
+    ("youtube", "YouTube", "@yuxamatematik", "https://www.youtube.com/@yuxamatematik"),
     ("instagram", "Instagram", "@yuxaconsultancy", "https://www.instagram.com/yuxaconsultancy/"),
     ("tiktok", "TikTok", "@yuxa.consultancy", "https://www.tiktok.com/@yuxa.consultancy"),
 ]
@@ -226,7 +226,7 @@ PAGES = {
 # Dedicated YouTube & social media showcase (shown prominently on Home and Maths).
 YOUTUBE = {
     "banner": "assets/youtube-banner.jpg",
-    "url": "https://www.youtube.com/@yuxaconsultancy",
+    "url": "https://www.youtube.com/@yuxamatematik",
     "pages": {
         "tr": {
             "title": "YouTube’da matematik dersleri",
