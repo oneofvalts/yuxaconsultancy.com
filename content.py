@@ -54,11 +54,10 @@ PAGES = {
     "tr": {
         "path": "",
         "locale": "tr_TR",
-        "title": "YUXA’da matematik, yazılım ve ahşap oyma",
+        "title": "YUXA’da matematik, bilgisayar bilimleri, yazılım ve sanat",
         "description": (
-            "Abdullah Uyu ile matematik dersleri, Lean 4 ve yapay zekâ projeleri. Durmuş "
-            "Uyu’dan ahşap oyma eserler ve atölyeler. Kaşık tasarımı ve ritim için Android "
-            "uygulamaları."
+            "YUXA’da matematik, bilgisayar bilimleri, yazılım ve sanat üzerine çalışıyoruz. "
+            "Derslerimizi, atölyelerimizi, eserlerimizi ve uygulamalarımızı inceleyin."
         ),
         "skip": "İçeriğe geç",
         "home": "Ana sayfa",
@@ -75,9 +74,25 @@ PAGES = {
             ("contact", "İletişim"),
         ],
         "hero": {
-            "title": "Matematik, yazılım ve ahşap oyma",
-            "cta_primary": "İletişim",
-            "cta_youtube": "YouTube",
+            "title": "Bir ritmin <em>şekli var mı?</em>",
+            "lead": (
+                "Şimşir kaşıklarla çaldığımız bir ritmi {rings} halkayla çizdik. "
+                "Ses yükseldikçe halkalar büyüyor."
+            ),
+            "play": "Ritmi dinle",
+            "pause": "Duraklat",
+            "error": "Kayıt çalınamadı. Tekrar deneyin.",
+        },
+        "studio": {
+            "title": "YUXA’da matematik, bilgisayar bilimleri, yazılım ve sanat üzerine çalışıyoruz.",
+            "example": (
+                "Bir <a href='{spoon}'>Konya kaşığının</a> çanağını "
+                "<a href='{kasik}'>iki yumurta eğrisiyle</a> çiziyoruz. "
+                "Biri iç yüzeyi, diğeri dış yüzeyi belirliyor."
+            ),
+            "next": "Yakında edebiyat, şiir ve müzik çalışmalarımızı da burada paylaşacağız.",
+            "maths": "Dersler ve danışmanlık",
+            "art": "Eserler ve atölyeler",
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Randevu al",
@@ -95,11 +110,10 @@ PAGES = {
     "en": {
         "path": "en/",
         "locale": "en_GB",
-        "title": "Mathematics, software and woodcarving at YUXA",
+        "title": "Mathematics, computer science, software and art at YUXA",
         "description": (
-            "Maths tuition, Lean 4 and AI projects with Abdullah Uyu. Woodcarving "
-            "commissions and workshops with Durmuş Uyu. Android apps for spoon design and "
-            "percussion."
+            "Explore mathematics, computer science, software and art at YUXA. "
+            "Meet the people behind our lessons, workshops, artwork and apps."
         ),
         "skip": "Skip to content",
         "home": "Home",
@@ -116,9 +130,25 @@ PAGES = {
             ("contact", "Contact"),
         ],
         "hero": {
-            "title": "Mathematics, software and woodcarving",
-            "cta_primary": "Get in touch",
-            "cta_youtube": "YouTube",
+            "title": "What shape <em>is a rhythm?</em>",
+            "lead": (
+                "We played a rhythm on boxwood spoons and drew it with {rings} rings. "
+                "The louder the sound, the larger the ring."
+            ),
+            "play": "Play the rhythm",
+            "pause": "Pause",
+            "error": "Couldn’t play the recording. Please try again.",
+        },
+        "studio": {
+            "title": "At YUXA we work in mathematics, computer science, software and art.",
+            "example": (
+                "We use <a href='{kasik}'>two egg-shaped curves</a> to draw the bowl of a "
+                "<a href='{spoon}'>Konya spoon</a>. One defines the inside of the bowl, "
+                "the other the outside."
+            ),
+            "next": "We’ll soon be sharing our work in literature, poetry and music here too.",
+            "maths": "Tuition and consulting",
+            "art": "Artwork and workshops",
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Book a call",
@@ -136,11 +166,10 @@ PAGES = {
     "fr": {
         "path": "fr/",
         "locale": "fr_FR",
-        "title": "Mathématiques, logiciels et sculpture sur bois chez YUXA",
+        "title": "Mathématiques, informatique, logiciels et art chez YUXA",
         "description": (
-            "Cours de maths, formalisation en Lean 4 et projets en IA avec Abdullah Uyu. "
-            "Sculpture sur bois et ateliers avec Durmuş Uyu. Applications Android pour le "
-            "dessin et le rythme."
+            "Chez YUXA, nous travaillons sur les mathématiques, l’informatique, les logiciels "
+            "et l’art. Découvrez nos cours, nos ateliers, nos œuvres et nos applications."
         ),
         "skip": "Aller au contenu",
         "home": "Accueil",
@@ -157,9 +186,25 @@ PAGES = {
             ("contact", "Contact"),
         ],
         "hero": {
-            "title": "Mathématiques, logiciels et sculpture sur bois",
-            "cta_primary": "Nous contacter",
-            "cta_youtube": "YouTube",
+            "title": "Quelle forme <em>a un rythme ?</em>",
+            "lead": (
+                "Nous avons joué un rythme avec des cuillères en buis puis nous l’avons "
+                "dessiné en {rings} anneaux. Plus le son est fort, plus l’anneau est grand."
+            ),
+            "play": "Écouter le rythme",
+            "pause": "Pause",
+            "error": "La lecture a échoué. Veuillez réessayer.",
+        },
+        "studio": {
+            "title": "Chez YUXA, nous associons les mathématiques, l’informatique, la création de logiciels et l’art.",
+            "example": (
+                "Pour dessiner le creux d’une <a href='{spoon}'>cuillère de Konya</a>, nous utilisons "
+                "<a href='{kasik}'>deux courbes en forme d’œuf</a>. L’une définit la surface "
+                "intérieure, l’autre la surface extérieure."
+            ),
+            "next": "Nous partagerons bientôt ici nos travaux en littérature, en poésie et en musique.",
+            "maths": "Cours et conseil",
+            "art": "Œuvres et ateliers",
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Rendez-vous",
@@ -289,7 +334,7 @@ YOUTUBE = {
     },
 }
 
-# The people of YUXA, in the order the home page panels show them.
+# Each contributor links to their work from the home page.
 TEAM = [
     {
         "name": "Abdullah Uyu",
@@ -328,7 +373,6 @@ TEAM = [
 # Abdullah's practice page: mathematics, Lean 4 and consulting.
 MATHS = {
     "person": "Abdullah Uyu",
-    "cover": "assets/desargues.svg",
     "ornament": "cardioid",
     "image": "assets/og.png",
     "booking": True,
@@ -343,18 +387,6 @@ MATHS = {
                 "danışmanlığı."
             ),
             "ids": {"offers": "hizmetler", "contact": "iletisim"},
-            "panel": {
-                "title": "Matematik",
-                "text": (
-                    "Türkçe, İngilizce ve Fransızca matematik ve programlama dersleri. Lean "
-                    "4 ile ispat ve yapay zekâ projeleri için danışmanlık."
-                ),
-                "alt": (
-                    "Desargues teoremi: bir noktaya göre perspektif iki üçgenin karşılıklı "
-                    "kenarları, aynı doğru üzerindeki üç noktada kesişir."
-                ),
-                "link": "Dersler ve danışmanlık",
-            },
             "heading": "Matematik ve bilgisayar bilimleri",
             "lead": (
                 "Türkçe, İngilizce ve Fransızca özel ders veriyorum. Araştırma grupları ve "
@@ -499,18 +531,6 @@ MATHS = {
                 "projects."
             ),
             "ids": {"offers": "services", "contact": "contact"},
-            "panel": {
-                "title": "Mathematics",
-                "text": (
-                    "Maths and programming lessons in English, French and Turkish. "
-                    "Consulting on formal proofs in Lean 4 and AI projects."
-                ),
-                "alt": (
-                    "Desargues’s theorem: when two triangles are in perspective from a "
-                    "point, their corresponding sides meet in three points on one line."
-                ),
-                "link": "Tuition and consulting",
-            },
             "heading": "Mathematics and computer science",
             "lead": (
                 "I teach in English, French and Turkish. I also work with researchers and "
@@ -650,19 +670,6 @@ MATHS = {
                 "modélisation et l’IA."
             ),
             "ids": {"offers": "services", "contact": "contact"},
-            "panel": {
-                "title": "Mathématiques",
-                "text": (
-                    "Cours de maths et de programmation en français, en turc et en anglais. "
-                    "Conseil en formalisation avec Lean 4 et en intelligence artificielle."
-                ),
-                "alt": (
-                    "Théorème de Desargues : si deux triangles sont en perspective par "
-                    "rapport à un point, leurs côtés homologues se coupent en trois points "
-                    "alignés."
-                ),
-                "link": "Cours et conseil",
-            },
             "heading": "Mathématiques et informatique",
             "lead": (
                 "Je donne des cours en français, en turc et en anglais. Je travaille aussi "
@@ -819,7 +826,6 @@ ART = {
         "en": "Hand-carved wooden piece: {}",
         "fr": "Pièce en bois sculptée à la main : {}",
     },
-    "cover": "assets/woodwork/three-kuksas-1000.jpg",
     "ornament": "rings",
     "image": "assets/og-art.jpg",
     "booking": False,
@@ -827,7 +833,7 @@ ART = {
     "pages": {
         "tr": {
             "path": "sanat/",
-            "title": "Ahşap oyma eserler ve atölyeler",
+            "title": "Sanat",
             "description": (
                 "Durmuş Uyu’nun el oyması ahşap kaşık, kuksa, kâse ve kutuları. Özel "
                 "siparişler ve el aletleriyle oyma atölyeleri."
@@ -838,16 +844,7 @@ ART = {
                 "offers": "siparis-ve-atolyeler",
                 "contact": "iletisim",
             },
-            "panel": {
-                "title": "Ahşap oyma",
-                "text": (
-                    "Sipariş üzerine elde oyulan kaşıklar, ölçekler, kuksalar, kâseler ve "
-                    "kutular. Yeni başlayanlar ve gruplar için ahşap oyma atölyeleri."
-                ),
-                "alt": "Durmuş Uyu’nun elde oyduğu üç ahşap kuksa",
-                "link": "Eserler ve atölyeler",
-            },
-            "heading": "Ahşap oyma",
+            "heading": "Sanat",
             "lead": (
                 "Kaşık, kuksa, kâse ve kutuları elde oyuyorum. Özel sipariş alıyor, yeni "
                 "başlayanlar ve gruplar için atölyeler düzenliyorum."
@@ -951,7 +948,7 @@ ART = {
         },
         "en": {
             "path": "en/art/",
-            "title": "Woodcarving commissions and workshops",
+            "title": "Art",
             "description": (
                 "Hand-carved wooden spoons, kuksas, bowls and boxes by Durmuş Uyu, made to "
                 "order, alongside carving workshops for beginners and groups."
@@ -962,16 +959,7 @@ ART = {
                 "offers": "commissions-and-workshops",
                 "contact": "contact",
             },
-            "panel": {
-                "title": "Woodcarving",
-                "text": (
-                    "Hand-carved spoons, scoops, kuksas, bowls and boxes made to order. "
-                    "Woodcarving workshops for beginners and groups."
-                ),
-                "alt": "Three wooden kuksas hand-carved by Durmuş Uyu",
-                "link": "View the collection and workshops",
-            },
-            "heading": "Woodcarving",
+            "heading": "Art",
             "lead": (
                 "I carve wooden spoons, cups, bowls and boxes by hand. I take commissions "
                 "and run carving workshops for beginners and groups."
@@ -1069,7 +1057,7 @@ ART = {
         },
         "fr": {
             "path": "fr/art/",
-            "title": "Sculpture sur bois et ateliers",
+            "title": "Art",
             "description": (
                 "Cuillères, kuksas, bols et boîtes sculptés à la main par Durmuş Uyu, sur "
                 "commande, et ateliers de sculpture pour débutants et groupes."
@@ -1080,16 +1068,7 @@ ART = {
                 "offers": "commandes-et-ateliers",
                 "contact": "contact",
             },
-            "panel": {
-                "title": "Sculpture sur bois",
-                "text": (
-                    "Cuillères, doseurs, kuksas, bols et boîtes sculptés à la main sur "
-                    "commande. Ateliers de sculpture pour les débutants et les groupes."
-                ),
-                "alt": "Trois kuksas en bois sculptées par Durmuş Uyu",
-                "link": "Collection et ateliers",
-            },
-            "heading": "Sculpture sur bois",
+            "heading": "Art",
             "lead": (
                 "Je sculpte à la main des cuillères, des tasses, des bols et des boîtes en "
                 "bois. Je travaille sur commande et j’anime des ateliers pour les débutants "
@@ -1971,7 +1950,7 @@ RITIM_APP = {
                     "Telefonunuzda iki elle şimşir kaşık çalın. Örnek ritimleri yavaşlatıp "
                     "çalışın, bir ezgiye eşlik edin ve kaydınızı dinleyin."
                 ),
-                "cta": "Ritim örneğini dinleyin",
+                "cta": "Ritim Kaşık nasıl çalınır?",
                 "privacy_link": "Gizlilik politikası",
             },
             "lead": (
@@ -2035,7 +2014,7 @@ RITIM_APP = {
                     "practice rhythm, play along to a tune and listen back to your "
                     "recording."
                 ),
-                "cta": "Listen to a sample",
+                "cta": "How to play Ritim Kaşık",
                 "privacy_link": "Privacy policy (Türkçe)",
             },
             "lead": (
@@ -2099,7 +2078,7 @@ RITIM_APP = {
                     "Ralentissez un rythme, accompagnez une mélodie et réécoutez votre "
                     "enregistrement."
                 ),
-                "cta": "Écouter un extrait",
+                "cta": "Comment jouer avec Ritim Kaşık",
                 "privacy_link": "Politique de confidentialité (turc)",
             },
             "lead": (

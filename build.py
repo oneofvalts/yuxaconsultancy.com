@@ -245,7 +245,10 @@ def document(
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
     ]
-    for font in ("Go-Regular", "Go-Medium", "SourceSerif4-Semibold"):
+    fonts = ["Go-Regular", "Go-Medium", "SourceSerif4-Semibold"]
+    if page_class == "page-home":
+        fonts.append("SourceSerif4-Italic")
+    for font in fonts:
         head.append(
             f'<link rel="preload" href="{prefix}assets/fonts/{font}.woff2" as="font" '
             'type="font/woff2" crossorigin>'
@@ -533,44 +536,64 @@ def app_summary(spec, lang, prefix):
     )
 
 
+def rhythm_feature(lang, prefix):
+    hero = C.PAGES[lang]["hero"]
+    drawing = (ROOT / "assets/rhythm.svg").read_text(encoding="utf-8")
+    lead = hero["lead"].format(rings=drawing.count("<ellipse "))
+    source = prefix + C.RITIM_APP["audio"]
+    return (
+        '<div class="rhythm"><div class="wrap">'
+        f'<h1>{typo(lang, hero["title"])}</h1>'
+        f'<div class="score" aria-hidden="true">{drawing}</div>'
+        '<div class="listen">'
+        f'<p>{typo(lang, lead)}</p>'
+        f'<noscript><audio controls preload="none" src="{source}" '
+        f'aria-label="{hero["play"]}"></audio></noscript>'
+        f'<audio hidden data-src="{source}"></audio>'
+        '<button type="button" class="playback" hidden>'
+        '<svg viewBox="0 0 24 24" aria-hidden="true">'
+        '<path class="play" d="M7 4L20 12 7 20Z"/>'
+        '<path class="pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/></svg>'
+        '<span class="playback-label">'
+        f'<span class="play">{hero["play"]}</span><span class="pause">{hero["pause"]}</span></span>'
+        '<span class="wave" aria-hidden="true"></span>'
+        '</button>'
+        f'<p role="alert" hidden>{hero["error"]}</p>'
+        '</div></div></div>'
+        f'{inline_script("rhythm.js")}'
+    )
+
+
 def home_page(lang):
     page = C.PAGES[lang]
     t = lambda s: typo(lang, s)  # noqa: E731
     prefix = prefix_of(page["path"])
-    hero = page["hero"]
-    panels = []
-    for person in C.TEAM:
-        spec = C.WORK_PAGES[person["page"]]
-        panel = spec["pages"][lang]["panel"]
-        target = f"{prefix}{route_path(person['page'], lang)}"
-        panels.append(
-            '<article>'
-            f'<a class="cover" href="{target}" tabindex="-1" aria-hidden="true">'
-            f'{cover_img(spec["cover"], panel["alt"], prefix, eager=True)}</a>'
-            '<div class="byline">'
-            f'<h2><a href="{target}">{t(panel["title"])}</a></h2>'
-            f'<span>{person["name"]}</span></div>'
-            f'<p>{t(panel["text"])}</p>'
-            f'<a class="action" href="{target}">{t(panel["link"])}</a>'
-            '</article>'
-        )
-
+    studio = page["studio"]
+    example = studio["example"].format(
+        spoon=prefix + route_path("art", lang) + "#konya-oak-spoon",
+        kasik=prefix + route_path("kasik", lang),
+    )
+    people = "".join(
+        f'<a href="{prefix}{route_path(member["page"], lang)}">'
+        f'<span>{studio[member["page"]]}</span>{member["name"]}</a>'
+        for member in C.TEAM
+    )
     apps = "".join(app_summary(app, lang, prefix) for app in C.APP_PAGES.values())
     body = "\n".join([
         header(lang=lang, prefix=prefix, current="home"),
         '<main id="main">',
-        '<div class="wrap">',
-        '<div class="intro"><div>'
-        f'<h1>{t(hero["title"])}</h1>'
-        '<div class="buttons">'
-        f'<a class="btn primary" href="#{page["ids"]["contact"]}">{t(hero["cta_primary"])}</a>'
-        f'<a class="btn" {link(C.YOUTUBE["url"], "me")}>'
-        f'{ICONS["youtube"]}{t(hero["cta_youtube"])}</a>'
-        '</div></div>'
-        '<div class="drawing" aria-hidden="true"><span class="cardioid"></span>'
-        '<span class="rings"></span></div></div>',
-        f'<div class="pair practices">{"".join(panels)}</div></div>',
-        section(None, t(page["apps_title"]), f'<div class="pair apps">{apps}</div>'),
+        rhythm_feature(lang, prefix),
+        section(
+            None, None,
+            f'<div><h2>{t(studio["title"])}</h2><p>{t(studio["next"])}</p></div>',
+            f'<div class="people">{people}</div>',
+            cls="studio",
+        ),
+        section(
+            None, t(page["apps_title"]),
+            f'<p class="lead">{t(example)}</p>',
+            f'<div class="pair apps">{apps}</div>',
+        ),
         section(page["ids"]["youtube"], None, youtube_showcase(lang, prefix)),
         contact_section(
             page["ids"]["contact"], t(page["contact_title"]), t(page["contact_lead"]),
