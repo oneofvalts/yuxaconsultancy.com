@@ -49,37 +49,22 @@ def render_svg(svg_text: str, out_path: Path, *, jpg: bool = False) -> None:
 
 
 def og_main() -> str:
-    desargues_uri = b64(ASSETS / "desargues.svg", "image/svg+xml")
+    rhythm_uri = b64(ASSETS / "rhythm.svg", "image/svg+xml")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <defs>
-    <radialGradient id="bg" cx="20%" cy="25%" r="85%">
-      <stop offset="0%" stop-color="#1e2a25"/>
-      <stop offset="55%" stop-color="#151918"/>
-      <stop offset="100%" stop-color="#101413"/>
-    </radialGradient>
-    <radialGradient id="glow1" cx="15%" cy="80%" r="48%">
-      <stop offset="0%" stop-color="#50cf89" stop-opacity=".20"/>
-      <stop offset="100%" stop-color="#50cf89" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="85%" cy="20%" r="46%">
-      <stop offset="0%" stop-color="#6fcfd2" stop-opacity=".18"/>
-      <stop offset="100%" stop-color="#6fcfd2" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="plate"><rect x="630" y="145" width="510" height="340" rx="20"/></clipPath>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-  <g clip-path="url(#plate)">
-    <image href="{desargues_uri}" x="630" y="145" width="510" height="340" preserveAspectRatio="xMidYMid meet"/>
+  <rect width="1200" height="630" fill="#101b19"/>
+  <image href="{rhythm_uri}" x="604" y="62" width="558" height="506"/>
+  <g font-family="Go, sans-serif">
+    <text x="64" y="165" fill="#fff8ea" font-size="84" font-weight="700" letter-spacing="10">YUXA</text>
+    <g fill="#f8c997" font-size="39" font-weight="600">
+      <text x="64" y="248" font-family="Source Serif 4, Georgia, serif">Matematik, bilgisayar</text>
+      <text x="64" y="302" font-family="Source Serif 4, Georgia, serif">bilimleri, yazılım ve sanat</text>
+    </g>
+    <g fill="#d2dfd9" font-size="22">
+      <text x="64" y="385">Mathematics, computer science, software and art</text>
+      <text x="64" y="424">Mathématiques, informatique, logiciels et art</text>
+    </g>
+    <text x="64" y="527" fill="#88dfcc" font-size="24">yuxaconsultancy.com</text>
   </g>
-  <rect x="630" y="145" width="510" height="340" rx="20" fill="none" stroke="#50cf89" stroke-opacity=".35" stroke-width="2"/>
-  <text x="78" y="218" fill="#edf5f1" font-family="Go, sans-serif" font-size="84" font-weight="700" letter-spacing="12">YUXA</text>
-  <text x="78" y="294" fill="#edf5f1" font-family="Source Serif 4, Georgia, serif" font-size="34" font-weight="600">Matematik, yazılım</text>
-  <text x="78" y="340" fill="#edf5f1" font-family="Source Serif 4, Georgia, serif" font-size="34" font-weight="600">ve ahşap oyma</text>
-  <text x="78" y="408" fill="#98a6b3" font-family="Go, sans-serif" font-size="22">Mathematics, software and woodcarving</text>
-  <text x="78" y="442" fill="#98a6b3" font-family="Go, sans-serif" font-size="22">Mathématiques, logiciels et sculpture sur bois</text>
-  <text x="78" y="534" fill="#50cf89" font-family="Go, sans-serif" font-size="24" font-weight="700">yuxaconsultancy.com</text>
 </svg>
 """
 
@@ -105,9 +90,8 @@ def og_art() -> str:
   </g>
   <rect x="660" y="0" width="540" height="630" fill="url(#amber-aura)"/>
   <text x="708" y="212" fill="#edf5f1" font-family="Go, sans-serif" font-size="76" font-weight="700" letter-spacing="10">YUXA</text>
-  <text x="708" y="294" fill="#edf5f1" font-family="Source Serif 4, Georgia, serif" font-size="48" font-weight="600">Ahşap oyma</text>
-  <text x="708" y="346" fill="#98a6b3" font-family="Go, sans-serif" font-size="25">Woodcarving</text>
-  <text x="708" y="384" fill="#98a6b3" font-family="Go, sans-serif" font-size="25">Sculpture sur bois</text>
+  <text x="708" y="294" fill="#edf5f1" font-family="Source Serif 4, Georgia, serif" font-size="52" font-weight="600">Sanat</text>
+  <text x="708" y="346" fill="#d2dfd9" font-family="Go, sans-serif" font-size="30">Art</text>
   <text x="708" y="464" fill="#edf5f1" font-family="Go, sans-serif" font-size="26" font-weight="500">Durmuş Uyu</text>
   <text x="708" y="538" fill="#e6b45a" font-family="Go, sans-serif" font-size="23" font-weight="700">yuxaconsultancy.com/sanat</text>
 </svg>
