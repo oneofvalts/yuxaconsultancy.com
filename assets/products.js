@@ -11,7 +11,20 @@
 
   const key = (hash) => decodeURIComponent(hash.slice(1));
   const panels = new Map(tabs.map((tab) => [key(tab.hash), document.getElementById(key(tab.hash))]));
-  const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+  // The preview still opens the complete album in the viewer.
+  const more = document.querySelector(".show-album");
+  if (more) {
+    const gallery = more.previousElementSibling;
+    const extra = [...gallery.children].slice(8);
+    for (const link of extra) link.hidden = true;
+    more.hidden = !extra.length;
+    more.addEventListener("click", () => {
+      for (const link of extra) link.hidden = false;
+      extra[0].focus({ preventScroll: true });
+      more.hidden = true;
+    });
+  }
+
 
   // Shows the product named, if there is one; whether there was.
   function select(name, scroll) {
@@ -30,11 +43,11 @@
         left: own.left + own.width / 2 - (box.left + box.width / 2),
         top: own.top < box.top || own.bottom > box.bottom
           ? own.top + own.height / 2 - (box.top + box.height / 2) : 0,
-        behavior: scroll ? smooth() : "auto",
+        behavior: "instant",
       });
     }
     for (const [other, element] of panels) element.hidden = other !== name;
-    if (scroll) panel.scrollIntoView({ block: "start", behavior: smooth() });
+    if (scroll) panel.scrollIntoView({ block: "start", behavior: "instant" });
     return true;
   }
 

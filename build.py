@@ -226,23 +226,6 @@ def copy_size(path: str) -> tuple[int, int]:
     return SIZES[path]
 
 
-def gallery_image(spec, stem: str, alt: str, prefix: str, eager: bool = False):
-    path = f"{spec['photo_dir']}{stem}"
-    width, height = copy_size(f"{path}-1000.jpg")
-    small = copy_size(f"{path}-400.jpg")[0]
-    copy_size(f"{path}-2000.jpg")
-    ratio = width / height
-    tag = (
-        f'<img src="{prefix}{path}-1000.jpg" '
-        f'srcset="{prefix}{path}-400.jpg {small}w, {prefix}{path}-1000.jpg {width}w" '
-        f'sizes="{round(ratio * 270)}px" width="{width}" height="{height}" '
-        f'alt="{esc(alt)}" decoding="async"'
-        + ("" if eager else ' loading="lazy"')
-        + ">"
-    )
-    return tag, ratio
-
-
 def document(
     *,
     lang,
@@ -763,9 +746,6 @@ def home_page(lang):
     )
 
 
-EAGER_PHOTOS = 3
-
-
 def photo_nodes(spec, lang):
     w = spec["pages"][lang]
     ask = url(f'{w["path"]}#{w["ids"]["contact"]}')
@@ -790,18 +770,21 @@ def photo_nodes(spec, lang):
     ]
 
 
-def gallery(spec, lang, prefix, photos, eager=0):
-    figures = []
-    for n, (stem, key) in enumerate(photos):
-        text = product_name(spec, key, lang)
-        alt = typo(lang, spec["photo_alt"][lang].format(text))
-        img, ratio = gallery_image(spec, stem, alt, prefix, eager=n < eager)
-        figures.append(
-            f'<figure style="--r:{ratio:.3f}">'
-            f'<a href="{prefix}{spec["photo_dir"]}{stem}-2000.jpg">{img}</a>'
-            f"<figcaption>{esc(typo(lang, text))}</figcaption></figure>"
+def gallery(spec, lang, prefix, photos):
+    # Use the small web copies for the grid. The viewer opens the full images.
+    links = []
+    for stem, key in photos:
+        path = f"{spec['photo_dir']}{stem}"
+        width, height = copy_size(f"{path}-400.jpg")
+        copy_size(f"{path}-2000.jpg")
+        name = product_name(spec, key, lang)
+        alt = typo(lang, spec["photo_alt"][lang].format(name))
+        links.append(
+            f'<a style="--r:{width / height:.3f}" href="{prefix}{path}-2000.jpg">'
+            f'<img src="{prefix}{path}-400.jpg" width="{width}" height="{height}" '
+            f'alt="{esc(alt)}" loading="lazy" decoding="async"></a>'
         )
-    return '<div class="gallery">' + "".join(figures) + "</div>"
+    return '<div class="gallery">' + "".join(links) + "</div>"
 
 
 def products(spec, lang, prefix, w):
@@ -827,7 +810,7 @@ def products(spec, lang, prefix, w):
             f'<ul>{"".join(tabs)}</ul></div>'
         )
     panels = []
-    for n, product in enumerate(spec["products"]):
+    for product in spec["products"]:
         slug, photos = product["slug"], product["photos"]
         name = product_name(spec, slug, lang)
         panels.append(
@@ -839,7 +822,6 @@ def products(spec, lang, prefix, w):
                 lang,
                 prefix,
                 [(s, slug) for s in photos],
-                eager=EAGER_PHOTOS if n == 0 else 0,
             )
             + "</div>"
         )
@@ -900,6 +882,8 @@ def work_page(key, lang):
                 ids["album"],
                 t(w["album_title"]),
                 gallery(spec, lang, prefix, spec["album"]),
+                f'<button type="button" class="btn show-album" hidden>'
+                f'{t(w["show_album"].format(len(spec["album"])))}</button>',
                 viewer(lang, w["gallery_title"]),
                 kicker=t(w["album_kicker"]) if "album_kicker" in w else None,
             )

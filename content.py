@@ -871,6 +871,7 @@ ART = {
             "count": "{} fotoğraf",
             "album_kicker": "Atölyeden kareler",
             "album_title": "Albüm",
+            "show_album": "{} fotoğrafın tümünü göster",
             "offers_kicker": "Sipariş ve deneyim",
             "offers_title": "Özel sipariş ve atölyeler",
             "offers": [
@@ -960,6 +961,7 @@ ART = {
             "count": "{} photos",
             "album_kicker": "From the studio",
             "album_title": "Album",
+            "show_album": "Show all {} photos",
             "offers_kicker": "Commissions and experiences",
             "offers_title": "Commissions and workshops",
             "offers": [
@@ -1049,6 +1051,7 @@ ART = {
             "count": "{} photos",
             "album_kicker": "Dans l’atelier",
             "album_title": "Album",
+            "show_album": "Voir les {} photos",
             "offers_kicker": "Commandes et pratique",
             "offers_title": "Commandes et ateliers",
             "offers": [

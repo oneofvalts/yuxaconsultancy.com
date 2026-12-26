@@ -1869,13 +1869,10 @@ section h2 {
   flex-grow: 1000;
 }
 
-.gallery figure {
+.gallery a {
   flex-grow: calc(var(--r) * 100);
   flex-basis: calc(var(--r) * var(--row));
-  margin: 0;
-}
 
-.gallery a {
   display: block;
   overflow: hidden;
   border-radius: var(--radius-sm);
@@ -1903,13 +1900,9 @@ section h2 {
   filter: saturate(1.08);
 }
 
-.gallery figcaption {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.gallery a[hidden],
+.show-album[hidden] {
+  display: none;
 }
 
 .shelf-and-products {

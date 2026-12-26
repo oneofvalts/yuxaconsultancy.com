@@ -1,15 +1,9 @@
-// yuxaconsultancy.com: the photo viewer of the work pages, the site's only
-// script. A click on a photograph of a gallery shows it in the page's
-// viewer dialog, as large as the window allows, with its caption. The
-// buttons, the arrow keys and a sideways swipe turn to the previous or next
-// photograph of the same gallery; the close button, Escape, a click beside the photograph, a
-// swipe down and the browser's back button close the viewer. Without this
-// script, each photograph's link opens its 2000 px copy.
+// Full-screen viewer. Keep the links usable without JavaScript, and only
+// collect a gallery's photos when someone actually opens it.
 
 (() => {
   const viewer = document.querySelector("dialog.viewer");
-  const galleries = document.querySelectorAll(".gallery");
-  if (!viewer || !viewer.showModal || !galleries.length) return;
+  if (!viewer?.showModal) return;
 
   const frame = viewer.querySelector(".frame");
   const text = viewer.querySelector(".text");
@@ -26,39 +20,27 @@
   function show(i) {
     current = at(i);
     const photo = photos[current];
+    const thumbnail = photo.querySelector("img");
     const img = new Image();
-    img.alt = photo.caption;
-    img.style.setProperty("--r", photo.ratio);
-    // The page's copy fills the box until the large one has arrived.
-    img.style.backgroundImage = `url("${photo.copy}")`;
-    img.src = photo.link.href;
-    img.addEventListener("load", () => {
-      for (const j of [current + 1, current - 1]) new Image().src = photos[at(j)].link.href;
-    }, { once: true });
+    img.alt = thumbnail.alt;
+    img.style.setProperty("--r", photo.style.getPropertyValue("--r"));
+    img.style.backgroundImage = `url("${thumbnail.src}")`;
+    img.src = photo.href;
     frame.replaceChildren(img);
-    text.textContent = photo.caption;
+    text.textContent = thumbnail.alt;
     count.textContent = `${current + 1} / ${photos.length}`;
   }
 
-  for (const gallery of galleries) {
-    const sequence = [...gallery.querySelectorAll("figure")].map((figure) => ({
-      link: figure.querySelector("a"),
-      copy: figure.querySelector("img").src,
-      caption: figure.querySelector("figcaption").textContent,
-      ratio: figure.style.getPropertyValue("--r"),
-    }));
-    sequence.forEach((photo, i) => {
-      photo.link.addEventListener("click", (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        photos = sequence;
-        show(i);
-        viewer.showModal();
-        history.pushState({ viewer: true }, "");
-        pushed = true;
-      });
-    });
-  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest(".gallery a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    photos = [...link.parentElement.children];
+    show(photos.indexOf(link));
+    viewer.showModal();
+    history.pushState({ viewer: true }, "");
+    pushed = true;
+  });
 
   viewer.querySelector(".close").addEventListener("click", () => viewer.close());
   viewer.querySelector(".prev").addEventListener("click", () => show(current - 1));
@@ -90,6 +72,7 @@
 
   viewer.addEventListener("close", () => {
     frame.replaceChildren();
+    photos = [];
     if (pushed) {
       pushed = false;
       history.back();
