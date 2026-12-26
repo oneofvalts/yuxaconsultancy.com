@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""Draw the figure of Abdullah Uyu's card on the home page: Desargues's
-theorem, which his graduation project formalized in Lean.
+"""Draw Desargues's theorem, which Abdullah Uyu's graduation project
+formalized in Lean.
 
 Two triangles in perspective from a point have their three pairs of
-corresponding sides meeting on one line, the axis. Writes
-assets/desargues.svg (600 x 400, the aspect ratio of the photographs) in
-the luminous ef-elea-dark spectrum (matching the YouTube banner art):
+corresponding sides meeting on one line, the axis.
 
     python3 tools/make_desargues.py
 
-The figure is computed, not traced: the second triangle is the first seen
+Writes two drawings:
+
+- assets/configuration.svg, for the home page: the ten points and ten lines
+  of the theorem, the lines running off the edges. style.css gives it the
+  colours of the light and the dark theme.
+- assets/desargues.svg (600 x 400, the aspect ratio of the photographs), the
+  same theorem on a dark plate, in the ef-elea-dark spectrum of the YouTube
+  banner. The WhatsApp pictures use it.
+
+The figures are computed, not traced: the second triangle is the first seen
 from the centre, each vertex pushed out along its ray, and the three meeting
-points come out collinear because the theorem says so; figure() checks it.
+points come out collinear because the theorem says so; theorem() checks it.
 """
 from pathlib import Path
 
@@ -68,15 +75,55 @@ def dot(p, cls, r):
     return f'<circle class="{cls}" cx="{num(p[0])}" cy="{num(p[1])}" r="{r}"/>'
 
 
-def figure(centre, triangle, ratios):
-    """The SVG of the luminous Desargues configuration."""
-    first = triangle
+SIDES = ((0, 1), (1, 2), (2, 0))
+
+
+def theorem(centre, first, ratios):
+    """The second triangle and the points where corresponding sides meet."""
     second = tuple(along(centre, v, t) for v, t in zip(first, ratios))
-    sides = ((0, 1), (1, 2), (2, 0))
-    hits = [meet(first[i], first[j], second[i], second[j]) for i, j in sides]
+    hits = [meet(first[i], first[j], second[i], second[j]) for i, j in SIDES]
     (x1, y1), (x2, y2), (x3, y3) = hits
     area = abs((x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1))
     assert area < 1e-6 * WIDTH * HEIGHT, "the meeting points are not collinear"
+    return second, hits
+
+
+def across(p, q, width, height):
+    """The line pq from edge to edge of the frame."""
+    (x1, y1), (x2, y2) = p, q
+    ends = []
+    for x in (0, width):
+        if x1 != x2:
+            ends.append((x, y1 + (y2 - y1) * (x - x1) / (x2 - x1)))
+    for y in (0, height):
+        if y1 != y2:
+            ends.append((x1 + (x2 - x1) * (y - y1) / (y2 - y1), y))
+    inside = [e for e in ends if -0.01 <= e[0] <= width + 0.01 and -0.01 <= e[1] <= height + 0.01]
+    return min(inside), max(inside)
+
+
+def configuration(width=960, height=640):
+    """The ten points and ten lines, unpainted, for the home page."""
+    scale = width / WIDTH
+    centre, *first = [(x * scale, y * scale) for x, y in (CENTRE, *TRIANGLE)]
+    second, hits = theorem(centre, first, RATIOS)
+    lines = [(centre, v) for v in first]
+    lines += [(tri[i], tri[j]) for tri in (first, second) for i, j in SIDES]
+    shapes = [line(*across(*pair, width, height), "") for pair in lines]
+    shapes.append(line(*across(hits[0], hits[1], width, height), "axis"))
+    for tri, cls in ((first, "near"), (second, "far")):
+        points = " ".join(f"{num(x)},{num(y)}" for x, y in tri)
+        shapes.append(f'<polygon class="{cls}" points="{points}"/>')
+    shapes += [dot(p, "", 7) for p in (centre, *first, *second)]
+    shapes += [dot(p, "axis", 7) for p in hits]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+            f'width="{width}" height="{height}">{"".join(shapes)}</svg>\n').replace(' class=""', "")
+
+
+def figure(centre, triangle, ratios):
+    """The SVG of the theorem on its dark plate."""
+    first = triangle
+    second, hits = theorem(centre, first, ratios)
 
     # The axis runs through the outermost meeting points, edge to edge.
     ends = max(((p, q) for p in hits for q in hits),
@@ -134,7 +181,7 @@ def figure(centre, triangle, ratios):
     shapes += [line(centre, along(centre, v, 1.15), "ray") for v in second]
 
     # Corresponding sides extended to meet on the Desargues axis.
-    for (i, j), hit in zip(sides, hits):
+    for (i, j), hit in zip(SIDES, hits):
         for tri in (first, second):
             shapes.append(line(nearer(hit, tri[i], tri[j]), hit, "ext"))
 
@@ -179,9 +226,11 @@ def figure(centre, triangle, ratios):
 
 
 def main() -> None:
-    out = Path(__file__).resolve().parent.parent / "assets" / "desargues.svg"
-    out.write_text(figure(CENTRE, TRIANGLE, RATIOS))
-    print(f"wrote {out}")
+    assets = Path(__file__).resolve().parent.parent / "assets"
+    for name, drawing in (("configuration", configuration()),
+                          ("desargues", figure(CENTRE, TRIANGLE, RATIOS))):
+        (assets / f"{name}.svg").write_text(drawing)
+        print(f"wrote assets/{name}.svg")
 
 
 if __name__ == "__main__":
