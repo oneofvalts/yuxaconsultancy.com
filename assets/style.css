@@ -27,38 +27,28 @@
   src: url("fonts/GoMono-Regular.woff2") format("woff2");
   font-display: swap;
 }
-/* The signs of logic that Go Mono lacks */
-@font-face {
-  font-family: "Go Mono";
-  src: url("fonts/JuliaMono-Symbols.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+2200, U+2203, U+2227, U+2260, U+27E8-27E9;
-}
-
-/* Colours: the ef-elea-light and ef-elea-dark palettes of
-   https://github.com/protesilaos/ef-themes, unchanged. */
+/* Colours: a palette of our own on light paper, and in the dark theme that of
+   ef-elea-dark, https://github.com/protesilaos/ef-themes, unchanged. */
 :root {
   color-scheme: light;
-  --paper: #edf5e2;
-  --wash: #e3e9d6;
-  --line: #d0d7ca;
-  --edge: #a5aaaf;
-  --ink: #221321;
-  --muted: #676470;
-  --accent: #007047;
-  --on-accent: #edf5e2;
-  --computing: #444fcf;
-  --art: #88541f;
-  --keyword: #894852;
-  --name: #355500;
-  --type: #162f8f;
-  --comment: #4f677f;
+  --paper: #fafaf7;
+  --wash: #eff1eb;
+  --line: #dcdfd7;
+  --edge: #a4aca4;
+  --ink: #161d1a;
+  --muted: #5b645f;
+  --accent: #006b47;
+  --on-accent: #ffffff;
+  --computing: #2b41cf;
+  --art: #a8480c;
+  --maths-panel: #0d4031;
+  --computing-panel: #15245f;
   --serif: "Source Serif 4", Georgia, serif;
   --mono: "Go Mono", ui-monospace, monospace;
   --gutter: clamp(1.25rem, 5vw, 4rem);
-  --space: clamp(2.6rem, 5.2vw, 4.75rem);
+  --space: clamp(2.25rem, 3.9vw, 3.5rem);
   --gap: clamp(1.75rem, 3.6vw, 3.5rem);
-  --header: 4.75rem;
+  --header: 4.25rem;
   background: var(--paper);
   scroll-padding-top: calc(var(--header) + 1rem);
   -webkit-text-size-adjust: 100%;
@@ -75,10 +65,8 @@
   --on-accent: #222524;
   --computing: #78afff;
   --art: #cfb27f;
-  --keyword: #eba8a8;
-  --name: #7fca5a;
-  --type: #6fcfd2;
-  --comment: #99bfcf;
+  --maths-panel: #203a2f;
+  --computing-panel: #26486c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -93,20 +81,26 @@
     --on-accent: #222524;
     --computing: #78afff;
     --art: #cfb27f;
-    --keyword: #eba8a8;
-    --name: #7fca5a;
-    --type: #6fcfd2;
-    --comment: #99bfcf;
+    --maths-panel: #203a2f;
+    --computing-panel: #26486c;
   }
+}
+/* The panels are dark in both themes, so their colours are those of the dark one. */
+.panel {
+  --ink: #eaf2ef;
+  --accent: #50cf89;
+  --computing: #78afff;
+  --art: #cfb27f;
 }
 /* Each field of YUXA has its own colour. */
 .maths, .page-maths { --field: var(--accent); }
-.computing, .page-computing { --field: var(--computing); }
+.computing, .page-computing, .page-app { --field: var(--computing); }
 .art, .page-art { --field: var(--art); }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
+  position: relative;
   margin: 0;
   color: var(--ink);
   font: 1.0625rem/1.62 Go, system-ui, sans-serif;
@@ -293,103 +287,93 @@ header button:hover, .menu-toggle[aria-expanded="true"] { background: var(--wash
 .actions .action { margin: 0; }
 .actions a:not(.action) { color: var(--muted); font-size: 0.93rem; }
 
-/* Home page: the opening and one chapter for each field. Drawings and code run
-   to the edge of the window; --margin is where the text of the page begins. */
+/* Home page: the opening and a row for each field. The panels run to the edge of
+   the window; --margin is where the text of the page begins. */
 .opening, .chapter {
   --margin: max(var(--gutter), (100cqw - 72rem) / 2);
   container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.opening > .text, .chapter > .text {
-  align-self: center;
-  padding: var(--space) var(--gap) var(--space) var(--margin);
-}
-.opening > .text { padding-right: 0; }
+.opening > .text { align-self: center; padding: var(--space) 0 var(--space) var(--margin); }
 .opening h1 { font-size: clamp(2rem, 5.35vw, 4.5rem); line-height: 1.08; letter-spacing: -0.04em; }
 .opening h1 a, .chapter h2, .links a { color: var(--field); text-decoration: none; }
-.opening h1 a:hover, .chapter h2 a:hover, .links a:hover { color: var(--field); text-decoration: underline; }
-.opening .lead { margin-top: 1.6rem; max-width: min(33rem, 92%); }
-.opening figure { align-self: center; padding: clamp(1rem, 2.4vw, 2rem) var(--gutter) clamp(1rem, 2.4vw, 2rem) 0; }
+.opening h1 a:hover, .chapter h2 a:hover { color: var(--field); text-decoration: underline; }
+.opening .lead { margin-top: 1.4rem; max-width: min(33rem, 92%); }
+.opening figure { align-self: center; padding: clamp(0.75rem, 1.8vw, 1.5rem) var(--gutter) clamp(0.75rem, 1.8vw, 1.5rem) clamp(0rem, 2.4vw, 3rem); }
 .opening svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: clamp(18rem, 100svh - var(--header) - 8.5rem, 46rem);
+  max-height: clamp(17rem, 100svh - var(--header) - 7rem, 40rem);
 }
 .opening g { color: var(--field); }
-.opening figcaption, .chapter figcaption {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
+
+.chapter { min-height: clamp(19rem, 30vw, 38rem); padding: 0; border: 0; }
+.chapter > .text {
+  --gap: clamp(1.25rem, 2.6vw, 3rem);
+  align-self: center;
+  padding: var(--space) var(--gap) var(--space) var(--margin);
 }
-.opening figcaption { max-width: 30rem; margin: 0.9rem auto 0; text-align: center; text-wrap: balance; }
-
-.chapter { padding: 0; }
-.chapter h2 { font-size: clamp(2.1rem, 3.9vw, 3.4rem); }
-.chapter p { margin-top: 1rem; max-width: 36rem; font-size: clamp(1.05rem, 1.35vw, 1.18rem); }
-.links { list-style: none; margin: 1.75rem 0 0; padding: 0; }
-.links li { border-top: 1px solid var(--line); }
-.links li:last-child { border-bottom: 1px solid var(--line); }
-.links a { display: block; padding: 0.8rem 0; font-weight: 500; }
-
-.maths > .text { padding-inline: var(--gap) var(--margin); }
-.maths figure { order: -1; }
-.maths svg { display: block; width: 100%; height: auto; stroke: var(--ink); stroke-width: 1.6; }
-.maths polygon { fill: var(--field); fill-opacity: 0.2; stroke: none; }
-.maths .far { fill-opacity: 0.34; }
-.maths circle { fill: var(--ink); stroke: var(--paper); stroke-width: 3; }
-.maths .axis { stroke: var(--field); stroke-width: 3; }
-.maths circle.axis { fill: var(--field); stroke: var(--paper); }
-.maths figcaption { padding: 0.75rem var(--gap) var(--space) var(--margin); }
-
-.computing figure {
+.chapter h2 { font-size: clamp(2.1rem, 3.7vw, 3.25rem); }
+.chapter p { margin-top: 0.9rem; max-width: 34rem; font-size: clamp(1.05rem, 1.3vw, 1.15rem); }
+.links {
+  list-style: none;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: var(--space) var(--margin) var(--space) var(--gap);
-  background: var(--wash);
+  flex-wrap: wrap;
+  gap: 0 1.15rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
 }
-pre { margin: 0; overflow-x: auto; font: clamp(0.75rem, 1.5vw, 1.15rem)/1.7 var(--mono); }
-pre code { font-size: 1em; }
-.keyword { color: var(--keyword); }
-.name { color: var(--name); }
-.type { color: var(--type); }
-.comment { color: var(--comment); }
-.computing figcaption { margin-top: 1.5rem; }
-
-.chapter.art { grid-template-columns: minmax(0, 1fr); }
-.art > .text {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  padding-right: var(--margin);
+.links a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 500;
+  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
 }
-.art > .text > div { padding-right: var(--gap); }
-.art .links { margin: 0 0 0.35rem var(--gap); }
-.showcase { display: flex; gap: 3px; }
-.showcase a { flex: var(--r) 1 0; min-width: 0; }
-.showcase img { width: 100%; height: 100%; object-fit: cover; }
-.art figcaption { padding: 0.75rem var(--margin) var(--space); }
+.links a:hover { text-decoration: underline 2px; }
 
+.panel { display: grid; overflow: hidden; }
+.panel svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); }
+.maths .panel { padding: clamp(0.75rem, 1.6vw, 1.5rem); background: var(--maths-panel); }
+.maths polygon { fill: var(--ink); fill-opacity: 0.1; stroke: none; }
+.maths .far { fill-opacity: 0.17; }
+.maths line { stroke: var(--field); stroke-width: 3.6; }
+.maths .ray { stroke: var(--ink); stroke-width: 1.5; stroke-opacity: 0.5; }
+.maths .axis { stroke: var(--ink); }
+/* The automaton is 300 cells wide, so its cells are squares of 4 or 6 pixels. */
+.automaton {
+  background: var(--computing-panel) url("automaton.png") 4% 100% / 1200px auto;
+  image-rendering: pixelated;
+}
+@media (min-width: 100rem) { .automaton { background-size: 1800px auto; } }
+.showcase { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / 23fr 27fr; gap: 3px; }
+.showcase > :first-child { grid-row: span 2; }
+.showcase :is(a, picture, img) { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.youtube h2 { font-size: clamp(1.85rem, 2.55vw, 2.6rem); }
+.series { list-style: none; margin: 1rem 0 0; padding: 0; }
+.series li + li { margin-top: 0.7rem; }
+.series h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.015em; }
+.series p { margin-top: 0.1rem; font-size: 1rem; }
+.youtube .panel { background: #222524; }
+.youtube .panel :is(a, picture, img) { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 0; }
+
+@media (min-width: 46.01rem) and (orientation: landscape), (min-width: 56.01rem) {
+  .chapter > figure { min-height: 0; contain: size; }
+  :is(.maths, .art) > .text { padding-inline: var(--gap) var(--margin); }
+  :is(.maths, .art) > figure { order: -1; }
+}
 @media (max-width: 46rem), (max-width: 56rem) and (orientation: portrait) {
-  .opening, .chapter { grid-template-columns: minmax(0, 1fr); }
-  .opening > .text, .chapter > .text { padding: var(--space) var(--gutter) 1.75rem; }
-  .opening > .text { padding-block: 1.75rem 0; }
+  .opening, .chapter { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .opening > .text { padding: 1.6rem var(--gutter) 0; }
   .opening h1 { font-size: clamp(1.75rem, 10.8vw, 4.5rem); }
   .opening .lead { margin-top: 1rem; font-size: 1.05rem; }
-  .opening figure { padding: 1.25rem var(--gutter) 2rem; }
-  .opening svg { max-height: clamp(18rem, 52svh, 40rem); }
-  .maths figure { order: 0; }
-  .maths figcaption { padding: 0.75rem var(--gutter) var(--space); }
-  .computing figure { padding: 1.75rem var(--gutter) 2rem; }
-  pre { font-size: clamp(0.65rem, 3.4vw, 1rem); }
-  .art > .text { grid-template-columns: minmax(0, 1fr); }
-  .art > .text > div { padding-right: 0; }
-  .art .links { margin: 1.75rem 0 0; }
-  .showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .showcase > :first-child { grid-row: span 2; }
-  .art figcaption { padding: 0.75rem var(--gutter) var(--space); }
+  .opening figure { padding: 1rem var(--gutter) 1.25rem; }
+  .opening svg { max-height: clamp(17rem, 50svh, 40rem); }
+  .chapter > .text { padding: var(--space) var(--gutter) 1.6rem; }
+  .chapter > figure { aspect-ratio: 8 / 5; }
+  @media (min-width: 36rem) { .chapter > figure { aspect-ratio: 2 / 1; } }
 }
 
 /* Services, projects and channel */
@@ -445,17 +429,17 @@ pre code { font-size: 1em; }
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: var(--gap);
-  margin-top: 2.25rem;
+  margin-top: 1.75rem;
 }
 .service + .service {
   border-top: 1px solid var(--line);
-  margin-top: 2.75rem;
-  padding-top: 2.75rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
 }
 .features {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.6rem var(--gap);
+  gap: 1.35rem var(--gap);
 }
 .related-app .wrap, .app-hero-title {
   display: flex;
@@ -503,8 +487,14 @@ audio { display: block; width: 100%; }
 code { font-family: var(--mono); font-size: 0.93em; }
 
 /* Contact and footer */
-.contact { background: var(--wash); }
-.back-link { display: inline-block; margin-top: 1.8rem; font-size: 0.95rem; }
+.contact .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem var(--gap);
+}
+.contact .buttons { margin-top: 0; }
+.back-link { display: inline-block; margin-top: 1rem; font-size: 0.95rem; }
 footer.site { padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: 0.94rem; }
 footer .wrap { flex-wrap: wrap; }
 .social, .shelf ul { list-style: none; padding: 0; margin: 0; }
@@ -694,6 +684,7 @@ dialog.viewer[open] {
 }
 
 @media (max-width: 60rem) {
+  .contact .wrap { grid-template-columns: minmax(0, 1fr); }
   .specs { grid-template-columns: 1fr 1fr; }
   .service { grid-template-columns: 1fr; gap: 1.4rem; }
   .columns { gap: 1.5rem; }

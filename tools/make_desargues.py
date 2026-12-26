@@ -9,9 +9,8 @@ corresponding sides meeting on one line, the axis.
 
 Writes two drawings:
 
-- assets/configuration.svg, for the home page: the ten points and ten lines
-  of the theorem, the lines running off the edges. style.css gives it the
-  colours of the light and the dark theme.
+- assets/configuration.svg, for the maths panel of the home page. style.css
+  gives it its colours.
 - assets/desargues.svg (600 x 400, the aspect ratio of the photographs), the
   same theorem on a dark plate, in the ef-elea-dark spectrum of the YouTube
   banner. The WhatsApp pictures use it.
@@ -20,6 +19,7 @@ The figures are computed, not traced: the second triangle is the first seen
 from the centre, each vertex pushed out along its ray, and the three meeting
 points come out collinear because the theorem says so; theorem() checks it.
 """
+from math import hypot
 from pathlib import Path
 
 WIDTH, HEIGHT = 600, 400
@@ -57,9 +57,13 @@ def along(p, q, t):
     return (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
 
 
+def dist(p, q):
+    return hypot(p[0] - q[0], p[1] - q[1])
+
+
 def nearer(p, v, w):
     """Of v and w, the one nearer to p."""
-    return min((v, w), key=lambda u: (u[0] - p[0]) ** 2 + (u[1] - p[1]) ** 2)
+    return min((v, w), key=lambda u: dist(u, p))
 
 
 def num(v):
@@ -88,36 +92,30 @@ def theorem(centre, first, ratios):
     return second, hits
 
 
-def across(p, q, width, height):
-    """The line pq from edge to edge of the frame."""
-    (x1, y1), (x2, y2) = p, q
-    ends = []
-    for x in (0, width):
-        if x1 != x2:
-            ends.append((x, y1 + (y2 - y1) * (x - x1) / (x2 - x1)))
-    for y in (0, height):
-        if y1 != y2:
-            ends.append((x1 + (x2 - x1) * (y - y1) / (y2 - y1), y))
-    inside = [e for e in ends if -0.01 <= e[0] <= width + 0.01 and -0.01 <= e[1] <= height + 0.01]
-    return min(inside), max(inside)
+def configuration():
+    """The theorem on the maths panel of the home page. Corresponding sides
+    share a colour, so each colour can be seen to meet on the axis."""
+    centre, first = (106, 464), ((302, 474), (468, 390), (356, 311))
+    second, hits = theorem(centre, first, (2.39, 1.69, 1.38))
+    points = [centre, *first, *second, *hits]
+    margin = 34
+    left, top = (min(p[k] for p in points) - margin for k in (0, 1))
+    right, bottom = (max(p[k] for p in points) + margin for k in (0, 1))
 
-
-def configuration(width=960, height=640):
-    """The ten points and ten lines, unpainted, for the home page."""
-    scale = width / WIDTH
-    centre, *first = [(x * scale, y * scale) for x, y in (CENTRE, *TRIANGLE)]
-    second, hits = theorem(centre, first, RATIOS)
-    lines = [(centre, v) for v in first]
-    lines += [(tri[i], tri[j]) for tri in (first, second) for i, j in SIDES]
-    shapes = [line(*across(*pair, width, height), "") for pair in lines]
-    shapes.append(line(*across(hits[0], hits[1], width, height), "axis"))
+    shapes = []
     for tri, cls in ((first, "near"), (second, "far")):
-        points = " ".join(f"{num(x)},{num(y)}" for x, y in tri)
-        shapes.append(f'<polygon class="{cls}" points="{points}"/>')
-    shapes += [dot(p, "", 7) for p in (centre, *first, *second)]
-    shapes += [dot(p, "axis", 7) for p in hits]
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-            f'width="{width}" height="{height}">{"".join(shapes)}</svg>\n').replace(' class=""', "")
+        corners = " ".join(f"{num(x)},{num(y)}" for x, y in tri)
+        shapes.append(f'<polygon class="{cls}" points="{corners}"/>')
+    shapes += [line(centre, v, "ray") for v in second]
+    # The axis runs on past the frame, to the edges of the panel.
+    shapes.append(line(along(hits[0], hits[1], -9), along(hits[0], hits[1], 9), "axis"))
+    for (i, j), hit, field in zip(SIDES, hits, ("maths", "computing", "art")):
+        for tri in (first, second):
+            start = max((tri[i], tri[j]), key=lambda v: dist(v, hit))
+            shapes.append(line(start, hit, field))
+    box = " ".join(num(v) for v in (left, top, right - left, bottom - top))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" '
+            f'stroke-linecap="round">{"".join(shapes)}</svg>\n')
 
 
 def figure(centre, triangle, ratios):

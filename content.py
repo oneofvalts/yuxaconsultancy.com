@@ -95,10 +95,6 @@ PAGES = {
                 "Üç renkli yonca düğümü. Birinci yayı koordinat ağı, ikincisini kural "
                 "110’un hücreleri, üçüncüsünü ahşap damarı kaplıyor."
             ),
-            "caption": (
-                "Bu yonca düğümünün her kesişiminde üç renk buluşuyor. Bu boyama, düğümün "
-                "çözülemeyeceğini kanıtlıyor."
-            ),
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Randevu al",
@@ -153,10 +149,6 @@ PAGES = {
             "drawing": (
                 "A trefoil knot in three colours. A coordinate mesh covers the first arc, "
                 "the cells of rule 110 the second and wood grain the third."
-            ),
-            "caption": (
-                "Three colours meet at every crossing of this trefoil knot. The colouring "
-                "proves that the knot can’t be untied."
             ),
         },
         "cta_whatsapp": "WhatsApp",
@@ -215,10 +207,6 @@ PAGES = {
                 "Nœud de trèfle en trois couleurs. Un maillage de coordonnées couvre le "
                 "premier arc, les cellules de la règle 110 le deuxième et les veines du "
                 "bois le troisième."
-            ),
-            "caption": (
-                "À chaque croisement de ce nœud de trèfle, trois couleurs se rencontrent. "
-                "Ce coloriage prouve qu’on ne peut pas le dénouer."
             ),
         },
         "cta_whatsapp": "WhatsApp",
@@ -408,10 +396,6 @@ MATHS = {
                     "modeller kuruyor, ispatları Lean 4’te biçimselleştiriyor."
                 ),
                 "alt": "Desargues teoreminin on noktası ve on doğrusu",
-                "caption": (
-                    "Desargues teoremi. <a href='#youtube'>YouTube derslerimizde</a> bu "
-                    "teoremi Lean 4 ile biçimselleştiriyoruz."
-                ),
             },
             "ids": {"offers": "hizmetler", "contact": "iletisim"},
             "heading": "Matematik",
@@ -548,10 +532,6 @@ MATHS = {
                     "researchers and formalises proofs in Lean 4."
                 ),
                 "alt": "The ten points and ten lines of Desargues’s theorem",
-                "caption": (
-                    "Desargues’s theorem. We formalise it in Lean 4 in our "
-                    "<a href='#youtube'>YouTube lessons</a>."
-                ),
             },
             "ids": {"offers": "services", "contact": "contact"},
             "heading": "Mathematics",
@@ -684,10 +664,6 @@ MATHS = {
                     "avec des chercheurs et formalise des preuves en Lean 4."
                 ),
                 "alt": "Les dix points et les dix droites du théorème de Desargues",
-                "caption": (
-                    "Le théorème de Desargues. Nous le formalisons en Lean 4 dans nos "
-                    "<a href='#youtube'>cours sur YouTube</a>."
-                ),
             },
             "ids": {"offers": "services", "contact": "contact"},
             "heading": "Mathématiques",
@@ -822,6 +798,7 @@ MATHS = {
 # Computer science: programming lessons, AI and automation, and YUXA's apps.
 COMPUTING = {
     "person": "Abdullah Uyu",
+    "panel": "automaton",
     "ornament": "rule110",
     "image": "assets/og.png",
     "booking": True,
@@ -841,19 +818,9 @@ COMPUTING = {
                     "yazılımlarına iş akışları ve yapay zekâ ajanları ekliyor, kendi Android "
                     "uygulamalarımızı geliştiriyoruz."
                 ),
-                "proof": """\
-/-- Düğümün üç yayı var. k numaralı
-kesişimde k yayı üstten, öteki ikisi
-alttan geçer. -/
-theorem yonca :
-    ∃ renk : Fin 3 → Fin 3, ∀ k,
-      renk k ≠ renk (k + 1) ∧
-      renk k ≠ renk (k + 2) ∧
-      renk (k + 1) ≠ renk (k + 2) :=
-  ⟨id, by decide⟩""",
-                "caption": (
-                    "Bu Lean 4 ispatı, sayfanın başındaki düğümün her kesişiminde üç rengin "
-                    "buluştuğunu gösteriyor."
+                "alt": (
+                    "Kural 110 hücresel özdevinimi. Düzenli bir zeminde ilerleyen yapılar "
+                    "çarpışıyor."
                 ),
             },
             "ids": {"offers": "hizmetler", "apps": "uygulamalar", "contact": "iletisim"},
@@ -951,18 +918,9 @@ theorem yonca :
                     "AI agents to the software that teams use, and we develop our own Android "
                     "apps."
                 ),
-                "proof": """\
-/-- The knot has three arcs. At crossing k,
-arc k passes over the other two. -/
-theorem trefoil :
-    ∃ colour : Fin 3 → Fin 3, ∀ k,
-      colour k ≠ colour (k + 1) ∧
-      colour k ≠ colour (k + 2) ∧
-      colour (k + 1) ≠ colour (k + 2) :=
-  ⟨id, by decide⟩""",
-                "caption": (
-                    "This Lean 4 proof shows that three colours meet at every crossing of the "
-                    "knot at the top of the page."
+                "alt": (
+                    "The rule 110 cellular automaton. Structures moving over a regular "
+                    "background collide."
                 ),
             },
             "ids": {"offers": "services", "apps": "apps", "contact": "contact"},
@@ -1057,18 +1015,9 @@ theorem trefoil :
                     "des automatisations et des agents d’IA aux logiciels des équipes et "
                     "développons nos propres applications Android."
                 ),
-                "proof": """\
-/-- Le nœud a trois arcs. Au croisement k,
-l’arc k passe au-dessus des deux autres. -/
-theorem trefle :
-    ∃ couleur : Fin 3 → Fin 3, ∀ k,
-      couleur k ≠ couleur (k + 1) ∧
-      couleur k ≠ couleur (k + 2) ∧
-      couleur (k + 1) ≠ couleur (k + 2) :=
-  ⟨id, by decide⟩""",
-                "caption": (
-                    "Cette preuve en Lean 4 montre que trois couleurs se rencontrent à chaque "
-                    "croisement du nœud en haut de la page."
+                "alt": (
+                    "L’automate cellulaire de la règle 110. Des structures mobiles se heurtent "
+                    "sur un fond régulier."
                 ),
             },
             "ids": {"offers": "services", "apps": "applications", "contact": "contact"},
@@ -1196,10 +1145,6 @@ ART = {
                     "Durmuş Uyu ahşaptan kutu, bardak, kâse ve kaşık oyuyor. Sipariş üzerine "
                     "çalışıyor, yeni başlayanlar ve gruplar için oyma atölyeleri düzenliyor."
                 ),
-                "caption": (
-                    "Türk üçgeni oymalı çınar bardak, halı desenli kutu ve küçük kestane "
-                    "bardak."
-                ),
             },
             "ids": {
                 "gallery": "eserler",
@@ -1321,10 +1266,6 @@ ART = {
                     "Durmuş Uyu carves boxes, cups, bowls and spoons from wood. He takes "
                     "commissions and runs carving workshops for beginners and groups."
                 ),
-                "caption": (
-                    "A cup in plane wood carved with Turkish triangles, a box painted with a "
-                    "rug pattern and a small chestnut cup."
-                ),
             },
             "ids": {
                 "gallery": "works",
@@ -1440,10 +1381,6 @@ ART = {
                     "Durmuş Uyu sculpte dans le bois des boîtes, des tasses, des bols et des "
                     "cuillères. Il travaille sur commande et anime des ateliers pour les "
                     "débutants et les groupes."
-                ),
-                "caption": (
-                    "Une tasse en platane sculptée de triangles turcs, une boîte peinte d’un "
-                    "motif de tapis et une petite tasse en châtaignier."
                 ),
             },
             "ids": {

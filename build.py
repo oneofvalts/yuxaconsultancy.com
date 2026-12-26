@@ -252,7 +252,7 @@ def document(
     head += [
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222524">',
-        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf5e2">',
+        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf7">',
         f'<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
@@ -411,17 +411,10 @@ def service_groups(offers, t):
     return "".join(groups)
 
 
-def youtube_showcase(lang, prefix, *, compact=False):
+def youtube_showcase(lang, prefix):
     yt = C.YOUTUBE
     w = yt["pages"][lang]
     t = lambda s: typo(lang, s)  # noqa: E731
-    series = ""
-    if not compact:
-        episodes = "".join(
-            f'<div><h3>{t(title)}</h3><p>{t(desc)}</p></div>'
-            for title, desc in w["series"]
-        )
-        series = f'<div class="columns">{episodes}</div>'
     return (
         '<div class="channel">'
         f'<a {link(yt["url"], "me")} tabindex="-1" aria-hidden="true">'
@@ -430,14 +423,15 @@ def youtube_showcase(lang, prefix, *, compact=False):
         f'<h2>{t(w["title"])}</h2>'
         f'<p>{t(w["lead"])}</p>'
         f'<a class="action" {link(yt["url"], "me")}>{ICONS["youtube"]}{t(w["cta"])}</a>'
-        f'</div></div>{series}'
+        "</div></div>"
     )
 
 
-def contact_section(anchor, title, lead, buttons, back=""):
-    return section(
-        anchor, title, f'<p class="contact-lead">{lead}</p>', buttons, back, cls="contact"
-    )
+def contact_section(anchor, title, buttons, *, lead="", back=""):
+    """The way to reach us: the words on one side, the buttons on the other."""
+    lead = lead and f"<p>{lead}</p>"
+    words = f"<div><h2>{title}</h2>{lead}</div>"
+    return section(anchor, None, words, f"<div>{buttons}{back}</div>", cls="contact")
 
 
 # Structured data: one node per thing, linked by @id across the pages.
@@ -550,40 +544,26 @@ def app_summary(spec, lang, prefix):
     )
 
 
-LEAN = re.compile(
-    r"(?P<comment>/-.*?-/)|\b(?P<keyword>theorem|by)\b|(?<=theorem )(?P<name>\w+)|\b(?P<type>Fin)\b",
-    re.DOTALL,
-)
-
-
-def lean(source):
-    """Lean source as HTML, marked up for the colours of the stylesheet."""
-    marked = LEAN.sub(lambda m: f'<span class="{m.lastgroup}">{m[0]}</span>', esc(source))
-    return f'<pre><code translate="no">{marked}</code></pre>'
-
-
 def showcase(spec, lang, prefix):
-    """A row of photographs, each linked to its piece on the work page."""
+    """Photographs of three pieces, each linked to its place on the work page."""
     page = f"{prefix}{spec['pages'][lang]['path']}"
-    jpeg = {stem: f"{spec['photo_dir']}{stem}-1000.jpg" for stem, _ in spec["showcase"]}
-    ratio = {stem: copy_size(path)[0] / copy_size(path)[1] for stem, path in jpeg.items()}
     links = []
     for stem, slug in spec["showcase"]:
-        width, height = copy_size(jpeg[stem])
+        jpeg = f"{spec['photo_dir']}{stem}-1000.jpg"
+        width, height = copy_size(jpeg)
         # The WebP copies are at most as wide as the largest JPEG.
         full = copy_size(f"{spec['photo_dir']}{stem}-2000.jpg")[0]
         copies = ", ".join(
             f"{prefix}assets/showcase/{stem}-{w}.webp {min(w, full)}w" for w in (640, 1280)
         )
-        share = 100 * ratio[stem] / sum(ratio.values())
         alt = typo(lang, spec["photo_alt"][lang].format(product_name(spec, slug, lang)))
         links.append(
-            f'<a style="--r:{ratio[stem]:.3f}" href="{page}#{slug}"><picture>'
-            f'<source type="image/webp" sizes="(max-width: 56rem) 50vw, {share:.0f}vw" srcset="{copies}">'
-            f'<img src="{prefix}{jpeg[stem]}" width="{width}" height="{height}" '
+            f'<a href="{page}#{slug}"><picture>'
+            f'<source type="image/webp" sizes="(max-width: 56rem) 54vw, 27vw" srcset="{copies}">'
+            f'<img src="{prefix}{jpeg}" width="{width}" height="{height}" '
             f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture></a>'
         )
-    return f'<div class="showcase">{"".join(links)}</div>'
+    return f'<figure class="showcase">{"".join(links)}</figure>'
 
 
 def chapter_links(spec, lang):
@@ -611,15 +591,31 @@ def chapter(key, lang, prefix):
     if "showcase" in spec:
         visual = showcase(spec, lang, prefix)
     elif "drawing" in spec:
-        visual = inline_svg(spec["drawing"], t(words["alt"]))
+        visual = f'<figure class="panel">{inline_svg(spec["drawing"], t(words["alt"]))}</figure>'
     else:
-        visual = lean(words["proof"])
+        visual = f'<figure class="panel {spec["panel"]}" role="img" aria-label="{esc(t(words["alt"]))}"></figure>'
     return (
         f'<section id="{page["ids"][key]}" class="chapter {key}">\n'
-        f'<div class="text"><div><h2><a href="{target}">{t(w["heading"])}</a></h2>'
-        f'<p>{t(words["text"])}</p></div><ul class="links">{links}</ul></div>\n'
-        f'<figure>{visual}<figcaption>{t(words["caption"])}</figcaption></figure>\n'
-        "</section>"
+        f'<div class="text"><h2><a href="{target}">{t(w["heading"])}</a></h2>'
+        f'<p>{t(words["text"])}</p><ul class="links">{links}</ul></div>\n'
+        f"{visual}\n</section>"
+    )
+
+
+def channel_chapter(lang, prefix):
+    """The YouTube channel, in the last chapter of the home page."""
+    yt = C.YOUTUBE
+    w = yt["pages"][lang]
+    t = lambda s: typo(lang, s)  # noqa: E731
+    series = "".join(
+        f"<li><h3>{t(title)}</h3><p>{t(text)}</p></li>" for title, text in w["series"]
+    )
+    return (
+        f'<section id="{C.PAGES[lang]["ids"]["youtube"]}" class="chapter youtube">\n'
+        f'<div class="text"><h2>{t(w["title"])}</h2><ul class="series">{series}</ul>'
+        f'<a class="action" {link(yt["url"], "me")}>{ICONS["youtube"]}{t(w["cta"])}</a></div>\n'
+        f'<figure class="panel"><a {link(yt["url"], "me")} tabindex="-1" aria-hidden="true">'
+        f'{cover_img(yt["banner"], w["banner_alt"], prefix)}</a></figure>\n</section>'
     )
 
 
@@ -636,8 +632,7 @@ def opening(lang):
         '<div class="opening">\n'
         f'<div class="text"><h1>{t(words["title"].format(**fields))}</h1>'
         f'<p class="lead">{t(words["lead"])}</p></div>\n'
-        f'<figure>{inline_svg("trefoil.svg", t(words["drawing"]))}'
-        f'<figcaption>{t(words["caption"])}</figcaption></figure>\n'
+        f'<figure>{inline_svg("trefoil.svg", t(words["drawing"]))}</figure>\n'
         "</div>"
     )
 
@@ -651,10 +646,11 @@ def home_page(lang):
         '<main id="main">',
         opening(lang),
         *(chapter(key, lang, prefix) for key in C.WORK_PAGES),
-        section(page["ids"]["youtube"], None, youtube_showcase(lang, prefix)),
+        channel_chapter(lang, prefix),
         contact_section(
-            page["ids"]["contact"], t(page["contact_title"]), t(page["contact_lead"]),
+            page["ids"]["contact"], t(page["contact_title"]),
             contact_buttons(page, email_label=C.EMAIL),
+            lead=t(page["contact_lead"]),
         ),
         "</main>",
         footer(t(page["footer"])),
@@ -827,7 +823,7 @@ def work_page(key, lang):
         sections.append(section(ids["apps"], t(w["apps_title"]), f'<div class="pair apps">{apps}</div>'))
 
     if spec.get("show_youtube"):
-        sections.append(section(None, None, youtube_showcase(lang, prefix, compact=True)))
+        sections.append(section(None, None, youtube_showcase(lang, prefix)))
 
     if spec.get("show_kasik_callout") and "kasik_callout" in w:
         kc = w["kasik_callout"]
@@ -840,9 +836,10 @@ def work_page(key, lang):
         sections.append(section(None, None, callout, cls="related-app"))
 
     sections.append(contact_section(
-        ids["contact"], t(w["contact_title"]), t(w["contact_lead"]),
+        ids["contact"], t(w["contact_title"]),
         contact_buttons(page, email_label=C.EMAIL, **buttons),
-        f'<a class="back-link" href="{prefix}{page["path"]}">{t(page["back"])}</a>',
+        lead=t(w["contact_lead"]),
+        back=f'<a class="back-link" href="{prefix}{page["path"]}">{t(page["back"])}</a>',
     ))
     body = "\n".join([
         header(lang=lang, prefix=prefix, current=key),
@@ -936,8 +933,8 @@ def studio_body(spec, lang, page, w, prefix):
             f'<a class="action" href="{privacy_href}">{t(w["privacy_cta"])}</a>',
         ),
         contact_section(
-            ids["contact"], t(w["contact_title"]), t(w["contact_lead"]), support,
-            all_apps_link(key, lang, prefix),
+            ids["contact"], t(w["contact_title"]), support,
+            lead=t(w["contact_lead"]), back=all_apps_link(key, lang, prefix),
         ),
         "</main>",
         footer(t(page["footer"])),
@@ -979,11 +976,10 @@ def rhythm_body(spec, lang, page, w, prefix):
             f'<a class="btn" href="{prefix}{C.RITIM_TERMS["path"]}" hreflang="tr">{t(w["terms_link"])}</a>'
             '</div>',
         ),
-        section(
+        contact_section(
             ids["contact"], t(w["contact"]),
             contact_buttons(page, email_label=C.EMAIL, subject=w["heading"], booking=False),
-            all_apps_link(spec["key"], lang, prefix),
-            cls="contact",
+            back=all_apps_link(spec["key"], lang, prefix),
         ),
         "</main>",
         footer(t(page["footer"])),
