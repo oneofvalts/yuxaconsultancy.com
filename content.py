@@ -1,8 +1,9 @@
 """Words and settings for yuxaconsultancy.com; build.py turns them into HTML.
 
-PAGES holds, in each language, the home page and shared site chrome; TEAM
-lists the people of YUXA; WORK_PAGES holds one page per practice area;
-APP_PAGES holds dedicated product pages (such as Konya Spoon Studio);
+PAGES holds, in each language, the opening of the home page and shared site
+chrome; TEAM lists the people of YUXA; WORK_PAGES holds one page per field and
+the chapter that introduces the field on the home page; APP_PAGES holds
+dedicated product pages (such as Konya Spoon Studio);
 KASIK_PRIVACY and RITIM_PRIVACY hold the app privacy policies.
 RITIM_TERMS holds the Turkish terms for Ritim Kaşık.
 
@@ -54,45 +55,50 @@ PAGES = {
     "tr": {
         "path": "",
         "locale": "tr_TR",
-        "title": "YUXA’da matematik, bilgisayar bilimleri, yazılım ve sanat",
+        "title": "YUXA’da matematik, bilgisayar bilimleri ve sanat",
         "description": (
-            "YUXA’da matematik, bilgisayar bilimleri, yazılım ve sanat üzerine çalışıyoruz. "
-            "Derslerimizi, atölyelerimizi, eserlerimizi ve uygulamalarımızı inceleyin."
+            "YUXA’da matematik ve programlama dersleri veriyor, yazılım geliştiriyor ve "
+            "sanat üretiyoruz. Derslerimizi, uygulamalarımızı, eserlerimizi ve "
+            "atölyelerimizi inceleyin."
         ),
         "skip": "İçeriğe geç",
         "home": "Ana sayfa",
         "back": "Ana sayfaya dön",
         "theme_toggle": "Koyu veya açık temaya geç",
         "viewer": {"close": "Kapat", "prev": "Önceki fotoğraf", "next": "Sonraki fotoğraf"},
-        "ids": {"contact": "iletisim", "youtube": "youtube"},
+        "ids": {
+            "maths": "matematik",
+            "computing": "bilgisayar-bilimleri",
+            "art": "sanat",
+            "youtube": "youtube",
+            "contact": "iletisim",
+        },
         "nav_label": "Ana menü",
         "nav": [
             ("maths", "Matematik"),
+            ("computing", "Bilgisayar bilimleri"),
             ("art", "Sanat"),
-            ("kasik", "Konya Kaşığı"),
-            ("ritim", "Ritim Kaşık"),
             ("contact", "İletişim"),
         ],
-        "hero": {
-            "title": "Bir ritmin <em>şekli var mı?</em>",
+        "opening": {
+            "title": "{maths},<br>{computing}<br>ve {art}",
+            "fields": {
+                "maths": "Matematik",
+                "computing": "bilgisayar bilimleri",
+                "art": "sanat",
+            },
             "lead": (
-                "Şimşir kaşıklarla çaldığımız bir ritmi {rings} halkayla çizdik. "
-                "Ses yükseldikçe halkalar büyüyor."
+                "YUXA’da ders veriyor, yazılım geliştiriyor ve sanat üretiyoruz. Yakında "
+                "edebiyat, şiir ve müzik çalışmalarımızı da burada paylaşacağız."
             ),
-            "play": "Ritmi dinle",
-            "pause": "Duraklat",
-            "error": "Kayıt çalınamadı. Tekrar deneyin.",
-        },
-        "studio": {
-            "title": "YUXA’da matematik, bilgisayar bilimleri, yazılım ve sanat üzerine çalışıyoruz.",
-            "example": (
-                "Bir <a href='{spoon}'>Konya kaşığının</a> çanağını "
-                "<a href='{kasik}'>iki yumurta eğrisiyle</a> çiziyoruz. "
-                "Biri iç yüzeyi, diğeri dış yüzeyi belirliyor."
+            "drawing": (
+                "Üç renkli yonca düğümü. Birinci yayı koordinat ağı, ikincisini kural "
+                "110’un hücreleri, üçüncüsünü ahşap damarı kaplıyor."
             ),
-            "next": "Yakında edebiyat, şiir ve müzik çalışmalarımızı da burada paylaşacağız.",
-            "maths": "Dersler ve danışmanlık",
-            "art": "Eserler ve atölyeler",
+            "caption": (
+                "Bu yonca düğümünün her kesişiminde üç renk buluşuyor. Bu boyama, düğümün "
+                "çözülemeyeceğini kanıtlıyor."
+            ),
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Randevu al",
@@ -105,50 +111,53 @@ PAGES = {
             "seçebilirsiniz."
         ),
         "footer": "© 2026 YUXA Consultancy",
-        "apps_title": "Android uygulamaları",
     },
     "en": {
         "path": "en/",
         "locale": "en_GB",
-        "title": "Mathematics, computer science, software and art at YUXA",
+        "title": "Mathematics, computer science and art at YUXA",
         "description": (
-            "Explore mathematics, computer science, software and art at YUXA. "
-            "Meet the people behind our lessons, workshops, artwork and apps."
+            "At YUXA we teach mathematics and programming, build software and make art. "
+            "Explore our lessons, apps, artwork and workshops."
         ),
         "skip": "Skip to content",
         "home": "Home",
         "back": "Back to the home page",
         "theme_toggle": "Switch between dark and light theme",
         "viewer": {"close": "Close", "prev": "Previous photo", "next": "Next photo"},
-        "ids": {"contact": "contact", "youtube": "youtube"},
+        "ids": {
+            "maths": "mathematics",
+            "computing": "computer-science",
+            "art": "art",
+            "youtube": "youtube",
+            "contact": "contact",
+        },
         "nav_label": "Main menu",
         "nav": [
             ("maths", "Maths"),
+            ("computing", "Computer science"),
             ("art", "Art"),
-            ("kasik", "Konya Spoon Studio"),
-            ("ritim", "Ritim Kaşık"),
             ("contact", "Contact"),
         ],
-        "hero": {
-            "title": "What shape <em>is a rhythm?</em>",
+        "opening": {
+            "title": "{maths},<br>{computing}<br>and {art}",
+            "fields": {
+                "maths": "Mathematics",
+                "computing": "computer science",
+                "art": "art",
+            },
             "lead": (
-                "We played a rhythm on boxwood spoons and drew it with {rings} rings. "
-                "The louder the sound, the larger the ring."
+                "At YUXA we teach, build software and make art. We’ll soon be sharing our "
+                "work in literature, poetry and music here too."
             ),
-            "play": "Play the rhythm",
-            "pause": "Pause",
-            "error": "Couldn’t play the recording. Please try again.",
-        },
-        "studio": {
-            "title": "At YUXA we work in mathematics, computer science, software and art.",
-            "example": (
-                "We use <a href='{kasik}'>two egg-shaped curves</a> to draw the bowl of a "
-                "<a href='{spoon}'>Konya spoon</a>. One defines the inside of the bowl, "
-                "the other the outside."
+            "drawing": (
+                "A trefoil knot in three colours. A coordinate mesh covers the first arc, "
+                "the cells of rule 110 the second and wood grain the third."
             ),
-            "next": "We’ll soon be sharing our work in literature, poetry and music here too.",
-            "maths": "Tuition and consulting",
-            "art": "Artwork and workshops",
+            "caption": (
+                "Three colours meet at every crossing of this trefoil knot. The colouring "
+                "proves that the knot can’t be untied."
+            ),
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Book a call",
@@ -161,50 +170,56 @@ PAGES = {
             "time to talk."
         ),
         "footer": "© 2026 YUXA Consultancy",
-        "apps_title": "Android apps",
     },
     "fr": {
         "path": "fr/",
         "locale": "fr_FR",
-        "title": "Mathématiques, informatique, logiciels et art chez YUXA",
+        "title": "Mathématiques, informatique et art chez YUXA",
         "description": (
-            "Chez YUXA, nous travaillons sur les mathématiques, l’informatique, les logiciels "
-            "et l’art. Découvrez nos cours, nos ateliers, nos œuvres et nos applications."
+            "Chez YUXA, nous enseignons les mathématiques et la programmation, développons "
+            "des logiciels et créons des œuvres d’art. Découvrez nos cours, nos "
+            "applications, nos œuvres et nos ateliers."
         ),
         "skip": "Aller au contenu",
         "home": "Accueil",
         "back": "Retour à l’accueil",
         "theme_toggle": "Basculer entre le thème sombre et le thème clair",
         "viewer": {"close": "Fermer", "prev": "Photo précédente", "next": "Photo suivante"},
-        "ids": {"contact": "contact", "youtube": "youtube"},
+        "ids": {
+            "maths": "mathematiques",
+            "computing": "informatique",
+            "art": "art",
+            "youtube": "youtube",
+            "contact": "contact",
+        },
         "nav_label": "Menu principal",
         "nav": [
             ("maths", "Maths"),
+            ("computing", "Informatique"),
             ("art", "Art"),
-            ("kasik", "Konya Spoon Studio"),
-            ("ritim", "Ritim Kaşık"),
             ("contact", "Contact"),
         ],
-        "hero": {
-            "title": "Quelle forme <em>a un rythme ?</em>",
+        "opening": {
+            "title": "{maths},<br>{computing}<br>et {art}",
+            "fields": {
+                "maths": "Mathématiques",
+                "computing": "informatique",
+                "art": "art",
+            },
             "lead": (
-                "Nous avons joué un rythme avec des cuillères en buis puis nous l’avons "
-                "dessiné en {rings} anneaux. Plus le son est fort, plus l’anneau est grand."
+                "Chez YUXA, nous enseignons, développons des logiciels et créons des œuvres "
+                "d’art. Nous partagerons bientôt ici nos travaux en littérature, en poésie "
+                "et en musique."
             ),
-            "play": "Écouter le rythme",
-            "pause": "Pause",
-            "error": "La lecture a échoué. Veuillez réessayer.",
-        },
-        "studio": {
-            "title": "Chez YUXA, nous associons les mathématiques, l’informatique, la création de logiciels et l’art.",
-            "example": (
-                "Pour dessiner le creux d’une <a href='{spoon}'>cuillère de Konya</a>, nous utilisons "
-                "<a href='{kasik}'>deux courbes en forme d’œuf</a>. L’une définit la surface "
-                "intérieure, l’autre la surface extérieure."
+            "drawing": (
+                "Nœud de trèfle en trois couleurs. Un maillage de coordonnées couvre le "
+                "premier arc, les cellules de la règle 110 le deuxième et les veines du "
+                "bois le troisième."
             ),
-            "next": "Nous partagerons bientôt ici nos travaux en littérature, en poésie et en musique.",
-            "maths": "Cours et conseil",
-            "art": "Œuvres et ateliers",
+            "caption": (
+                "À chaque croisement de ce nœud de trèfle, trois couleurs se rencontrent. "
+                "Ce coloriage prouve qu’on ne peut pas le dénouer."
+            ),
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Rendez-vous",
@@ -217,7 +232,6 @@ PAGES = {
             "aussi prendre rendez-vous."
         ),
         "footer": "© 2026 YUXA Consultancy",
-        "apps_title": "Applications Android",
     },
 }
 
@@ -334,7 +348,7 @@ YOUTUBE = {
     },
 }
 
-# Each contributor links to their work from the home page.
+# The people of YUXA; "page" is the work page that identifies them in the structured data.
 TEAM = [
     {
         "name": "Abdullah Uyu",
@@ -370,9 +384,10 @@ TEAM = [
     },
 ]
 
-# Abdullah's practice page: mathematics, Lean 4 and consulting.
+# Mathematics: lessons, Lean 4 and modelling.
 MATHS = {
     "person": "Abdullah Uyu",
+    "drawing": "configuration.svg",
     "ornament": "cardioid",
     "image": "assets/og.png",
     "booking": True,
@@ -380,25 +395,36 @@ MATHS = {
     "pages": {
         "tr": {
             "path": "matematik/",
-            "title": "Matematik dersleri, Lean 4 ve yapay zekâ danışmanlığı",
+            "title": "Matematik dersleri, Lean 4 ve matematiksel modelleme",
             "description": (
-                "Abdullah Uyu’dan Türkçe, İngilizce ve Fransızca matematik ve programlama "
-                "dersleri. Lean 4 ile ispat, matematiksel modelleme ve yapay zekâ "
-                "danışmanlığı."
+                "Abdullah Uyu’dan Türkçe, İngilizce ve Fransızca matematik dersleri. "
+                "Araştırma grupları ve şirketler için Lean 4 ile ispat ve matematiksel "
+                "modelleme."
             ),
+            "chapter": {
+                "text": (
+                    "Abdullah Uyu üniversite ve lise öğrencilerine Türkçe, İngilizce ve "
+                    "Fransızca matematik dersi veriyor. Araştırmacılarla matematiksel "
+                    "modeller kuruyor, ispatları Lean 4’te biçimselleştiriyor."
+                ),
+                "alt": "Desargues teoreminin on noktası ve on doğrusu",
+                "caption": (
+                    "Desargues teoremi. <a href='#youtube'>YouTube derslerimizde</a> bu "
+                    "teoremi Lean 4 ile biçimselleştiriyoruz."
+                ),
+            },
             "ids": {"offers": "hizmetler", "contact": "iletisim"},
-            "heading": "Matematik ve bilgisayar bilimleri",
+            "heading": "Matematik",
             "lead": (
                 "Türkçe, İngilizce ve Fransızca özel ders veriyorum. Araştırma grupları ve "
-                "şirketlerle Lean 4, matematiksel modelleme ve yapay zekâ projelerinde "
-                "çalışıyorum."
+                "şirketlerle Lean 4 ve matematiksel modelleme projelerinde çalışıyorum."
             ),
             "mail_subject": "Danışmanlık ve eğitim talebi",
             "offers_title": "Dersler ve danışmanlık",
             "offers": [
                 {
                     "id": "egitim",
-                    "title": "Matematik ve programlama",
+                    "title": "Matematik dersleri",
                     "body": (
                         "Lise ve üniversite öğrencileriyle birebir veya küçük gruplar "
                         "hâlinde çalışıyorum."
@@ -408,16 +434,14 @@ MATHS = {
                             "Üniversite matematiği",
                             (
                                 "Analiz, lineer cebir, olasılık, ayrık matematik ve "
-                                "diferansiyel denklemler dersleri veriyorum. Galatasaray "
-                                "Üniversitesi öğrencileriyle Fransızca terimleri "
-                                "kullanıyoruz."
+                                "diferansiyel denklemler dersleri veriyorum."
                             ),
                         ),
                         (
-                            "Programlama",
+                            "Fransızca matematik",
                             (
-                                "Python, C ve C++ ile programlama, veri yapıları ve "
-                                "algoritma tasarımı üzerine çalışıyoruz."
+                                "Galatasaray Üniversitesi ve Fransız lisesi öğrencileriyle "
+                                "derslerinde geçen Fransızca terimleri kullanıyoruz."
                             ),
                         ),
                         (
@@ -478,19 +502,13 @@ MATHS = {
                 },
                 {
                     "id": "cozumler",
-                    "title": "Yapay zekâ ve teknik danışmanlık",
+                    "title": "Modelleme ve yayın",
                     "body": (
-                        "Bir araştırma veya yazılım projesinde problemin tanımından "
-                        "sonuçların sunumuna kadar ekibinizle çalışıyorum."
+                        "Bir araştırma projesinde problemin tanımından sonuçların sunumuna "
+                        "kadar ekibinizle çalışıyorum. Tek bir soruyu bir görüşmede ele "
+                        "alabilir veya proje boyunca düzenli çalışabiliriz."
                     ),
                     "features": [
-                        (
-                            "Otomasyon",
-                            (
-                                "Tekrarlanan işleri belirleyip kullandığınız yazılımlara iş "
-                                "akışları ve yapay zekâ ajanları ekliyorum."
-                            ),
-                        ),
                         (
                             "Matematiksel modelleme",
                             (
@@ -506,13 +524,6 @@ MATHS = {
                                 "raporu veya makaleyi yayıma hazırlıyorum."
                             ),
                         ),
-                        (
-                            "Çalışma biçimi",
-                            (
-                                "Tek bir teknik soruyu bir görüşmede ele alabilir veya "
-                                "proje boyunca düzenli çalışabiliriz."
-                            ),
-                        ),
                     ],
                 },
             ],
@@ -524,24 +535,36 @@ MATHS = {
         },
         "en": {
             "path": "en/maths/",
-            "title": "Maths tuition, Lean 4 and AI consulting",
+            "title": "Maths lessons, Lean 4 and mathematical modelling",
             "description": (
-                "Abdullah Uyu teaches mathematics and programming in English, French and "
-                "Turkish. He also works on Lean 4 proofs, mathematical models and AI "
-                "projects."
+                "Abdullah Uyu teaches mathematics in English, French and Turkish. He also "
+                "works with researchers and businesses on Lean 4 proofs and mathematical "
+                "models."
             ),
+            "chapter": {
+                "text": (
+                    "Abdullah Uyu teaches mathematics to university and school students in "
+                    "English, French and Turkish. He builds mathematical models with "
+                    "researchers and formalises proofs in Lean 4."
+                ),
+                "alt": "The ten points and ten lines of Desargues’s theorem",
+                "caption": (
+                    "Desargues’s theorem. We formalise it in Lean 4 in our "
+                    "<a href='#youtube'>YouTube lessons</a>."
+                ),
+            },
             "ids": {"offers": "services", "contact": "contact"},
-            "heading": "Mathematics and computer science",
+            "heading": "Mathematics",
             "lead": (
                 "I teach in English, French and Turkish. I also work with researchers and "
-                "businesses on formal proofs in Lean 4, mathematical modelling and AI."
+                "businesses on formal proofs in Lean 4 and mathematical modelling."
             ),
             "mail_subject": "Consulting and tuition enquiry",
-            "offers_title": "Tuition and consulting",
+            "offers_title": "Lessons and consulting",
             "offers": [
                 {
                     "id": "tuition",
-                    "title": "Maths and programming",
+                    "title": "Maths lessons",
                     "body": (
                         "I teach school and university students individually and in small "
                         "groups."
@@ -551,16 +574,14 @@ MATHS = {
                             "University mathematics",
                             (
                                 "I cover calculus, linear algebra, probability, discrete "
-                                "maths and differential equations. For Galatasaray "
-                                "University courses, we use the French terminology from "
-                                "class."
+                                "maths and differential equations."
                             ),
                         ),
                         (
-                            "Programming",
+                            "Mathematics in French",
                             (
-                                "We study data structures and design algorithms by writing "
-                                "programs in Python, C and C++."
+                                "With students from Galatasaray University and French "
+                                "lycées, we use the French terms they meet in class."
                             ),
                         ),
                         (
@@ -621,19 +642,13 @@ MATHS = {
                 },
                 {
                     "id": "solutions",
-                    "title": "AI and technical consulting",
+                    "title": "Modelling and publications",
                     "body": (
-                        "I work with teams on research and software projects, from defining "
-                        "the problem to presenting the results."
+                        "I work with teams on research projects, from defining the problem to "
+                        "presenting the results. We can discuss a specific question in a "
+                        "single call or meet regularly throughout a project."
                     ),
                     "features": [
-                        (
-                            "Automation",
-                            (
-                                "I identify repetitive tasks and connect workflows and AI "
-                                "agents to the software your team uses."
-                            ),
-                        ),
                         (
                             "Mathematical modelling",
                             (
@@ -648,13 +663,6 @@ MATHS = {
                                 "reports and papers that document the project."
                             ),
                         ),
-                        (
-                            "Working together",
-                            (
-                                "We can discuss a specific question in a single call or "
-                                "meet regularly throughout a project."
-                            ),
-                        ),
                     ],
                 },
             ],
@@ -663,25 +671,37 @@ MATHS = {
         },
         "fr": {
             "path": "fr/maths/",
-            "title": "Cours de maths, Lean 4 et conseil en IA",
+            "title": "Cours de maths, Lean 4 et modélisation mathématique",
             "description": (
-                "Abdullah Uyu donne des cours de maths et de programmation en français, en "
-                "turc et en anglais. Il travaille sur des preuves en Lean 4, la "
-                "modélisation et l’IA."
+                "Abdullah Uyu donne des cours de maths en français, en turc et en anglais. "
+                "Il travaille avec des chercheurs et des entreprises sur des preuves en "
+                "Lean 4 et la modélisation."
             ),
+            "chapter": {
+                "text": (
+                    "Abdullah Uyu enseigne les mathématiques aux étudiants et aux lycéens en "
+                    "français, en turc et en anglais. Il construit des modèles mathématiques "
+                    "avec des chercheurs et formalise des preuves en Lean 4."
+                ),
+                "alt": "Les dix points et les dix droites du théorème de Desargues",
+                "caption": (
+                    "Le théorème de Desargues. Nous le formalisons en Lean 4 dans nos "
+                    "<a href='#youtube'>cours sur YouTube</a>."
+                ),
+            },
             "ids": {"offers": "services", "contact": "contact"},
-            "heading": "Mathématiques et informatique",
+            "heading": "Mathématiques",
             "lead": (
                 "Je donne des cours en français, en turc et en anglais. Je travaille aussi "
-                "avec des chercheurs et des entreprises sur les preuves en Lean 4, la "
-                "modélisation et l’IA."
+                "avec des chercheurs et des entreprises sur les preuves en Lean 4 et la "
+                "modélisation mathématique."
             ),
             "mail_subject": "Demande de conseil ou de cours",
             "offers_title": "Cours et conseil",
             "offers": [
                 {
                     "id": "cours",
-                    "title": "Maths et programmation",
+                    "title": "Cours de maths",
                     "body": (
                         "Je donne des cours particuliers ou en petits groupes aux élèves du "
                         "secondaire et aux étudiants."
@@ -696,11 +716,11 @@ MATHS = {
                             ),
                         ),
                         (
-                            "Programmation",
+                            "Maths en français",
                             (
-                                "Nous étudions les structures de données et la conception "
-                                "d’algorithmes en écrivant des programmes en Python, C et "
-                                "C++."
+                                "Avec les étudiants de l’Université Galatasaray et les "
+                                "élèves des lycées français, nous employons les termes "
+                                "français de leurs cours."
                             ),
                         ),
                         (
@@ -764,21 +784,14 @@ MATHS = {
                 },
                 {
                     "id": "solutions",
-                    "title": "IA et conseil technique",
+                    "title": "Modélisation et publications",
                     "body": (
-                        "Je travaille avec votre équipe sur des projets de recherche ou de "
-                        "développement, de la définition du problème à la présentation des "
-                        "résultats."
+                        "Je travaille avec votre équipe sur des projets de recherche, de la "
+                        "définition du problème à la présentation des résultats. Nous pouvons "
+                        "examiner une question précise lors d’un entretien ou nous réunir "
+                        "régulièrement au cours du projet."
                     ),
                     "features": [
-                        (
-                            "Automatisation",
-                            (
-                                "Je repère les tâches répétitives et j’intègre des "
-                                "automatisations et des agents d’IA aux logiciels de votre "
-                                "équipe."
-                            ),
-                        ),
                         (
                             "Modélisation mathématique",
                             (
@@ -794,6 +807,336 @@ MATHS = {
                                 "des articles qui présentent les résultats du projet."
                             ),
                         ),
+                    ],
+                },
+            ],
+            "contact_title": "Contact",
+            "contact_lead": (
+                "Indiquez-moi le sujet que vous souhaitez étudier ou le problème que vous "
+                "cherchez à résoudre."
+            ),
+        },
+    },
+}
+
+# Computer science: programming lessons, AI and automation, and YUXA's apps.
+COMPUTING = {
+    "person": "Abdullah Uyu",
+    "ornament": "rule110",
+    "image": "assets/og.png",
+    "booking": True,
+    "apps": ["ritim", "kasik"],
+    "pages": {
+        "tr": {
+            "path": "bilgisayar-bilimleri/",
+            "title": "Programlama dersleri, yapay zekâ ve Android uygulamaları",
+            "description": (
+                "Abdullah Uyu Python, C ve C++ ile programlama dersi veriyor, ekiplerin "
+                "yazılımlarına yapay zekâ ajanları ekliyor ve YUXA’nın Android "
+                "uygulamalarını geliştiriyor."
+            ),
+            "chapter": {
+                "text": (
+                    "Programlama derslerinde Python, C ve C++ kullanıyoruz. Ekiplerin "
+                    "yazılımlarına iş akışları ve yapay zekâ ajanları ekliyor, kendi Android "
+                    "uygulamalarımızı geliştiriyoruz."
+                ),
+                "proof": """\
+/-- Düğümün üç yayı var. k numaralı
+kesişimde k yayı üstten, öteki ikisi
+alttan geçer. -/
+theorem yonca :
+    ∃ renk : Fin 3 → Fin 3, ∀ k,
+      renk k ≠ renk (k + 1) ∧
+      renk k ≠ renk (k + 2) ∧
+      renk (k + 1) ≠ renk (k + 2) :=
+  ⟨id, by decide⟩""",
+                "caption": (
+                    "Bu Lean 4 ispatı, sayfanın başındaki düğümün her kesişiminde üç rengin "
+                    "buluştuğunu gösteriyor."
+                ),
+            },
+            "ids": {"offers": "hizmetler", "apps": "uygulamalar", "contact": "iletisim"},
+            "heading": "Bilgisayar bilimleri",
+            "lead": (
+                "Python, C ve C++ ile programlama dersi veriyorum. Ekiplerin yazılımlarına iş "
+                "akışları ve yapay zekâ ajanları ekliyor, YUXA’nın Android uygulamalarını "
+                "geliştiriyorum."
+            ),
+            "mail_subject": "Programlama dersi ve proje talebi",
+            "offers_title": "Dersler ve danışmanlık",
+            "offers": [
+                {
+                    "id": "programlama",
+                    "title": "Programlama dersleri",
+                    "body": (
+                        "Lise ve üniversite öğrencileriyle birebir veya küçük gruplar "
+                        "hâlinde çalışıyorum."
+                    ),
+                    "features": [
+                        (
+                            "Programlama dilleri",
+                            (
+                                "Konuları Python, C veya C++ ile program yazarak "
+                                "işliyoruz."
+                            ),
+                        ),
+                        (
+                            "Veri yapıları ve algoritmalar",
+                            (
+                                "Veri yapılarını inceliyor, algoritmaları birlikte "
+                                "tasarlayıp programlıyoruz."
+                            ),
+                        ),
+                        (
+                            "Lean 4",
+                            (
+                                "Lean 4 hem programlama dili hem de ispat denetleyicisidir. "
+                                "İspat yazmayı öğrenmek isterseniz <a "
+                                "href='../matematik/#lean4'>Lean 4 derslerine</a> bakabilirsiniz."
+                            ),
+                        ),
+                        (
+                            "Ders notları",
+                            (
+                                "Her dersten sonra işlediğimiz konuları ve alıştırmaların "
+                                "çözümlerini PDF olarak gönderiyorum."
+                            ),
+                        ),
+                    ],
+                },
+                {
+                    "id": "otomasyon",
+                    "title": "Yapay zekâ ve otomasyon",
+                    "body": (
+                        "Bir yazılım projesinde problemin tanımından sonuçların sunumuna "
+                        "kadar ekibinizle çalışıyorum."
+                    ),
+                    "features": [
+                        (
+                            "İş akışları ve ajanlar",
+                            (
+                                "Tekrarlanan işleri belirleyip kullandığınız yazılımlara iş "
+                                "akışları ve yapay zekâ ajanları ekliyorum."
+                            ),
+                        ),
+                        (
+                            "Çalışma biçimi",
+                            (
+                                "Tek bir teknik soruyu bir görüşmede ele alabilir veya "
+                                "proje boyunca düzenli çalışabiliriz."
+                            ),
+                        ),
+                    ],
+                },
+            ],
+            "apps_title": "Android uygulamaları",
+            "all_apps": "Tüm uygulamalar",
+            "contact_title": "İletişim",
+            "contact_lead": (
+                "Ders için çalışmak istediğiniz konuyu, proje içinse çözmek istediğiniz "
+                "problemi yazabilirsiniz."
+            ),
+        },
+        "en": {
+            "path": "en/computer-science/",
+            "title": "Programming lessons, AI and Android apps",
+            "description": (
+                "Abdullah Uyu teaches programming in Python, C and C++, connects AI agents "
+                "to the software that teams use and develops YUXA’s Android apps."
+            ),
+            "chapter": {
+                "text": (
+                    "Our programming lessons use Python, C and C++. We connect workflows and "
+                    "AI agents to the software that teams use, and we develop our own Android "
+                    "apps."
+                ),
+                "proof": """\
+/-- The knot has three arcs. At crossing k,
+arc k passes over the other two. -/
+theorem trefoil :
+    ∃ colour : Fin 3 → Fin 3, ∀ k,
+      colour k ≠ colour (k + 1) ∧
+      colour k ≠ colour (k + 2) ∧
+      colour (k + 1) ≠ colour (k + 2) :=
+  ⟨id, by decide⟩""",
+                "caption": (
+                    "This Lean 4 proof shows that three colours meet at every crossing of the "
+                    "knot at the top of the page."
+                ),
+            },
+            "ids": {"offers": "services", "apps": "apps", "contact": "contact"},
+            "heading": "Computer science",
+            "lead": (
+                "I teach programming in Python, C and C++. I connect workflows and AI agents "
+                "to the software that teams use, and I develop YUXA’s Android apps."
+            ),
+            "mail_subject": "Programming lesson or project enquiry",
+            "offers_title": "Lessons and consulting",
+            "offers": [
+                {
+                    "id": "programming",
+                    "title": "Programming lessons",
+                    "body": (
+                        "I teach school and university students individually and in small "
+                        "groups."
+                    ),
+                    "features": [
+                        (
+                            "Programming languages",
+                            (
+                                "We work through each topic by writing programs in Python, C "
+                                "or C++."
+                            ),
+                        ),
+                        (
+                            "Data structures and algorithms",
+                            (
+                                "We study data structures, design algorithms and turn them "
+                                "into working programs."
+                            ),
+                        ),
+                        (
+                            "Lean 4",
+                            (
+                                "Lean 4 is both a programming language and a proof checker. "
+                                "To learn how to write proofs, see the "
+                                "<a href='../maths/#lean4'>Lean 4 lessons</a>."
+                            ),
+                        ),
+                        (
+                            "Lesson notes",
+                            (
+                                "After each lesson I send a PDF with the topics we covered "
+                                "and the solutions to the exercises."
+                            ),
+                        ),
+                    ],
+                },
+                {
+                    "id": "automation",
+                    "title": "AI and automation",
+                    "body": (
+                        "I work with teams on software projects, from defining the problem to "
+                        "presenting the results."
+                    ),
+                    "features": [
+                        (
+                            "Workflows and agents",
+                            (
+                                "I identify repetitive tasks and connect workflows and AI "
+                                "agents to the software your team uses."
+                            ),
+                        ),
+                        (
+                            "Working together",
+                            (
+                                "We can discuss a specific question in a single call or "
+                                "meet regularly throughout a project."
+                            ),
+                        ),
+                    ],
+                },
+            ],
+            "apps_title": "Android apps",
+            "all_apps": "All apps",
+            "contact_title": "Contact",
+            "contact_lead": "Tell me what you’re studying or describe the problem you’re working on.",
+        },
+        "fr": {
+            "path": "fr/informatique/",
+            "title": "Cours de programmation, IA et applications Android",
+            "description": (
+                "Abdullah Uyu enseigne la programmation en Python, C et C++, intègre des "
+                "agents d’IA aux logiciels des équipes et développe les applications Android "
+                "de YUXA."
+            ),
+            "chapter": {
+                "text": (
+                    "Nos cours de programmation se font en Python, C et C++. Nous intégrons "
+                    "des automatisations et des agents d’IA aux logiciels des équipes et "
+                    "développons nos propres applications Android."
+                ),
+                "proof": """\
+/-- Le nœud a trois arcs. Au croisement k,
+l’arc k passe au-dessus des deux autres. -/
+theorem trefle :
+    ∃ couleur : Fin 3 → Fin 3, ∀ k,
+      couleur k ≠ couleur (k + 1) ∧
+      couleur k ≠ couleur (k + 2) ∧
+      couleur (k + 1) ≠ couleur (k + 2) :=
+  ⟨id, by decide⟩""",
+                "caption": (
+                    "Cette preuve en Lean 4 montre que trois couleurs se rencontrent à chaque "
+                    "croisement du nœud en haut de la page."
+                ),
+            },
+            "ids": {"offers": "services", "apps": "applications", "contact": "contact"},
+            "heading": "Informatique",
+            "lead": (
+                "Je donne des cours de programmation en Python, C et C++. J’intègre des "
+                "automatisations et des agents d’IA aux logiciels des équipes et je développe "
+                "les applications Android de YUXA."
+            ),
+            "mail_subject": "Demande de cours ou de projet informatique",
+            "offers_title": "Cours et conseil",
+            "offers": [
+                {
+                    "id": "programmation",
+                    "title": "Cours de programmation",
+                    "body": (
+                        "Je donne des cours particuliers ou en petits groupes aux élèves du "
+                        "secondaire et aux étudiants."
+                    ),
+                    "features": [
+                        (
+                            "Langages de programmation",
+                            (
+                                "Nous abordons chaque notion en écrivant des programmes en "
+                                "Python, C ou C++."
+                            ),
+                        ),
+                        (
+                            "Structures de données et algorithmes",
+                            (
+                                "Nous étudions les structures de données, puis nous "
+                                "concevons des algorithmes et les programmons."
+                            ),
+                        ),
+                        (
+                            "Lean 4",
+                            (
+                                "Lean 4 est à la fois un langage de programmation et un "
+                                "vérificateur de preuves. Pour apprendre à écrire des "
+                                "preuves, consultez les <a href='../maths/#lean4'>cours "
+                                "de Lean 4</a>."
+                            ),
+                        ),
+                        (
+                            "Notes de cours",
+                            (
+                                "Après chaque séance, j’envoie un PDF avec les notions "
+                                "abordées et les solutions des exercices."
+                            ),
+                        ),
+                    ],
+                },
+                {
+                    "id": "automatisation",
+                    "title": "IA et automatisation",
+                    "body": (
+                        "Je travaille avec votre équipe sur des projets logiciels, de la "
+                        "définition du problème à la présentation des résultats."
+                    ),
+                    "features": [
+                        (
+                            "Automatisations et agents",
+                            (
+                                "Je repère les tâches répétitives et j’intègre des "
+                                "automatisations et des agents d’IA aux logiciels de votre "
+                                "équipe."
+                            ),
+                        ),
                         (
                             "Modalités",
                             (
@@ -804,6 +1147,8 @@ MATHS = {
                     ],
                 },
             ],
+            "apps_title": "Applications Android",
+            "all_apps": "Toutes les applications",
             "contact_title": "Contact",
             "contact_lead": (
                 "Indiquez-moi le sujet que vous souhaitez étudier ou le problème que vous "
@@ -820,6 +1165,14 @@ ART = {
     "products": woodwork_photos.PRODUCTS,
     "album": woodwork_photos.ALBUM,
     "album_labels": woodwork_photos.ALBUM_LABELS,
+    # The photographs on the home page, each with the piece it shows. The first
+    # is upright and the others lie on their side, so that together they fill
+    # a rectangle on phones.
+    "showcase": [
+        ("chip-carved-plane-cup-01", "chip-carved-plane-cup"),
+        ("rug-pattern-box-01", "rug-pattern-box"),
+        ("small-chestnut-cup-03", "small-chestnut-cup"),
+    ],
     "photo_dir": "assets/woodwork/",
     "photo_alt": {
         "tr": "El oyması ahşap eser: {}",
@@ -838,6 +1191,16 @@ ART = {
                 "Durmuş Uyu’nun el oyması ahşap kaşık, kuksa, kâse ve kutuları. Özel "
                 "siparişler ve el aletleriyle oyma atölyeleri."
             ),
+            "chapter": {
+                "text": (
+                    "Durmuş Uyu ahşaptan kutu, bardak, kâse ve kaşık oyuyor. Sipariş üzerine "
+                    "çalışıyor, yeni başlayanlar ve gruplar için oyma atölyeleri düzenliyor."
+                ),
+                "caption": (
+                    "Türk üçgeni oymalı çınar bardak, halı desenli kutu ve küçük kestane "
+                    "bardak."
+                ),
+            },
             "ids": {
                 "gallery": "eserler",
                 "album": "album",
@@ -953,6 +1316,16 @@ ART = {
                 "Hand-carved wooden spoons, kuksas, bowls and boxes by Durmuş Uyu, made to "
                 "order, alongside carving workshops for beginners and groups."
             ),
+            "chapter": {
+                "text": (
+                    "Durmuş Uyu carves boxes, cups, bowls and spoons from wood. He takes "
+                    "commissions and runs carving workshops for beginners and groups."
+                ),
+                "caption": (
+                    "A cup in plane wood carved with Turkish triangles, a box painted with a "
+                    "rug pattern and a small chestnut cup."
+                ),
+            },
             "ids": {
                 "gallery": "works",
                 "album": "album",
@@ -1062,6 +1435,17 @@ ART = {
                 "Cuillères, kuksas, bols et boîtes sculptés à la main par Durmuş Uyu, sur "
                 "commande, et ateliers de sculpture pour débutants et groupes."
             ),
+            "chapter": {
+                "text": (
+                    "Durmuş Uyu sculpte dans le bois des boîtes, des tasses, des bols et des "
+                    "cuillères. Il travaille sur commande et anime des ateliers pour les "
+                    "débutants et les groupes."
+                ),
+                "caption": (
+                    "Une tasse en platane sculptée de triangles turcs, une boîte peinte d’un "
+                    "motif de tapis et une petite tasse en châtaignier."
+                ),
+            },
             "ids": {
                 "gallery": "oeuvres",
                 "album": "album",
@@ -1205,7 +1589,7 @@ KASIK_APP = {
                 "privacy": "gizlilik",
                 "contact": "iletisim",
             },
-            "home_promo": {
+            "summary": {
                 "text": (
                     "Konya kaşığını üç boyutlu tasarlayın. Oyma için gerçek boyutlu bir "
                     "şablon, CNC tezgâhı için STL veya DXF dosyası hazırlayın. Uygulama "
@@ -1390,7 +1774,7 @@ KASIK_APP = {
                 "privacy": "privacy",
                 "contact": "contact",
             },
-            "home_promo": {
+            "summary": {
                 "text": (
                     "Model a traditional Konya spoon in 3D. Print a full-size carving "
                     "template or export STL and DXF files for machining. The app is in "
@@ -1569,7 +1953,7 @@ KASIK_APP = {
                 "privacy": "confidentialite",
                 "contact": "contact",
             },
-            "home_promo": {
+            "summary": {
                 "text": (
                     "Modélisez une cuillère de Konya en 3D. Imprimez un gabarit grandeur "
                     "nature ou exportez des fichiers STL et DXF pour l’usinage. Application "
@@ -1945,7 +2329,7 @@ RITIM_APP = {
                 "yavaşlatın, hazır ezgilere eşlik edin ve çaldıklarınızı dinleyin."
             ),
             "heading": "Ritim Kaşık",
-            "home_promo": {
+            "summary": {
                 "text": (
                     "Telefonunuzda iki elle şimşir kaşık çalın. Örnek ritimleri yavaşlatıp "
                     "çalışın, bir ezgiye eşlik edin ve kaydınızı dinleyin."
@@ -2008,7 +2392,7 @@ RITIM_APP = {
                 "practice rhythms, play along to a tune and listen back."
             ),
             "heading": "Ritim Kaşık",
-            "home_promo": {
+            "summary": {
                 "text": (
                     "Play boxwood spoons with both hands on your phone. Slow down a "
                     "practice rhythm, play along to a tune and listen back to your "
@@ -2072,7 +2456,7 @@ RITIM_APP = {
                 "Ralentissez les rythmes, accompagnez une mélodie et réécoutez votre jeu."
             ),
             "heading": "Ritim Kaşık",
-            "home_promo": {
+            "summary": {
                 "text": (
                     "Jouez des cuillères en buis à deux mains sur votre téléphone. "
                     "Ralentissez un rythme, accompagnez une mélodie et réécoutez votre "
@@ -2327,5 +2711,6 @@ RITIM_TERMS = {
     ],
 }
 
-WORK_PAGES = {"maths": MATHS, "art": ART}
+# In the order of the home page's chapters and of the menu.
+WORK_PAGES = {"maths": MATHS, "computing": COMPUTING, "art": ART}
 APP_PAGES = {"ritim": RITIM_APP, "kasik": KASIK_APP}

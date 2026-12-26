@@ -5,7 +5,8 @@
 
 Reads content.py and writes, next to this file:
 - Home pages: index.html, en/, fr/
-- Practice pages: matematik/, en/maths/, fr/maths/; sanat/, en/art/, fr/art/
+- Work pages, one per field: matematik/, en/maths/, fr/maths/; bilgisayar-bilimleri/,
+  en/computer-science/, fr/informatique/; sanat/, en/art/, fr/art/
 - App pages: ritim-kasik/ in each language, konya-kasigi/, en/konya-spoon-studio/, fr/konya-spoon-studio/
 - Terms of service: ritim-kasik/terms/
 - App privacy policies: konya-kasigi/privacy/, ritim-kasik/privacy/
@@ -112,6 +113,11 @@ def route_path(key: str, lang: str) -> str:
     raise KeyError(f"Unknown route key: {key}")
 
 
+def listing_of(app):
+    """The key of the work page that lists an app."""
+    return next(key for key, spec in C.WORK_PAGES.items() if app in spec.get("apps", ()))
+
+
 def jpeg_size(path: Path) -> tuple[int, int]:
     """Width and height of a JPEG file, read from its start-of-frame marker."""
     data = path.read_bytes()
@@ -182,6 +188,12 @@ def asset(path):
     return f"{path}?v={crc32((ROOT / path).read_bytes()):08x}"
 
 
+def inline_svg(name, label):
+    """Set a drawing into the page, where the stylesheet gives it the theme's colours."""
+    source = (ROOT / "assets" / name).read_text(encoding="utf-8").strip()
+    return source.replace("<svg ", f'<svg role="img" aria-label="{esc(label)}" ', 1)
+
+
 def inline_script(name):
     """Set up controls as their markup arrives, before a long gallery loads."""
     source = (ROOT / "assets" / name).read_text(encoding="utf-8")
@@ -245,10 +257,7 @@ def document(
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
     ]
-    fonts = ["Go-Regular", "Go-Medium", "SourceSerif4-Semibold"]
-    if page_class == "page-home":
-        fonts.append("SourceSerif4-Italic")
-    for font in fonts:
+    for font in ("Go-Regular", "Go-Medium", "SourceSerif4-Semibold"):
         head.append(
             f'<link rel="preload" href="{prefix}assets/fonts/{font}.woff2" as="font" '
             'type="font/woff2" crossorigin>'
@@ -302,13 +311,18 @@ def header(*, lang, prefix, current):
     else:
         ids, base = page["ids"], home
 
+    listing = listing_of(current) if current in C.APP_PAGES else None
     sections = []
     for key, label in page["nav"]:
-        if key in C.WORK_PAGES or key in C.APP_PAGES:
+        if key in C.WORK_PAGES:
             href = f"{prefix}{route_path(key, lang)}"
         else:
             href = f"{base}#{ids[key]}"
-        mark = ' aria-current="page"' if key == current else ""
+        mark = ""
+        if key == current:
+            mark = ' aria-current="page"'
+        elif key == listing:
+            mark = ' aria-current="true"'
         sections.append(f'<a href="{href}"{mark}>{label}</a>')
 
     translated = current == "home" or current in C.WORK_PAGES or current in C.APP_PAGES
@@ -520,7 +534,7 @@ def route_alternates(key):
 def app_summary(spec, lang, prefix):
     t = lambda s: typo(lang, s)  # noqa: E731
     w = spec["pages"][lang]
-    promo = w["home_promo"]
+    summary = w["summary"]
     target = f"{prefix}{w['path']}"
     privacy = f"{prefix}{spec['privacy_path']}{w.get('privacy_anchor', '')}"
     return (
@@ -528,39 +542,103 @@ def app_summary(spec, lang, prefix):
         f'<a class="app-visual" href="{target}" tabindex="-1" aria-hidden="true">'
         f'{cover_img(spec["cover"], w["cover_alt"], prefix)}</a>'
         f'<h3><a href="{target}">{t(w["heading"])}</a></h3>'
-        f'<p>{t(promo["text"])}</p>'
+        f'<p>{t(summary["text"])}</p>'
         '<div class="actions">'
-        f'<a class="action" href="{target}">{t(promo["cta"])}</a>'
-        f'<a href="{privacy}">{t(promo["privacy_link"])}</a>'
+        f'<a class="action" href="{target}">{t(summary["cta"])}</a>'
+        f'<a href="{privacy}">{t(summary["privacy_link"])}</a>'
         '</div></article>'
     )
 
 
-def rhythm_feature(lang, prefix):
-    hero = C.PAGES[lang]["hero"]
-    drawing = (ROOT / "assets/rhythm.svg").read_text(encoding="utf-8")
-    lead = hero["lead"].format(rings=drawing.count("<ellipse "))
-    source = prefix + C.RITIM_APP["audio"]
+LEAN = re.compile(
+    r"(?P<comment>/-.*?-/)|\b(?P<keyword>theorem|by)\b|(?<=theorem )(?P<name>\w+)|\b(?P<type>Fin)\b",
+    re.DOTALL,
+)
+
+
+def lean(source):
+    """Lean source as HTML, marked up for the colours of the stylesheet."""
+    marked = LEAN.sub(lambda m: f'<span class="{m.lastgroup}">{m[0]}</span>', esc(source))
+    return f'<pre><code translate="no">{marked}</code></pre>'
+
+
+def showcase(spec, lang, prefix):
+    """A row of photographs, each linked to its piece on the work page."""
+    page = f"{prefix}{spec['pages'][lang]['path']}"
+    jpeg = {stem: f"{spec['photo_dir']}{stem}-1000.jpg" for stem, _ in spec["showcase"]}
+    ratio = {stem: copy_size(path)[0] / copy_size(path)[1] for stem, path in jpeg.items()}
+    links = []
+    for stem, slug in spec["showcase"]:
+        width, height = copy_size(jpeg[stem])
+        # The WebP copies are at most as wide as the largest JPEG.
+        full = copy_size(f"{spec['photo_dir']}{stem}-2000.jpg")[0]
+        copies = ", ".join(
+            f"{prefix}assets/showcase/{stem}-{w}.webp {min(w, full)}w" for w in (640, 1280)
+        )
+        share = 100 * ratio[stem] / sum(ratio.values())
+        alt = typo(lang, spec["photo_alt"][lang].format(product_name(spec, slug, lang)))
+        links.append(
+            f'<a style="--r:{ratio[stem]:.3f}" href="{page}#{slug}"><picture>'
+            f'<source type="image/webp" sizes="(max-width: 56rem) 50vw, {share:.0f}vw" srcset="{copies}">'
+            f'<img src="{prefix}{jpeg[stem]}" width="{width}" height="{height}" '
+            f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture></a>'
+        )
+    return f'<div class="showcase">{"".join(links)}</div>'
+
+
+def chapter_links(spec, lang):
+    """The sections of a work page that its chapter on the home page leads to."""
+    w = spec["pages"][lang]
+    links = [(offer["id"], offer["title"]) for offer in w["offers"]]
+    if "products" in spec:
+        links.insert(0, (w["ids"]["gallery"], w["gallery_title"]))
+    if "apps" in spec:
+        links.append((w["ids"]["apps"], w["apps_title"]))
+    return links
+
+
+def chapter(key, lang, prefix):
+    """A field on the home page: what we do, where to read more and something to look at."""
+    spec, page = C.WORK_PAGES[key], C.PAGES[lang]
+    w = spec["pages"][lang]
+    t = lambda s: typo(lang, s)  # noqa: E731
+    words = w["chapter"]
+    target = f"{prefix}{w['path']}"
+    links = "".join(
+        f'<li><a href="{target}#{anchor}">{t(title)}</a></li>'
+        for anchor, title in chapter_links(spec, lang)
+    )
+    if "showcase" in spec:
+        visual = showcase(spec, lang, prefix)
+    elif "drawing" in spec:
+        visual = inline_svg(spec["drawing"], t(words["alt"]))
+    else:
+        visual = lean(words["proof"])
     return (
-        '<div class="rhythm"><div class="wrap">'
-        f'<h1>{typo(lang, hero["title"])}</h1>'
-        f'<div class="score" aria-hidden="true">{drawing}</div>'
-        '<div class="listen">'
-        f'<p>{typo(lang, lead)}</p>'
-        f'<noscript><audio controls preload="none" src="{source}" '
-        f'aria-label="{hero["play"]}"></audio></noscript>'
-        f'<audio hidden data-src="{source}"></audio>'
-        '<button type="button" class="playback" hidden>'
-        '<svg viewBox="0 0 24 24" aria-hidden="true">'
-        '<path class="play" d="M7 4L20 12 7 20Z"/>'
-        '<path class="pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/></svg>'
-        '<span class="playback-label">'
-        f'<span class="play">{hero["play"]}</span><span class="pause">{hero["pause"]}</span></span>'
-        '<span class="wave" aria-hidden="true"></span>'
-        '</button>'
-        f'<p role="alert" hidden>{hero["error"]}</p>'
-        '</div></div></div>'
-        f'{inline_script("rhythm.js")}'
+        f'<section id="{page["ids"][key]}" class="chapter {key}">\n'
+        f'<div class="text"><div><h2><a href="{target}">{t(w["heading"])}</a></h2>'
+        f'<p>{t(words["text"])}</p></div><ul class="links">{links}</ul></div>\n'
+        f'<figure>{visual}<figcaption>{t(words["caption"])}</figcaption></figure>\n'
+        "</section>"
+    )
+
+
+def opening(lang):
+    """The top of the home page: the fields of YUXA and a knot with one strand for each."""
+    page = C.PAGES[lang]
+    words = page["opening"]
+    t = lambda s: typo(lang, s)  # noqa: E731
+    fields = {
+        key: f'<a class="{key}" href="#{page["ids"][key]}">{name}</a>'
+        for key, name in words["fields"].items()
+    }
+    return (
+        '<div class="opening">\n'
+        f'<div class="text"><h1>{t(words["title"].format(**fields))}</h1>'
+        f'<p class="lead">{t(words["lead"])}</p></div>\n'
+        f'<figure>{inline_svg("trefoil.svg", t(words["drawing"]))}'
+        f'<figcaption>{t(words["caption"])}</figcaption></figure>\n'
+        "</div>"
     )
 
 
@@ -568,32 +646,11 @@ def home_page(lang):
     page = C.PAGES[lang]
     t = lambda s: typo(lang, s)  # noqa: E731
     prefix = prefix_of(page["path"])
-    studio = page["studio"]
-    example = studio["example"].format(
-        spoon=prefix + route_path("art", lang) + "#konya-oak-spoon",
-        kasik=prefix + route_path("kasik", lang),
-    )
-    people = "".join(
-        f'<a href="{prefix}{route_path(member["page"], lang)}">'
-        f'<span>{studio[member["page"]]}</span>{member["name"]}</a>'
-        for member in C.TEAM
-    )
-    apps = "".join(app_summary(app, lang, prefix) for app in C.APP_PAGES.values())
     body = "\n".join([
         header(lang=lang, prefix=prefix, current="home"),
         '<main id="main">',
-        rhythm_feature(lang, prefix),
-        section(
-            None, None,
-            f'<div><h2>{t(studio["title"])}</h2><p>{t(studio["next"])}</p></div>',
-            f'<div class="people">{people}</div>',
-            cls="studio",
-        ),
-        section(
-            None, t(page["apps_title"]),
-            f'<p class="lead">{t(example)}</p>',
-            f'<div class="pair apps">{apps}</div>',
-        ),
+        opening(lang),
+        *(chapter(key, lang, prefix) for key in C.WORK_PAGES),
         section(page["ids"]["youtube"], None, youtube_showcase(lang, prefix)),
         contact_section(
             page["ids"]["contact"], t(page["contact_title"]), t(page["contact_lead"]),
@@ -602,12 +659,6 @@ def home_page(lang):
         "</main>",
         footer(t(page["footer"])),
     ])
-    jsonld = [
-        website(),
-        organisation(),
-        *(person_node(m, lang) for m in C.TEAM),
-        *(app_node(app, lang) for app in C.APP_PAGES.values()),
-    ]
     return document(
         lang=lang,
         prefix=prefix,
@@ -617,7 +668,7 @@ def home_page(lang):
         canonical=url(page["path"]),
         locale=page["locale"],
         body=body,
-        jsonld=jsonld,
+        jsonld=[website(), organisation(), *(person_node(m, lang) for m in C.TEAM)],
         alternates=home_alternates(),
         about=ORGANISATION,
         page_class="page-home",
@@ -771,6 +822,10 @@ def work_page(key, lang):
         )
     )
 
+    if "apps" in spec:
+        apps = "".join(app_summary(C.APP_PAGES[app], lang, prefix) for app in spec["apps"])
+        sections.append(section(ids["apps"], t(w["apps_title"]), f'<div class="pair apps">{apps}</div>'))
+
     if spec.get("show_youtube"):
         sections.append(section(None, None, youtube_showcase(lang, prefix, compact=True)))
 
@@ -809,6 +864,7 @@ def work_page(key, lang):
     ]
     if "products" in spec:
         jsonld += photo_nodes(spec, lang)
+    jsonld += [app_node(C.APP_PAGES[app], lang) for app in spec.get("apps", ())]
     return document(
         lang=lang,
         prefix=prefix,
@@ -824,6 +880,12 @@ def work_page(key, lang):
         about=person_id(person),
         page_class=f"page-{key}",
     )
+
+
+def all_apps_link(app, lang, prefix):
+    """The way back from an app's page to the list of apps."""
+    w = C.WORK_PAGES[listing_of(app)]["pages"][lang]
+    return f'<a class="back-link" href="{prefix}{w["path"]}#{w["ids"]["apps"]}">{w["all_apps"]}</a>'
 
 
 def studio_body(spec, lang, page, w, prefix):
@@ -875,7 +937,7 @@ def studio_body(spec, lang, page, w, prefix):
         ),
         contact_section(
             ids["contact"], t(w["contact_title"]), t(w["contact_lead"]), support,
-            f'<a class="back-link" href="{prefix}{page["path"]}">{t(page["back"])}</a>',
+            all_apps_link(key, lang, prefix),
         ),
         "</main>",
         footer(t(page["footer"])),
@@ -913,13 +975,14 @@ def rhythm_body(spec, lang, page, w, prefix):
             f'<p>{t(w["extras"])}</p>',
             f'<p>{t(w["mic"])}</p>',
             '<div class="buttons">'
-            f'<a class="btn" href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["home_promo"]["privacy_link"])}</a>'
+            f'<a class="btn" href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["summary"]["privacy_link"])}</a>'
             f'<a class="btn" href="{prefix}{C.RITIM_TERMS["path"]}" hreflang="tr">{t(w["terms_link"])}</a>'
             '</div>',
         ),
         section(
             ids["contact"], t(w["contact"]),
             contact_buttons(page, email_label=C.EMAIL, subject=w["heading"], booking=False),
+            all_apps_link(spec["key"], lang, prefix),
             cls="contact",
         ),
         "</main>",
@@ -935,10 +998,15 @@ def app_page(key, lang):
     render_body = {"ritim": rhythm_body, "kasik": studio_body}[key]
     body = render_body(spec, lang, page, w, prefix)
     app_ld = app_node(spec, lang)
+    listing = listing_of(key)
     jsonld = [
         app_ld,
         organisation(full=False),
-        breadcrumbs(lang, (dict(page["nav"])[key], w["path"])),
+        breadcrumbs(
+            lang,
+            (dict(page["nav"])[listing], route_path(listing, lang)),
+            (w["heading"], w["path"]),
+        ),
     ]
     return document(
         lang=lang,
