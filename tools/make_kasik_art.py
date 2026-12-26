@@ -10,7 +10,7 @@ Writes three SVGs in assets/:
                               (plan view + side profile with tangent guides)
 - assets/spoon-blueprint.svg (600 x 600) monochrome line-art hero ornament
 
-Purely schematic presentation artwork — no proprietary solver implementation.
+Purely schematic presentation artwork with no proprietary solver implementation.
 """
 import math
 from pathlib import Path
@@ -79,7 +79,7 @@ def kasik_cover() -> str:
         for x, lbl in stations
     )
 
-    # Plan view (top, centred at y = 132) — stylized traditional Konya wooden spoon.
+    # Plan view (top, centred at y = 132), stylized traditional Konya wooden spoon.
     plan_outer = (
         "M76,132 "
         "C102,108 174,102 232,116 "
@@ -156,7 +156,7 @@ def kasik_cover() -> str:
         '<path d="M18,22 C28,46 96,46 106,22 C96,35 28,35 18,22 Z" '
         'fill="#e0a85a" fill-opacity=".28" stroke="#e0a85a" stroke-width="1.5"/>'
         '<line x1="12" y1="22" x2="112" y2="22" stroke="#50cf89" stroke-width="1" stroke-dasharray="3 3"/>'
-        '<text class="micro" x="62" y="14" text-anchor="middle">D–D</text>'
+        '<text class="micro" x="62" y="14" text-anchor="middle">D-D</text>'
         '<text class="micro-muted" x="62" y="51" text-anchor="middle">1:1 MM CAD/CAM</text>'
         '</g>'
     )
