@@ -31,18 +31,19 @@
   font-display: swap;
 }
 
+/* Colours: the ef-elea-light and ef-elea-dark palettes of
+   https://github.com/protesilaos/ef-themes, unchanged. */
 :root {
   color-scheme: light;
-  --paper: #f9faf6;
-  --wash: #edf2eb;
-  --ink: #172a24;
-  --text: #35453f;
-  --muted: #53665f;
-  --line: #d2dcd4;
-  --edge: #9fb3a9;
-  --accent: #116248;
-  --on-accent: #fff;
-  --wood: #925821;
+  --paper: #edf5e2;
+  --wash: #e3e9d6;
+  --ink: #221321;
+  --muted: #676470;
+  --line: #d0d7ca;
+  --edge: #a5aaaf;
+  --accent: #007047;
+  --on-accent: #edf5e2;
+  --wood: #88541f;
   --serif: "Source Serif 4", Georgia, serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --space: clamp(2.6rem, 5.2vw, 4.75rem);
@@ -54,30 +55,28 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #141b18;
-  --wash: #1c2823;
-  --ink: #f0f4eb;
-  --text: #ced9d1;
-  --muted: #adbbb4;
-  --line: #33463e;
-  --edge: #576e63;
-  --accent: #8bd5ae;
-  --on-accent: #0d2920;
-  --wood: #e1b278;
+  --paper: #222524;
+  --wash: #303332;
+  --ink: #eaf2ef;
+  --muted: #969faf;
+  --line: #3e4140;
+  --edge: #5d5f63;
+  --accent: #50cf89;
+  --on-accent: #222524;
+  --wood: #cfb27f;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #141b18;
-    --wash: #1c2823;
-    --ink: #f0f4eb;
-    --text: #ced9d1;
-    --muted: #adbbb4;
-    --line: #33463e;
-    --edge: #576e63;
-    --accent: #8bd5ae;
-    --on-accent: #0d2920;
-    --wood: #e1b278;
+    --paper: #222524;
+    --wash: #303332;
+    --ink: #eaf2ef;
+    --muted: #969faf;
+    --line: #3e4140;
+    --edge: #5d5f63;
+    --accent: #50cf89;
+    --on-accent: #222524;
+    --wood: #cfb27f;
   }
 }
 
@@ -85,7 +84,7 @@
 [hidden] { display: none !important; }
 body {
   margin: 0;
-  color: var(--text);
+  color: var(--ink);
   font: 1.0625rem/1.62 Go, system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
@@ -537,7 +536,7 @@ footer .wrap { flex-wrap: wrap; }
   gap: 0.75rem;
   padding: 0.35rem;
   border-radius: 0.35rem;
-  color: var(--text);
+  color: var(--ink);
   font-size: 0.95rem;
   line-height: 1.35;
   text-decoration: none;
@@ -597,8 +596,8 @@ html:has(dialog.viewer[open]) {
 }
 
 dialog.viewer {
-  --ink: #edf5f1;
-  --muted: #98a6b3;
+  --ink: #eaf2ef;
+  --muted: #969faf;
   --accent: #50cf89;
   width: 100%;
   height: 100%;
@@ -607,7 +606,7 @@ dialog.viewer {
   margin: 0;
   padding: 0 0 0.75rem;
   border: 0;
-  background: #101413;
+  background: #222524;
   color: var(--ink);
   touch-action: pan-y pinch-zoom;
 }

@@ -239,8 +239,8 @@ def document(
     ]
     head += [
         '<meta name="twitter:card" content="summary_large_image">',
-        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141b18">',
-        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9faf6">',
+        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222524">',
+        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf5e2">',
         f'<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
