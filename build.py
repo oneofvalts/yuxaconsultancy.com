@@ -26,60 +26,11 @@ import content as C
 
 ROOT = Path(__file__).resolve().parent
 NBSP, NNBSP = "\u00a0", "\u202f"  # no-break space, narrow no-break space
-JOINER = "\u2060"  # word joiner: no line break on either side
 
 LANG_NAMES = {"tr": "Türkçe", "en": "English", "fr": "Français"}
 
-# Inline SVG UI and domain icons (24 x 24 viewBox, stroke-based except social marks).
+# Inline SVG controls and social marks.
 ICONS = {
-    "education": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M12 3L2 8.5l10 5.5 10-5.5L12 3z"/>'
-        '<path d="M6 11v5.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8V11"/>'
-        '<path d="M22 8.5V15"/></svg>'
-    ),
-    "lean": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M6 4l4 0 8 16"/>'
-        '<path d="M12.2 12.2L6.5 20"/>'
-        '<path d="M15.5 6.5l2 2 4-4"/></svg>'
-    ),
-    "solutions": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<circle cx="6" cy="12" r="2.5"/>'
-        '<circle cx="18" cy="6" r="2.5"/>'
-        '<circle cx="18" cy="18" r="2.5"/>'
-        '<path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8M18 8.5v7"/></svg>'
-    ),
-    "commissions": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M12 3c4.2 2.4 7 6.3 7 10.2A7 7 0 0 1 5 13.2C5 9.3 7.8 5.4 12 3z"/>'
-        '<path d="M12 8v12M12 13l3-2.5M12 15.5l-3-2.5"/></svg>'
-    ),
-    "workshops": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<circle cx="12" cy="12" r="8.5"/>'
-        '<circle cx="12" cy="12" r="4.5"/>'
-        '<circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>'
-    ),
-    "geometry": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M4 18C6.5 7 17.5 7 20 18"/>'
-        '<path d="M4 18L12 5l8 13" stroke-dasharray="2.5 2.5"/>'
-        '<circle cx="4" cy="18" r="1.8" fill="currentColor"/>'
-        '<circle cx="12" cy="5" r="1.8" fill="currentColor"/>'
-        '<circle cx="20" cy="18" r="1.8" fill="currentColor"/></svg>'
-    ),
-    "studio": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z"/>'
-        '<path d="M12 12l8-5M12 12L4 7M12 12v9.5"/></svg>'
-    ),
-    "shield": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M12 2.8l7.5 3.2v5.8c0 4.6-3.1 8.4-7.5 9.6-4.4-1.2-7.5-5-7.5-9.6V6L12 2.8z"/>'
-        '<path d="M8.8 12.2l2.2 2.2 4.4-4.4"/></svg>'
-    ),
     "youtube": (
         '<svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46'
@@ -109,13 +60,9 @@ ICONS = {
         '<svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg>'
     ),
-    "chevron": (
-        '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M9 6l6 6-6 6"/></svg>'
-    ),
-    "external": (
-        '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M14 5h5v5M19 5l-9 9M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg>'
+    "menu": (
+        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
+        '<path d="M3 6h18M3 12h18M3 18h18"/></svg>'
     ),
 }
 
@@ -127,10 +74,8 @@ THEME_INIT_SCRIPT = (
 
 
 def typo(lang: str, text: str) -> str:
-    """Unbreakable spaces between numbers and units, unbreakable ranges of
-    numbers; French spacing rules."""
+    """Keep numbers next to units and apply French spacing rules."""
     text = re.sub(r"(\d) (TL|dk|min|h|mm|cm³|mL|ml)\b", r"\1" + NBSP + r"\2", text)
-    text = re.sub(r"(\d)–(\d)", r"\1" + JOINER + "–" + JOINER + r"\2", text)
     if lang == "fr":
         text = re.sub(r"(\d) (\d{3})\b", r"\1" + NNBSP + r"\2", text)
         text = re.sub(r"(\d) %", r"\1" + NNBSP + "%", text)
@@ -277,8 +222,8 @@ def document(
     ]
     head += [
         '<meta name="twitter:card" content="summary_large_image">',
-        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151918">',
-        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef5e5">',
+        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141b18">',
+        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9faf6">',
         f'<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
@@ -289,7 +234,7 @@ def document(
             'type="font/woff2" crossorigin>'
         )
     head.append(f'<link rel="stylesheet" href="{prefix}assets/style.css">')
-    all_scripts = ("assets/motion.js", *scripts)
+    all_scripts = ("assets/site.js", *scripts)
     head += [f'<script src="{prefix}{path}" defer></script>' for path in all_scripts]
     if jsonld:
         webpage = {
@@ -327,8 +272,6 @@ def link(href, rel=""):
 
 
 def header(*, lang, prefix, current):
-    """Glassmorphic sticky site header with wordmark, nav links, language switcher
-    and light/dark theme toggle."""
     page = C.PAGES[lang]
     home = f"{prefix}{page['path']}" or "./"
     if current == "home":
@@ -363,15 +306,18 @@ def header(*, lang, prefix, current):
             f'title="{LANG_NAMES[code]}"{mark}>{code.upper()}</a>'
         )
     theme_btn = (
-        f'<button type="button" class="theme-toggle" '
+        f'<button type="button" class="theme-toggle" hidden '
         f'aria-label="{esc(page["theme_toggle"])}" title="{esc(page["theme_toggle"])}">'
         f'{ICONS["sun"]}{ICONS["moon"]}</button>'
     )
     return (
         f'<a class="skip" href="#main">{page["skip"]}</a>\n'
         '<header class="site"><div class="wrap">\n'
-        f'<a class="wordmark" href="{home}"><span class="mark" aria-hidden="true"></span>YUXA</a>\n'
-        f'<nav class="sections" aria-label="{page["nav_label"]}">{"".join(sections)}</nav>\n'
+        f'<a class="wordmark" href="{home}" aria-label="YUXA Consultancy">'
+        'YUXA<span> Consultancy</span></a>\n'
+        f'<button class="menu-toggle" type="button" aria-label="{page["nav_label"]}" '
+        f'aria-controls="navigation" aria-expanded="false" hidden>{ICONS["menu"]}</button>\n'
+        f'<nav id="navigation" class="sections" aria-label="{page["nav_label"]}">{"".join(sections)}</nav>\n'
         f'<div class="header-tools">'
         f'<nav class="langs" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
         f'{theme_btn}</div>\n'
@@ -389,46 +335,23 @@ def contact_buttons(page, *, email_label, subject=None, booking=True, email_addr
         links.append((link(target), page["cta_book"], not links))
     links.append((f'href="{mailto(subject or page["mail_subject"], email_addr)}"', email_label, not links))
     items = "".join(
-        f'<a class="btn{" primary" if primary else ""}" {attrs}><span>{label}</span>{ICONS["chevron"]}</a>'
+        f'<a class="btn{" primary" if primary else ""}" {attrs}><span>{label}</span></a>'
         for attrs, label, primary in links
     )
     return f'<div class="buttons">{items}</div>'
 
 
-def social_pills(*, include_youtube=True, compact=False):
-    """Prominent icon-and-handle social pills."""
-    pills = []
-    for key, name, handle, href in C.SOCIAL:
-        if key == "youtube" and not include_youtube:
-            continue
-        cls = f"social-pill social-{key}"
-        label = f'<span class="social-name">{name}</span>'
-        if not compact:
-            label += f'<span class="social-handle">{handle}</span>'
-        pills.append(
-            f'<a class="{cls}" {link(href, "noopener me")}>{ICONS[key]}{label}</a>'
-        )
-    return f'<div class="social-pills">{"".join(pills)}</div>'
-
-
-def section(anchor, title, *parts, kicker=None, cls=""):
-    """A section of a page: anchor, optional kicker, heading and content."""
-    attrs = []
-    if anchor:
-        attrs.append(f'id="{anchor}"')
+def section(anchor, title, *parts, cls=""):
+    attrs = f' id="{anchor}"' if anchor else ""
     if cls:
-        attrs.append(f'class="{cls}"')
-    opening = f'<section {" ".join(attrs)}>' if attrs else "<section>"
-    kicker_html = f'<p class="kicker">{kicker}</p>' if kicker else ""
-    heading_html = f"<h2>{title}</h2>" if title else ""
-    header_block = f'<div class="section-head">{kicker_html}{heading_html}</div>' if (kicker_html or heading_html) else ""
-    return "\n".join([f'{opening}<div class="wrap">', header_block, *parts, "</div></section>"])
+        attrs += f' class="{cls}"'
+    heading = f"<h2>{title}</h2>" if title else ""
+    return "\n".join([f'<section{attrs}><div class="wrap">', heading, *parts, "</div></section>"])
 
 
 def footer(text):
-    """Site footer with copyright and crisp icon-labelled social links."""
     social = "".join(
-        f'<li><a class="footer-social-{key}" {link(href, "noopener me")}>{ICONS[key]}<span>{name}</span></a></li>'
+        f'<li><a {link(href, "noopener me")}>{ICONS[key]}<span>{name}</span></a></li>'
         for key, name, _, href in C.SOCIAL
     )
     social_html = f'<ul class="social">{social}</ul>' if social else ""
@@ -438,86 +361,48 @@ def footer(text):
     )
 
 
-def render_pillars(offers, t):
-    """Render structured service/capability pillars with domain icons and
-    non-bullet 2-column feature tiles."""
-    cards = []
+def service_groups(offers, t):
+    groups = []
     for offer in offers:
         anchor = f' id="{offer["id"]}"' if "id" in offer else ""
-        accent = offer.get("accent", "emerald")
-        icon_html = ICONS.get(offer.get("icon", "solutions"), "")
-        body = f'<p class="pillar-body">{t(offer["body"])}</p>' if "body" in offer else ""
-        tiles = "".join(
-            '<div class="feature-tile">'
-            f'<h4 class="feature-title">{t(title)}</h4>'
-            f'<p class="feature-detail">{t(detail)}</p>'
-            "</div>"
+        features = "".join(
+            f'<div><h4>{t(title)}</h4><p>{t(detail)}</p></div>'
             for title, detail in offer["features"]
         )
-        cards.append(
-            f'<article class="pillar accent-{accent}"{anchor} data-spotlight data-reveal>'
-            '<div class="pillar-head">'
-            f'<span class="icon-badge">{icon_html}</span>'
-            f'<div class="pillar-intro"><h3>{t(offer["title"])}</h3>{body}</div>'
-            "</div>"
-            f'<div class="feature-grid">{tiles}</div>'
-            "</article>"
+        groups.append(
+            f'<article class="service"{anchor}>'
+            f'<div><h3>{t(offer["title"])}</h3><p>{t(offer["body"])}</p></div>'
+            f'<div class="features">{features}</div></article>'
         )
-    return f'<div class="pillars">{"".join(cards)}</div>'
+    return "".join(groups)
 
 
 def youtube_showcase(lang, prefix, *, compact=False):
-    """Prominent YouTube channel showcase (full band on Home, compact card on Maths)."""
     yt = C.YOUTUBE
     w = yt["pages"][lang]
     t = lambda s: typo(lang, s)  # noqa: E731
-    if compact:
-        return (
-            '<div class="yt-compact" data-spotlight data-reveal>'
-            f'<a class="yt-thumb" {link(yt["url"], "noopener me")}>'
-            f'{cover_img(yt["banner"], w["banner_alt"], prefix)}'
-            f'<span class="play-badge" aria-hidden="true">{ICONS["youtube"]}</span>'
-            "</a>"
-            '<div class="yt-compact-copy">'
-            f'<p class="kicker kicker-rose">{t(w["kicker"])} / {yt["handle"]}</p>'
-            f'<h3>{t(w["compact_title"])}</h3>'
-            f'<p>{t(w["compact_text"])}</p>'
-            f'<div class="buttons"><a class="btn btn-youtube" {link(yt["url"], "noopener me")}>'
-            f'{ICONS["youtube"]}<span>{t(w["cta"])}</span>{ICONS["external"]}</a></div>'
-            "</div></div>"
+    series = ""
+    if not compact:
+        episodes = "".join(
+            f'<div><h3>{t(title)}</h3><p>{t(desc)}</p></div>'
+            for title, desc in w["series"]
         )
-
-    series_cards = "".join(
-        '<div class="series-card" data-spotlight data-reveal>'
-        f'<span class="series-num" aria-hidden="true">0{idx}</span>'
-        f'<h3>{t(title)}</h3>'
-        f'<p>{t(desc)}</p>'
-        "</div>"
-        for idx, (title, desc) in enumerate(w["series"], start=1)
-    )
+        series = f'<div class="columns">{episodes}</div>'
     return (
-        '<div class="yt-showcase" data-reveal>'
-        '<div class="yt-stage">'
-        f'<a class="yt-banner-frame" {link(yt["url"], "noopener me")}>'
-        f'{cover_img(yt["banner"], w["banner_alt"], prefix)}'
-        '<span class="yt-banner-overlay">'
-        f'<span class="yt-play-orb">{ICONS["youtube"]}</span>'
-        f'<span class="yt-handle-chip">{yt["handle"]}</span>'
-        "</span></a>"
-        '<div class="yt-copy">'
-        f'<p class="kicker kicker-rose">{t(w["kicker"])}</p>'
+        '<div class="channel">'
+        f'<a {link(yt["url"], "me")} tabindex="-1" aria-hidden="true">'
+        f'{cover_img(yt["banner"], w["banner_alt"], prefix)}</a>'
+        '<div>'
         f'<h2>{t(w["title"])}</h2>'
-        f'<p class="yt-lead">{t(w["lead"])}</p>'
-        '<div class="yt-actions">'
-        f'<a class="btn btn-youtube" {link(yt["url"], "noopener me")}>'
-        f'{ICONS["youtube"]}<span>{t(w["cta"])}</span>{ICONS["external"]}</a>'
-        "</div>"
-        '<div class="yt-elsewhere">'
-        f'<span class="meta-label">{t(w["secondary_label"])}</span>'
-        f'{social_pills(include_youtube=False)}'
-        "</div></div></div>"
-        f'<div class="series-grid">{series_cards}</div>'
-        "</div>"
+        f'<p>{t(w["lead"])}</p>'
+        f'<a class="action" {link(yt["url"], "me")}>{ICONS["youtube"]}{t(w["cta"])}</a>'
+        f'</div></div>{series}'
+    )
+
+
+def contact_section(anchor, title, lead, buttons, back=""):
+    return section(
+        anchor, title, f'<p class="contact-lead">{lead}</p>', buttons, back, cls="contact"
     )
 
 
@@ -612,35 +497,22 @@ def route_alternates(key):
     ]
 
 
-def app_spotlight(spec, lang, prefix):
+def app_summary(spec, lang, prefix):
     t = lambda s: typo(lang, s)  # noqa: E731
     w = spec["pages"][lang]
     promo = w["home_promo"]
-    app_href = f"{prefix}{w['path']}"
-    privacy_link = ""
-    if "privacy_path" in spec:
-        privacy_href = f"{prefix}{spec['privacy_path']}{w.get('privacy_anchor', '')}"
-        privacy_link = (
-            f'<a class="btn" href="{privacy_href}"><span>{t(promo["privacy_link"])}</span>{ICONS["chevron"]}</a>'
-        )
-    promo_chips = "".join(f'<span class="chip">{t(c)}</span>' for c in promo["chips"])
+    target = f"{prefix}{w['path']}"
+    privacy = f"{prefix}{spec['privacy_path']}{w.get('privacy_anchor', '')}"
     return (
-        f'<article class="app-spotlight app-spotlight-{spec["key"]}" data-spotlight data-reveal>'
-        '<div class="app-spotlight-copy">'
-        '<div class="app-spotlight-head">'
-        f'<img class="app-icon-sm" src="{prefix}{spec["icon"]}" width="56" height="56" alt="" decoding="async">'
-        f'<div><p class="kicker kicker-amber">{t(promo["kicker"])}</p>'
-        f'<h2><a href="{app_href}">{t(w["heading"])}</a></h2></div>'
-        "</div>"
-        f'<p class="app-spotlight-sub">{t(promo["subtitle"])}</p>'
+        '<article>'
+        f'<a class="app-visual" href="{target}" tabindex="-1" aria-hidden="true">'
+        f'{cover_img(spec["cover"], w["cover_alt"], prefix)}</a>'
+        f'<h3><a href="{target}">{t(w["heading"])}</a></h3>'
         f'<p>{t(promo["text"])}</p>'
-        f'<div class="chips">{promo_chips}</div>'
-        '<div class="buttons">'
-        f'<a class="btn primary" href="{app_href}"><span>{t(promo["cta"])}</span>{ICONS["chevron"]}</a>'
-        f'{privacy_link}</div></div>'
-        f'<a class="app-spotlight-visual" href="{app_href}" aria-label="{esc(t(w["heading"]))}">'
-        f'{cover_img(spec["cover"], w["cover_alt"], prefix)}'
-        "</a></article>"
+        '<div class="actions">'
+        f'<a class="action" href="{target}">{t(promo["cta"])}</a>'
+        f'<a href="{privacy}">{t(promo["privacy_link"])}</a>'
+        '</div></article>'
     )
 
 
@@ -649,78 +521,44 @@ def home_page(lang):
     t = lambda s: typo(lang, s)  # noqa: E731
     prefix = prefix_of(page["path"])
     hero = page["hero"]
-
-    # Practice panels (Maths & Art).
     panels = []
-    for idx, person in enumerate(C.TEAM):
+    for person in C.TEAM:
         spec = C.WORK_PAGES[person["page"]]
         panel = spec["pages"][lang]["panel"]
         target = f"{prefix}{route_path(person['page'], lang)}"
-        accent = spec.get("accent", "emerald")
-        chips = "".join(f'<span class="chip">{t(item)}</span>' for item in panel["highlights"])
         panels.append(
-            f'<article class="panel accent-{accent}" data-spotlight data-reveal>'
+            '<article>'
             f'<a class="cover" href="{target}" tabindex="-1" aria-hidden="true">'
-            f'{cover_img(spec["cover"], panel["alt"], prefix, eager=(idx == 0))}</a>'
-            '<div class="panel-body">'
-            f'<p class="kicker">{person["name"]}</p>'
-            f'<h3><a href="{target}">{t(panel["title"])}</a></h3>'
-            f'<p class="panel-text">{t(panel["text"])}</p>'
-            f'<div class="chips">{chips}</div>'
-            f'<p class="panel-cta"><a class="btn" href="{target}">'
-            f'<span>{t(panel["link"])}</span>{ICONS["chevron"]}</a></p>'
-            "</div></article>"
+            f'{cover_img(spec["cover"], panel["alt"], prefix, eager=True)}</a>'
+            '<div class="byline">'
+            f'<h2><a href="{target}">{t(panel["title"])}</a></h2>'
+            f'<span>{person["name"]}</span></div>'
+            f'<p>{t(panel["text"])}</p>'
+            f'<a class="action" href="{target}">{t(panel["link"])}</a>'
+            '</article>'
         )
 
-    app_band = "".join(app_spotlight(app, lang, prefix) for app in C.APP_PAGES.values())
-    upcoming = "".join(
-        f'<p><span class="label">{t(page["upcoming_label"])}</span> '
-        f'<strong>{t(event["title"])}</strong> {t(event["text"])} '
-        f'<a href="{prefix}{route_path(event["page"], lang)}">{t(event["link"])}</a></p>'
-        for event in page["upcoming"]
-    )
-
-    contact_card = (
-        '<div class="contact-card" data-spotlight data-reveal>'
-        '<div class="contact-copy">'
-        f'<p class="kicker">{t(page["contact_kicker"])}</p>'
-        f'<h2>{t(page["contact_title"])}</h2>'
-        f'<p class="contact-lead">{t(page["contact_lead"])}</p>'
-        f'{contact_buttons(page, email_label=C.EMAIL, booking=True)}'
-        "</div>"
-        '<div class="contact-social">'
-        f'<p class="meta-label">{t(page["social_label"])}</p>'
-        f'{social_pills(include_youtube=True)}'
-        "</div></div>"
-    )
-
+    apps = "".join(app_summary(app, lang, prefix) for app in C.APP_PAGES.values())
     body = "\n".join([
         header(lang=lang, prefix=prefix, current="home"),
         '<main id="main">',
-        '<section class="home-hero"><div class="hero-aurora" aria-hidden="true"></div>'
-        '<div class="wrap">'
-        f'<p class="eyebrow">{t(hero["eyebrow"])}</p>'
+        '<div class="wrap">',
+        '<div class="intro"><div>'
         f'<h1>{t(hero["title"])}</h1>'
-        f'<p class="lead">{t(hero["lead"])}</p>'
         '<div class="buttons">'
-        f'<a class="btn primary" href="#{page["ids"]["contact"]}">'
-        f'<span>{t(hero["cta_primary"])}</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn btn-youtube" {link(C.YOUTUBE["url"], "noopener me")}>'
-        f'{ICONS["youtube"]}<span>{t(hero["cta_youtube"])}</span>{ICONS["external"]}</a>'
-        "</div></div></section>",
-        section(
-            None,
-            t(page["practices_title"]),
-            f'<div class="panels">{"".join(panels)}</div>',
-            kicker=t(page["practices_kicker"]),
-            cls="band-practices",
+        f'<a class="btn primary" href="#{page["ids"]["contact"]}">{t(hero["cta_primary"])}</a>'
+        f'<a class="btn" {link(C.YOUTUBE["url"], "me")}>'
+        f'{ICONS["youtube"]}{t(hero["cta_youtube"])}</a>'
+        '</div></div>'
+        '<div class="drawing" aria-hidden="true"><span class="cardioid"></span>'
+        '<span class="rings"></span></div></div>',
+        f'<div class="pair practices">{"".join(panels)}</div></div>',
+        section(None, t(page["apps_title"]), f'<div class="pair apps">{apps}</div>'),
+        section(page["ids"]["youtube"], None, youtube_showcase(lang, prefix)),
+        contact_section(
+            page["ids"]["contact"], t(page["contact_title"]), t(page["contact_lead"]),
+            contact_buttons(page, email_label=C.EMAIL),
         ),
-        f'<section class="band-app"><div class="wrap">{app_band}</div></section>',
-        f'<section id="{page["ids"]["youtube"]}" class="band-youtube">'
-        f'<div class="wrap">{youtube_showcase(lang, prefix, compact=False)}</div></section>',
-        f'<div class="upcoming"><div class="wrap">{upcoming}</div></div>' if upcoming else "",
-        f'<section id="{page["ids"]["contact"]}" class="band-contact">'
-        f'<div class="wrap">{contact_card}</div></section>',
         "</main>",
         footer(t(page["footer"])),
     ])
@@ -813,10 +651,11 @@ def products(spec, lang, prefix, w):
     for product in spec["products"]:
         slug, photos = product["slug"], product["photos"]
         name = product_name(spec, slug, lang)
+        count = w["one_photo"] if len(photos) == 1 else w["count"].format(len(photos))
         panels.append(
             f'<div class="product" id="{slug}">'
             f'<h3>{esc(t(name))} <span class="count">'
-            f'{t(w["count"].format(len(photos)))}</span></h3>'
+            f'{t(count)}</span></h3>'
             + gallery(
                 spec,
                 lang,
@@ -862,7 +701,6 @@ def work_page(key, lang):
     ids = w["ids"]
     person = next(m for m in C.TEAM if m["name"] == spec["person"])
     buttons = dict(subject=w["mail_subject"], booking=spec["booking"])
-    accent = spec.get("accent", "emerald")
 
     sections, scripts = [], []
     if "products" in spec:
@@ -872,7 +710,6 @@ def work_page(key, lang):
                 t(w["gallery_title"]),
                 products(spec, lang, prefix, w),
                 "" if "album" in spec else viewer(lang, w["gallery_title"]),
-                kicker=t(w["gallery_kicker"]) if "gallery_kicker" in w else None,
             )
         )
         scripts.append("assets/products.js")
@@ -885,7 +722,6 @@ def work_page(key, lang):
                 f'<button type="button" class="btn show-album" hidden>'
                 f'{t(w["show_album"].format(len(spec["album"])))}</button>',
                 viewer(lang, w["gallery_title"]),
-                kicker=t(w["album_kicker"]) if "album_kicker" in w else None,
             )
         )
     if "products" in spec or "album" in spec:
@@ -895,62 +731,37 @@ def work_page(key, lang):
         section(
             ids["offers"],
             t(w["offers_title"]),
-            render_pillars(w["offers"], t),
-            kicker=t(w["offers_kicker"]) if "offers_kicker" in w else None,
+            service_groups(w["offers"], t),
         )
     )
 
     if spec.get("show_youtube"):
-        sections.append(
-            f'<section class="band-callout"><div class="wrap">'
-            f'{youtube_showcase(lang, prefix, compact=True)}</div></section>'
-        )
+        sections.append(section(None, None, youtube_showcase(lang, prefix, compact=True)))
 
     if spec.get("show_kasik_callout") and "kasik_callout" in w:
         kc = w["kasik_callout"]
         kasik_href = f"{prefix}{route_path('kasik', lang)}"
         callout = (
-            '<div class="cross-callout accent-amber" data-spotlight data-reveal>'
-            f'<img class="app-icon-sm" src="{prefix}{C.KASIK_APP["icon"]}" width="60" height="60" alt="" decoding="async">'
-            '<div class="cross-callout-copy">'
-            f'<p class="kicker kicker-amber">{t(kc["kicker"])}</p>'
-            f'<h3>{t(kc["title"])}</h3>'
-            f'<p>{t(kc["text"])}</p>'
-            "</div>"
-            f'<a class="btn primary" href="{kasik_href}"><span>{t(kc["link"])}</span>{ICONS["chevron"]}</a>'
-            "</div>"
+            f'<img class="app-icon" src="{prefix}{C.KASIK_APP["icon"]}" width="60" height="60" alt="" loading="lazy">'
+            f'<div><h2>{t(kc["title"])}</h2><p>{t(kc["text"])}</p>'
+            f'<a class="action" href="{kasik_href}">{t(kc["link"])}</a></div>'
         )
-        sections.append(f'<section class="band-callout"><div class="wrap">{callout}</div></section>')
+        sections.append(section(None, None, callout, cls="related-app"))
 
-    contact_card = (
-        '<div class="contact-card" data-spotlight data-reveal>'
-        '<div class="contact-copy">'
-        f'<p class="kicker">{t(page["contact_kicker"])}</p>'
-        f'<h2>{t(w["contact_title"])}</h2>'
-        f'<p class="contact-lead">{t(w["contact_lead"])}</p>'
-        f'{contact_buttons(page, email_label=C.EMAIL, **buttons)}'
-        f'<p class="back-link"><a href="{prefix}{page["path"]}">{t(page["back"])}</a></p>'
-        "</div>"
-        '<div class="contact-social">'
-        f'<p class="meta-label">{t(page["social_label"])}</p>'
-        f'{social_pills(include_youtube=True)}'
-        "</div></div>"
-    )
-    sections.append(
-        f'<section id="{ids["contact"]}" class="band-contact">'
-        f'<div class="wrap">{contact_card}</div></section>'
-    )
-
+    sections.append(contact_section(
+        ids["contact"], t(w["contact_title"]), t(w["contact_lead"]),
+        contact_buttons(page, email_label=C.EMAIL, **buttons),
+        f'<a class="back-link" href="{prefix}{page["path"]}">{t(page["back"])}</a>',
+    ))
     body = "\n".join([
         header(lang=lang, prefix=prefix, current=key),
         '<main id="main">',
-        f'<div class="hero {spec["ornament"]} hero-{accent}"><div class="hero-aurora" aria-hidden="true"></div>'
-        '<div class="wrap">',
-        f'<p class="kicker">{t(w["kicker"])}</p>',
+        '<div class="wrap intro"><div>',
+        f'<p class="author">{person["name"]}</p>',
         f'<h1>{t(w["heading"])}</h1>',
-        f'<p class="lead">{t(w["lead"])}</p>' if "lead" in w else "",
+        f'<p class="lead">{t(w["lead"])}</p>',
         contact_buttons(page, email_label=page["cta_email"], **buttons),
-        "</div></div>",
+        f'</div><div class="drawing" aria-hidden="true"><span class="{spec["ornament"]}"></span></div></div>',
         *sections,
         "</main>",
         footer(t(page["footer"])),
@@ -985,111 +796,51 @@ def studio_body(spec, lang, page, w, prefix):
     ids = w["ids"]
     privacy_href = f"{prefix}{spec['privacy_path']}{w['privacy_anchor']}"
 
-    badges = "".join(f'<span class="status-pill">{t(b)}</span>' for b in w["status_badges"])
-    specs_bar = "".join(
-        '<div class="spec-cell">'
-        f'<span class="spec-value">{t(val)}</span>'
-        f'<span class="spec-label">{t(lbl)}</span>'
-        "</div>"
-        for val, lbl in w["specs"]
+    specs = "".join(
+        f'<div><dt>{t(label)}</dt><dd>{t(value)}</dd></div>'
+        for value, label in w["specs"]
     )
-    showcase = (
-        '<div class="cad-showcase" data-reveal>'
-        f'<div class="cad-plate">{cover_img(spec["cover"], w["cover_alt"], prefix, eager=True)}</div>'
-        f'<div class="spec-strip">{specs_bar}</div>'
-        "</div>"
-    )
-
-    export_cards = "".join(
-        '<article class="export-card" data-spotlight data-reveal>'
-        f'<span class="format-tag">{esc(fmt)}</span>'
-        f'<h3>{t(title)}</h3>'
-        f'<p>{t(desc)}</p>'
-        "</article>"
+    formats = "".join(
+        f'<div><dt>{esc(fmt)}</dt><dd><h3>{t(title)}</h3><p>{t(desc)}</p></dd></div>'
         for fmt, title, desc in w["exports"]
     )
-
-    privacy_facts = "".join(
-        '<div class="privacy-fact">'
-        f'<h4>{t(title)}</h4>'
-        f'<p>{t(desc)}</p>'
-        "</div>"
-        for title, desc in w["privacy_facts"]
-    )
-    privacy_band = (
-        '<div class="privacy-card" data-spotlight data-reveal>'
-        '<div class="privacy-head">'
-        f'<span class="icon-badge icon-badge-emerald">{ICONS["shield"]}</span>'
-        '<div>'
-        f'<p class="kicker">{t(w["privacy_kicker"])}</p>'
-        f'<h2>{t(w["privacy_title"])}</h2>'
-        f'<p class="privacy-body">{t(w["privacy_body"])}</p>'
-        "</div></div>"
-        f'<div class="privacy-facts">{privacy_facts}</div>'
-        '<div class="privacy-footer">'
-        f'<a class="btn primary" href="{privacy_href}">'
-        f'<span>{t(w["privacy_cta"])}</span>{ICONS["chevron"]}</a>'
-        f'<code class="pkg-id">{spec["package_id"]}</code>'
-        "</div></div>"
-    )
-
-    contact_card = (
-        '<div class="contact-card" data-spotlight data-reveal>'
-        '<div class="contact-copy">'
-        f'<p class="kicker">{t(page["contact_kicker"])}</p>'
-        f'<h2>{t(w["contact_title"])}</h2>'
-        f'<p class="contact-lead">{t(w["contact_lead"])}</p>'
+    support = (
         '<div class="buttons">'
         f'<a class="btn primary" href="{mailto(w["mail_subject"], spec["support_email"])}">'
-        f'<span>{spec["support_email"]}</span>{ICONS["chevron"]}</a>'
-        + (
-            f'<a class="btn" {link(C.WHATSAPP_LINK)}><span>{page["cta_whatsapp"]}</span>{ICONS["chevron"]}</a>'
-            if C.WHATSAPP_LINK
-            else ""
-        )
-        + f'<a class="btn" href="{privacy_href}"><span>{t(w["cta_privacy"])}</span>{ICONS["chevron"]}</a>'
-        + "</div>"
-        f'<p class="back-link"><a href="{prefix}{page["path"]}">{t(page["back"])}</a></p>'
-        "</div>"
-        '<div class="contact-social">'
-        f'<p class="meta-label">{t(page["social_label"])}</p>'
-        f'{social_pills(include_youtube=True)}'
-        "</div></div>"
+        f'{spec["support_email"]}</a>'
     )
+    if C.WHATSAPP_LINK:
+        support += f'<a class="btn" {link(C.WHATSAPP_LINK)}>{page["cta_whatsapp"]}</a>'
+    support += "</div>"
 
     return "\n".join([
         header(lang=lang, prefix=prefix, current=key),
         '<main id="main">',
-        f'<div class="hero {spec["ornament"]} hero-amber"><div class="hero-aurora" aria-hidden="true"></div>'
         '<div class="wrap">'
-        '<div class="app-hero-title">'
-        f'<img class="app-icon-lg" src="{prefix}{spec["icon"]}" width="84" height="84" alt="" decoding="async">'
-        '<div>'
-        f'<p class="kicker kicker-amber">{t(w["kicker"])}</p>'
+        '<div class="app-intro"><div>'
         f'<h1>{t(w["heading"])}</h1>'
-        "</div></div>"
-        f'<div class="status-pills">{badges}</div>'
         f'<p class="lead">{t(w["lead"])}</p>'
+        f'<p>{t(w["status"])}</p>'
         '<div class="buttons">'
-        f'<a class="btn primary" href="#{ids["contact"]}"><span>{t(w["cta_contact"])}</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="{privacy_href}"><span>{t(w["cta_privacy"])}</span>{ICONS["chevron"]}</a>'
-        "</div></div></div>",
-        f'<section class="band-cad"><div class="wrap">{showcase}</div></section>',
+        f'<a class="btn primary" href="#{ids["contact"]}">{t(w["cta_contact"])}</a>'
+        f'<a class="btn" href="{privacy_href}">{t(w["cta_privacy"])}</a>'
+        '</div></div>'
+        f'{cover_img(spec["cover"], w["cover_alt"], prefix, eager=True)}</div>'
+        f'<dl class="specs">{specs}</dl></div>',
+        section(ids["features"], t(w["features_title"]), service_groups(w["pillars"], t)),
         section(
-            ids["features"],
-            t(w["features_title"]),
-            render_pillars(w["pillars"], t),
-            kicker=t(w["features_kicker"]),
+            ids["exports"], t(w["exports_title"]),
+            f'<p>{t(w["exports_lead"])}</p><dl class="formats">{formats}</dl>',
         ),
         section(
-            ids["exports"],
-            t(w["exports_title"]),
-            f'<p class="section-lead">{t(w["exports_lead"])}</p>',
-            f'<div class="exports-grid">{export_cards}</div>',
-            kicker=t(w["exports_kicker"]),
+            ids["privacy"], t(w["privacy_title"]),
+            f'<p>{t(w["privacy_body"])}</p>',
+            f'<a class="action" href="{privacy_href}">{t(w["privacy_cta"])}</a>',
         ),
-        f'<section id="{ids["privacy"]}" class="band-privacy"><div class="wrap">{privacy_band}</div></section>',
-        f'<section id="{ids["contact"]}" class="band-contact"><div class="wrap">{contact_card}</div></section>',
+        contact_section(
+            ids["contact"], t(w["contact_title"]), t(w["contact_lead"]), support,
+            f'<a class="back-link" href="{prefix}{page["path"]}">{t(page["back"])}</a>',
+        ),
         "</main>",
         footer(t(page["footer"])),
     ])
@@ -1099,32 +850,31 @@ def rhythm_body(spec, lang, page, w, prefix):
     t = lambda s: typo(lang, s)  # noqa: E731
     ids = w["ids"]
     features = "".join(
-        '<article class="export-card" data-spotlight data-reveal>'
+        '<article>'
         f'<h3>{t(title)}</h3><p>{t(text)}</p></article>'
         for title, text in w["features"]
     )
     return "\n".join([
         header(lang=lang, prefix=prefix, current=spec["key"]),
         '<main id="main">',
-        '<div class="hero hero-amber"><div class="hero-aurora" aria-hidden="true"></div>'
-        '<div class="wrap rhythm-intro"><div>'
-        f'<p class="kicker kicker-amber">{t(w["platform"])}</p>'
+        '<div class="wrap app-intro"><div>'
+        f'<p class="platform">{t(w["platform"])}</p>'
         f'<h1>{t(w["heading"])}</h1>'
         f'<p class="lead">{t(w["lead"])}</p>'
         '<div class="buttons">'
-        f'<a class="btn primary" href="#{ids["features"]}"><span>{t(w["free"])}</span>{ICONS["chevron"]}</a>'
+        f'<a class="btn primary" href="#{ids["features"]}"><span>{t(w["free"])}</span></a>'
         f'<a class="btn" href="#usta"><span>{t(w["usta"])}</span></a>'
         '</div></div>'
         '<figure class="rhythm-sample">'
         f'{cover_img(spec["cover"], w["cover_alt"], prefix, eager=True)}'
         f'<figcaption id="sample">{t(w["sample"])}</figcaption>'
-        f'<audio controls preload="metadata" aria-labelledby="sample" src="{prefix}{spec["audio"]}"></audio>'
-        '</figure></div></div>',
-        section(ids["features"], t(w["free"]), f'<div class="exports-grid">{features}</div>'),
+        f'<audio controls preload="none" aria-labelledby="sample" src="{prefix}{spec["audio"]}"></audio>'
+        '</figure></div>',
+        section(ids["features"], t(w["free"]), f'<div class="columns">{features}</div>'),
         section(
             "usta", t(w["usta"]),
-            f'<p class="section-lead">{t(w["upgrade"])}</p>',
-            f'<p class="lead">{t(w["extras"])}</p>',
+            f'<p class="lead">{t(w["upgrade"])}</p>',
+            f'<p>{t(w["extras"])}</p>',
             f'<p>{t(w["mic"])}</p>',
             '<div class="buttons">'
             f'<a class="btn" href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["home_promo"]["privacy_link"])}</a>'
@@ -1134,7 +884,7 @@ def rhythm_body(spec, lang, page, w, prefix):
         section(
             ids["contact"], t(w["contact"]),
             contact_buttons(page, email_label=C.EMAIL, subject=w["heading"], booking=False),
-            cls="band-contact",
+            cls="contact",
         ),
         "</main>",
         footer(t(page["footer"])),
@@ -1187,10 +937,10 @@ def rhythm_policy_page(policy, related):
     body = "\n".join([
         header(lang="tr", prefix=prefix, current=None),
         '<main id="main">',
-        '<div class="hero hero-amber"><div class="wrap">',
+        '<div class="hero"><div class="wrap">',
         '<div class="app-hero-title">'
-        f'<img class="app-icon-sm" src="{prefix}{app["icon"]}" width="60" height="60" alt="">'
-        f'<div><a class="kicker" href="{prefix}{app_path}">Ritim Kaşık</a>'
+        f'<img class="app-icon" src="{prefix}{app["icon"]}" width="60" height="60" alt="">'
+        f'<div><a class="subheading" href="{prefix}{app_path}">Ritim Kaşık</a>'
         f'<h1>{policy["heading"]}</h1></div></div>',
         '<div class="policy-meta">'
         f'<span>Son güncelleme: {policy["updated"]}</span>'
@@ -1221,7 +971,6 @@ def privacy_page():
         return (
             f'<section id="{block_id}" lang="{block_lang}" class="policy-lang">'
             '<div class="wrap">'
-            f'<p class="kicker">{data["subtitle"]}</p>'
             f'<h2>{data["heading"]}</h2>'
             f'{policy_clauses(data["sections"], "h3")}'
             "</div></section>"
@@ -1239,20 +988,20 @@ def privacy_page():
     body = "\n".join([
         header(lang="tr", prefix=prefix, current=None),
         '<main id="main">',
-        '<div class="hero spoon-blueprint hero-emerald"><div class="hero-aurora" aria-hidden="true"></div>'
+        '<div class="hero">'
         '<div class="wrap">'
         '<div class="app-hero-title">'
-        f'<img class="app-icon-sm" src="{prefix}{C.KASIK_APP["icon"]}" width="60" height="60" alt="" decoding="async">'
+        f'<img class="app-icon" src="{prefix}{C.KASIK_APP["icon"]}" width="60" height="60" alt="" decoding="async">'
         '<div>'
-        '<p class="kicker">Konya Spoon Studio / Konya Kaşığı Atölyesi</p>'
+        '<p class="subheading">Konya Spoon Studio / Konya Kaşığı Atölyesi</p>'
         '<h1>Privacy Policy / Gizlilik Politikası</h1>'
         "</div></div>"
         f"{meta_bar}"
         '<div class="buttons">'
-        f'<a class="btn primary" href="#english"><span>English</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="#turkce"><span>Türkçe</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="{prefix}{route_path("kasik", "tr")}"><span>Konya Kaşığı Atölyesi</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="{prefix}{route_path("kasik", "en")}"><span>Konya Spoon Studio (EN)</span>{ICONS["chevron"]}</a>'
+        f'<a class="btn primary" href="#english"><span>English</span></a>'
+        f'<a class="btn" href="#turkce"><span>Türkçe</span></a>'
+        f'<a class="btn" href="{prefix}{route_path("kasik", "tr")}"><span>Konya Kaşığı Atölyesi</span></a>'
+        f'<a class="btn" href="{prefix}{route_path("kasik", "en")}"><span>Konya Spoon Studio (EN)</span></a>'
         "</div></div></div>",
         policy_block("english", "en", p["english"]),
         policy_block("turkce", "tr", p["turkish"]),
@@ -1291,7 +1040,7 @@ def redirect_page(src_path: str, dst_path: str) -> str:
         '<meta name="robots" content="noindex">\n'
         f'<link rel="canonical" href="{abs_target}">\n'
         f'<meta http-equiv="refresh" content="0; url={rel_target}">\n'
-        f"<title>Yönlendiriliyor – YUXA</title>\n"
+        f"<title>Yönlendiriliyor</title>\n"
         f'<script>location.replace("{rel_target}" + location.hash);</script>\n'
         "</head>\n<body>\n"
         f'<p><a href="{rel_target}">{abs_target}</a></p>\n'
@@ -1303,23 +1052,23 @@ def not_found_page():
     page = C.PAGES["tr"]
     body = "\n".join([
         header(lang="tr", prefix="/", current=None),
-        '<main id="main"><div class="hero hero-emerald"><div class="hero-aurora" aria-hidden="true"></div>'
+        '<main id="main"><div class="hero">'
         '<div class="wrap">',
-        '<p class="kicker">404</p>',
+        '<p class="subheading">404</p>',
         "<h1>Sayfa bulunamadı.</h1>",
         '<p class="lead"><span lang="en">Page not found.</span> '
         '<span lang="fr">Page introuvable.</span></p>',
         '<div class="buttons">'
-        f'<a class="btn primary" href="/"><span>Ana sayfa</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="/en/"><span>Home</span>{ICONS["chevron"]}</a>'
-        f'<a class="btn" href="/fr/"><span>Accueil</span>{ICONS["chevron"]}</a>'
+        f'<a class="btn primary" href="/"><span>Ana sayfa</span></a>'
+        f'<a class="btn" href="/en/"><span>Home</span></a>'
+        f'<a class="btn" href="/fr/"><span>Accueil</span></a>'
         "</div></div></div></main>",
         footer(typo("tr", page["footer"])),
     ])
     return document(
         lang="tr",
         prefix="/",
-        title="Sayfa bulunamadı – YUXA Consultancy",
+        title="Sayfa bulunamadı",
         description=page["description"],
         canonical=None,
         locale="tr_TR",
