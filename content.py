@@ -306,9 +306,9 @@ TEAM = [
             ],
         },
         "role": {
-            "tr": "Matematik ve bilgisayar eğitimi, Lean 4 biçimselleştirme, yapay zekâ ve teknik çözümler",
-            "en": "Mathematics and computing education, Lean 4 formalization, AI and technical solutions",
-            "fr": "Enseignement en mathématiques et informatique, formalisation Lean 4, IA et solutions techniques",
+            "tr": "Matematik ve programlama eğitmeni, Lean 4 ve yapay zekâ danışmanı",
+            "en": "Maths and programming tutor, Lean 4 and AI consultant",
+            "fr": "Professeur de maths et de programmation, consultant en Lean 4 et IA",
         },
     },
     {
@@ -318,9 +318,9 @@ TEAM = [
             "knowsAbout": ["Woodcarving", "Woodworking", "Handcrafted Art"],
         },
         "role": {
-            "tr": "Sanat, ahşap oyma ve atölyeler",
-            "en": "Art, woodcarving and workshops",
-            "fr": "Art, sculpture sur bois et ateliers",
+            "tr": "Ahşap oyma ustası ve atölye eğitmeni",
+            "en": "Woodcarver and workshop instructor",
+            "fr": "Sculpteur sur bois et animateur d’ateliers",
         },
     },
 ]
@@ -362,129 +362,123 @@ MATHS = {
                 "çalışıyorum."
             ),
             "mail_subject": "Danışmanlık ve eğitim talebi",
-            "offers_title": "Hizmet alanları",
+            "offers_title": "Dersler ve danışmanlık",
             "offers": [
                 {
                     "id": "egitim",
-                    "title": "Matematik ve bilgisayar eğitimi",
+                    "title": "Matematik ve programlama",
                     "body": (
-                        "Üniversite düzeyinde matematik ve programlama; IB Diploma ile "
-                        "Fransız lise müfredatı ve GSÜ Fransızca hazırlık desteği."
+                        "Lise ve üniversite öğrencileriyle birebir veya küçük gruplar "
+                        "hâlinde çalışıyorum."
                     ),
                     "features": [
                         (
                             "Üniversite matematiği",
                             (
                                 "Analiz, lineer cebir, olasılık, ayrık matematik ve "
-                                "diferansiyel denklemler; GSÜ dersleri Fransızca "
-                                "terminolojisiyle (<i lang=\"fr\">Analyse, Algèbre linéaire, "
-                                "Probabilités</i>)."
+                                "diferansiyel denklemler dersleri veriyorum. Galatasaray "
+                                "Üniversitesi öğrencileriyle Fransızca terimleri "
+                                "kullanıyoruz."
                             ),
                         ),
                         (
-                            "Programlama ve algoritmalar",
+                            "Programlama",
                             (
-                                "Python, C ve C++ ile programlama temelleri, veri yapıları "
-                                "ve algoritma tasarımı."
+                                "Python, C ve C++ ile programlama, veri yapıları ve "
+                                "algoritma tasarımı üzerine çalışıyoruz."
                             ),
                         ),
                         (
-                            "IB ve Fransız müfredatı",
+                            "Sınav hazırlığı",
                             (
-                                "IB Diploma (AA / AI), Fransız lise müfredatı ve GSÜ "
-                                "hazırlık sınavlarına yönelik sistemli çalışma."
+                                "IB Matematik AA ve AI derslerine, Fransız lise müfredatına "
+                                "ve GSÜ hazırlık sınavlarına yönelik ders veriyorum."
                             ),
                         ),
                         (
-                            "Kişiye özel ders düzeni",
+                            "Ders notları",
                             (
-                                "Türkçe, İngilizce veya Fransızca; birebir ya da küçük "
-                                "çalışma grupları. Her dersin ardından işlenen konular ve "
-                                "çözümler düzenli bir PDF notu olarak paylaşılır."
+                                "Her dersten sonra işlediğimiz konuları ve soru çözümlerini "
+                                "PDF olarak gönderiyorum."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "lean4",
-                    "title": "Biçimselleştirme ve Lean 4",
+                    "title": "Lean 4 ile biçimselleştirme",
                     "body": (
-                        "Matematiksel ispatların ve teknik tanımlarının makine denetimli "
-                        "hâle getirilmesi; Lean 4 için hem sıfırdan eğitim hem de proje "
-                        "bazlı uygulama."
+                        "Matematiksel tanımları ve ispatları Lean 4’te yazıyor, bu yöntemi "
+                        "öğrenmek isteyenlere ders veriyorum."
                     ),
                     "features": [
                         (
-                            "Lean 4 ve Mathlib eğitimi",
+                            "Lean 4 ve Mathlib",
                             (
-                                "Bağımlı tip kuramı, taktik dili, ispat mimarisi ve Mathlib "
-                                "kütüphanesinin etkin kullanımı üzerine birebir veya ekip "
-                                "eğitimleri."
+                                "Birebir ve grup derslerinde bağımlı tipler, ispat "
+                                "taktikleri ve Mathlib’de teorem arama üzerine "
+                                "çalışıyoruz."
                             ),
                         ),
                         (
-                            "Teorem ve çalışma biçimselleştirme",
+                            "İspatların doğrulanması",
                             (
-                                "Akademik makaleler, ders notları veya araştırma "
-                                "projelerindeki tanım ve teoremlerin Lean 4 ile baştan sona "
-                                "doğrulanması."
+                                "Makale ve ders notlarındaki tanım, yardımcı önerme ve "
+                                "teoremleri Lean 4’e aktarıp ispatlarını denetliyorum."
                             ),
                         ),
                         (
-                            "Biçimsel yöntemler danışmanlığı",
+                            "Proje desteği",
                             (
-                                "Araştırma grupları ve teknik ekipler için Lean 4 proje "
-                                "kurulumu, kod incelemesi ve doğrulama stratejisi."
+                                "Araştırma gruplarıyla Lean projeleri kuruyor, kodu gözden "
+                                "geçiriyor ve hangi sonuçların önce ispatlanacağını "
+                                "belirliyoruz."
                             ),
                         ),
                         (
-                            "Yapay zekâ destekli ispat akışları",
+                            "Yapay zekâ destekli ispat",
                             (
-                                "Modern yapay zekâ modelleriyle entegre, hatasız derlenen "
-                                "ve denetlenebilir biçimselleştirme süreçlerinin kurulması."
+                                "Yapay zekânın önerdiği ispat adımlarını Lean 4’te sınamak "
+                                "için araçlar geliştiriyorum."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "cozumler",
-                    "title": "Yapay zekâ ve uçtan uca çözümler",
+                    "title": "Yapay zekâ ve teknik danışmanlık",
                     "body": (
-                        "Yapay zekâ çağında tek bir araca bağlı kalmadan; araştırma, "
-                        "matematik, dizgi, otomasyon ve stratejik rehberliği bir araya "
-                        "getiren eksiksiz çözümler."
+                        "Bir araştırma veya yazılım projesinde problemin tanımından "
+                        "sonuçların sunumuna kadar ekibinizle çalışıyorum."
                     ),
                     "features": [
                         (
-                            "Yapay zekâ ve iş akışı otomasyonu",
+                            "Otomasyon",
                             (
-                                "Tekrarlayan süreçler için özel iş akışları, yapay zekâ "
-                                "ajanları ve günlük çalışma düzeninize uygun araç "
-                                "entegrasyonu."
+                                "Tekrarlanan işleri belirleyip kullandığınız yazılımlara iş "
+                                "akışları ve yapay zekâ ajanları ekliyorum."
                             ),
                         ),
                         (
-                            "Araştırma ve teknik rehberlik",
+                            "Matematiksel modelleme",
                             (
-                                "Karmaşık akademik veya mühendislik problemlerinde "
-                                "matematiksel modelleme, kaynak değerlendirmesi ve yol "
-                                "haritası desteği."
+                                "Araştırma sorusunu netleştiriyor, kaynakları "
+                                "değerlendiriyor ve probleme uygun bir matematiksel model "
+                                "kuruyoruz."
                             ),
                         ),
                         (
-                            "Bütünlüklü belge ve yayın üretimi",
+                            "Teknik yayınlar",
                             (
-                                "Akademik ve kurumsal çalışmaların yapılandırılması, "
-                                "görselleştirilmesi ve yüksek tipografik kalitede teslim "
-                                "edilmesi."
+                                "Projenin sonuçlarını grafik ve şekillerle açıklıyor, "
+                                "raporu veya makaleyi yayıma hazırlıyorum."
                             ),
                         ),
                         (
-                            "Esnek danışmanlık seçenekleri",
+                            "Çalışma biçimi",
                             (
-                                "Hazır kalıplar yerine doğrudan hedefinize göre şekillenen "
-                                "kısa görüşmeler, proje ortaklıkları ya da düzenli "
-                                "mentorluk."
+                                "Tek bir teknik soruyu bir görüşmede ele alabilir veya "
+                                "proje boyunca düzenli çalışabiliriz."
                             ),
                         ),
                     ],
@@ -523,126 +517,122 @@ MATHS = {
                 "businesses on formal proofs in Lean 4, mathematical modelling and AI."
             ),
             "mail_subject": "Consulting and tuition enquiry",
-            "offers_title": "Services",
+            "offers_title": "Tuition and consulting",
             "offers": [
                 {
                     "id": "tuition",
-                    "title": "Mathematics and computing tuition",
+                    "title": "Maths and programming",
                     "body": (
-                        "University mathematics and programming, IB Diploma and "
-                        "French-curriculum school maths, and French preparation for "
-                        "Galatasaray University."
+                        "I teach school and university students individually and in small "
+                        "groups."
                     ),
                     "features": [
                         (
                             "University mathematics",
                             (
-                                "Calculus, linear algebra, probability, discrete "
-                                "mathematics and differential equations, including "
-                                "Galatasaray courses in their French terms (<i "
-                                "lang=\"fr\">Analyse, Algèbre linéaire, Probabilités</i>)."
+                                "I cover calculus, linear algebra, probability, discrete "
+                                "maths and differential equations. For Galatasaray "
+                                "University courses, we use the French terminology from "
+                                "class."
                             ),
                         ),
                         (
-                            "Programming and algorithms",
+                            "Programming",
                             (
-                                "Python, C and C++, data structures, algorithmic thinking "
-                                "and clean implementation."
+                                "We study data structures and design algorithms by writing "
+                                "programs in Python, C and C++."
                             ),
                         ),
                         (
-                            "IB and French curricula",
+                            "Exam preparation",
                             (
-                                "Structured support for IB Diploma (AA / AI), French lycée "
-                                "curricula and preparatory exams."
+                                "I help students prepare for IB Maths AA and AI, the French "
+                                "lycée curriculum and Galatasaray University’s French "
+                                "preparatory exams."
                             ),
                         ),
                         (
-                            "Flexible format and study notes",
+                            "Lesson notes",
                             (
-                                "One-to-one or small study groups in English, French or "
-                                "Turkish, with clean PDF summary notes sent after every "
-                                "session."
+                                "After each lesson I send a PDF with the topics we covered "
+                                "and the problems we solved."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "lean4",
-                    "title": "Formalization and Lean 4",
+                    "title": "Formal proofs in Lean 4",
                     "body": (
-                        "Both hands-on education and applied formalization work: turning "
-                        "mathematical theories and specifications into machine-verified "
-                        "Lean 4 code."
+                        "I translate mathematical arguments into proofs that Lean can "
+                        "check. I also teach researchers and students how to do this "
+                        "themselves."
                     ),
                     "features": [
                         (
-                            "Lean 4 and Mathlib training",
+                            "Lean 4 and Mathlib",
                             (
-                                "Individual or team teaching covering dependent type "
-                                "theory, tactics, proof architecture and navigating "
-                                "Mathlib."
+                                "Individual and group lessons cover dependent types, proof "
+                                "tactics and finding theorems in Mathlib."
                             ),
                         ),
                         (
-                            "Theorem and paper formalization",
+                            "Proof verification",
                             (
-                                "End-to-end formalization of mathematical definitions, "
-                                "lemmas and theorems in Lean 4 for research papers and "
-                                "projects."
+                                "I formalise definitions, lemmas and theorems from research "
+                                "papers and lecture notes, then check the proofs in Lean."
                             ),
                         ),
                         (
-                            "Formal methods consulting",
+                            "Project support",
                             (
-                                "Project setup, proof review and formal specification "
-                                "architecture for academic and engineering teams."
+                                "I help research teams set up Lean projects, review code "
+                                "and decide which results to prove first."
                             ),
                         ),
                         (
-                            "AI-assisted formal workflows",
+                            "AI assistance",
                             (
-                                "Designing reliable, verifiable proof pipelines that "
-                                "combine modern AI tools with Lean’s kernel guarantees."
+                                "I build tools to test proof steps suggested by AI models "
+                                "in Lean 4."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "solutions",
-                    "title": "AI and end-to-end solutions",
+                    "title": "AI and technical consulting",
                     "body": (
-                        "Complete, integrated problem-solving for the AI era: spanning AI "
-                        "workflows, research guidance, mathematics, technical writing and "
-                        "execution."
+                        "I work with teams on research and software projects, from defining "
+                        "the problem to presenting the results."
                     ),
                     "features": [
                         (
-                            "AI workflows and automation",
+                            "Automation",
                             (
-                                "Custom agentic workflows, process automation and practical "
-                                "guidance on adopting AI effectively in daily work."
+                                "I identify repetitive tasks and connect workflows and AI "
+                                "agents to the software your team uses."
                             ),
                         ),
                         (
-                            "Research and mathematical guidance",
+                            "Mathematical modelling",
                             (
-                                "Problem formulation, mathematical modelling, literature "
-                                "structuring and rigorous review."
+                                "We refine the research question, assess the literature and "
+                                "build a mathematical model of the problem."
                             ),
                         ),
                         (
-                            "Complete publication and document craft",
+                            "Technical publications",
                             (
-                                "Structuring, visualising and producing publication-grade "
-                                "technical and academic work as part of a full solution."
+                                "I prepare diagrams, figures and the final layout of "
+                                "reports and papers that document the project."
                             ),
                         ),
                         (
-                            "Tailored engagements",
+                            "Working together",
                             (
-                                "Flexible scopes built around your exact goals rather than "
-                                "rigid off-the-shelf packages."
+                                "We can discuss a specific question in a single call or "
+                                "meet regularly throughout a project."
                             ),
                         ),
                     ],
@@ -680,122 +670,128 @@ MATHS = {
                 "modélisation et l’IA."
             ),
             "mail_subject": "Demande de conseil ou de cours",
-            "offers_title": "Services",
+            "offers_title": "Cours et conseil",
             "offers": [
                 {
                     "id": "cours",
-                    "title": "Mathématiques et informatique",
+                    "title": "Maths et programmation",
                     "body": (
-                        "Mathématiques du collège à l’université (programme français, bac, "
-                        "IB Diploma), informatique et accompagnement pour l’année "
-                        "préparatoire de l’Université Galatasaray."
+                        "Je donne des cours particuliers ou en petits groupes aux élèves du "
+                        "secondaire et aux étudiants."
                     ),
                     "features": [
                         (
-                            "Mathématiques universitaires",
+                            "Mathématiques à l’université",
                             (
-                                "Analyse, algèbre linéaire, probabilités, mathématiques "
-                                "discrètes et équations différentielles."
+                                "J’enseigne l’analyse, l’algèbre linéaire, les "
+                                "probabilités, les mathématiques discrètes et les équations "
+                                "différentielles."
                             ),
                         ),
                         (
-                            "Programmation et algorithmique",
+                            "Programmation",
                             (
-                                "Python, C et C++, structures de données et conception "
-                                "d’algorithmes."
+                                "Nous étudions les structures de données et la conception "
+                                "d’algorithmes en écrivant des programmes en Python, C et "
+                                "C++."
                             ),
                         ),
                         (
-                            "Programme français et IB",
+                            "Préparation aux examens",
                             (
-                                "Suivi méthodique pour les lycées francophones, le "
-                                "baccalauréat et le programme IB (maths AA et AI)."
+                                "Je prépare les élèves au baccalauréat français, aux "
+                                "épreuves de maths de l’IB (AA et AI) et aux examens de "
+                                "l’année préparatoire de l’Université Galatasaray."
                             ),
                         ),
                         (
-                            "Format souple et fiches de synthèse",
+                            "Notes de cours",
                             (
-                                "En individuel ou en petits groupes, en français, anglais "
-                                "ou turc, avec une fiche PDF claire envoyée après chaque "
-                                "séance."
+                                "Après chaque séance, j’envoie un PDF avec les notions "
+                                "abordées et les solutions des exercices."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "lean4",
-                    "title": "Formalisation et Lean 4",
+                    "title": "Formalisation en Lean 4",
                     "body": (
-                        "Formation et mise en œuvre complète : traduire définitions, "
-                        "théorèmes et preuves en code vérifié par le noyau de Lean 4."
+                        "Je traduis des raisonnements mathématiques en preuves que Lean "
+                        "peut vérifier. J’enseigne aussi cette méthode aux étudiants et aux "
+                        "chercheurs."
                     ),
                     "features": [
                         (
-                            "Formation Lean 4 et Mathlib",
+                            "Lean 4 et Mathlib",
                             (
-                                "Initiation et perfectionnement en théorie des types "
-                                "dépendants, tactiques, architecture de preuves et usage de "
-                                "Mathlib."
+                                "En cours individuel ou en groupe, nous étudions les types "
+                                "dépendants, les tactiques de preuve et la recherche de "
+                                "théorèmes dans Mathlib."
                             ),
                         ),
                         (
-                            "Formalisation de théorèmes",
+                            "Vérification de preuves",
                             (
-                                "Vérification formelle de résultats mathématiques, mémoires "
-                                "et articles de recherche dans l’écosystème Lean 4."
+                                "Je formalise les définitions, lemmes et théorèmes "
+                                "d’articles ou de notes de cours et j’en vérifie les "
+                                "preuves dans Lean."
                             ),
                         ),
                         (
-                            "Conseil en méthodes formelles",
+                            "Appui aux équipes",
                             (
-                                "Structuration de dépôts Lean, relecture de preuves et "
-                                "stratégies de vérification pour chercheurs et ingénieurs."
+                                "J’aide les équipes de recherche à organiser leurs projets "
+                                "Lean, à relire le code et à choisir les premiers résultats "
+                                "à démontrer."
                             ),
                         ),
                         (
-                            "Flux de preuve assistés par l’IA",
+                            "Aide de l’IA",
                             (
-                                "Conception de méthodes fiables combinant outils d’IA "
-                                "modernes et garanties formelles de Lean."
+                                "Je développe des outils pour tester dans Lean 4 les étapes "
+                                "de preuve proposées par des modèles d’IA."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "solutions",
-                    "title": "IA et solutions de bout en bout",
+                    "title": "IA et conseil technique",
                     "body": (
-                        "À l’ère de l’IA, un accompagnement global qui réunit "
-                        "automatisation, recherche, mathématiques, mise en forme "
-                        "scientifique et conseil."
+                        "Je travaille avec votre équipe sur des projets de recherche ou de "
+                        "développement, de la définition du problème à la présentation des "
+                        "résultats."
                     ),
                     "features": [
                         (
-                            "IA et automatisation",
+                            "Automatisation",
                             (
-                                "Flux de travail sur mesure, agents d’IA et accompagnement "
-                                "concret à l’intégration de l’IA au quotidien."
+                                "Je repère les tâches répétitives et j’intègre des "
+                                "automatisations et des agents d’IA aux logiciels de votre "
+                                "équipe."
                             ),
                         ),
                         (
-                            "Recherche et orientation technique",
+                            "Modélisation mathématique",
                             (
-                                "Modélisation mathématique, structuration de projets et "
-                                "appui sur les choix méthodologiques et techniques."
+                                "Nous précisons la question de recherche, étudions la "
+                                "bibliographie et construisons un modèle mathématique du "
+                                "problème."
                             ),
                         ),
                         (
-                            "Production scientifique et éditoriale",
+                            "Publications techniques",
                             (
-                                "Conception, mise en page soignée et finalisation complète "
-                                "de documents techniques et académiques."
+                                "Je prépare les figures et la mise en page des rapports et "
+                                "des articles qui présentent les résultats du projet."
                             ),
                         ),
                         (
-                            "Formules sur mesure",
+                            "Modalités",
                             (
-                                "Des solutions adaptées à votre contexte réel, sans offres "
-                                "figées ni frais cachés."
+                                "Nous pouvons examiner une question précise lors d’un "
+                                "entretien ou nous réunir régulièrement au cours du projet."
                             ),
                         ),
                     ],
@@ -869,71 +865,71 @@ ART = {
                     "id": "siparis",
                     "title": "Özel sipariş",
                     "body": (
-                        "Her parça seçilmiş doğal ağaçtan, elde şekillendirilerek tek tek "
-                        "üretilir."
+                        "Kullanacağınız yere göre parçanın ölçülerini, biçimini ve ağacını "
+                        "birlikte seçebiliriz."
                     ),
                     "features": [
                         (
                             "Kaşıklar ve ölçekler",
                             (
-                                "Şimşir, meşe, akçaağaç ve gürgen gibi ağaçlardan "
-                                "geleneksel ve çağdaş formlar."
+                                "Şimşir, meşe, akçaağaç ve gürgen gibi ağaçlardan kaşık ve "
+                                "ölçek oyuyorum."
                             ),
                         ),
                         (
-                            "Kuksalar ve kaseler",
+                            "Kuksalar ve kâseler",
                             (
-                                "İskandinav geleneğinde oyulmuş bardaklar, fincanlar ve "
-                                "kullanım kaseleri."
+                                "Kuksa, İskandinav geleneğinde ahşaptan oyulan bir "
+                                "bardaktır. Fincan ve kâse de yapıyorum."
                             ),
                         ),
                         (
-                            "Kapaklı ve boyalı kutular",
-                            (
-                                "Özel saklama kutuları, ince detay işçiliği ve özgün yüzey "
-                                "uygulamaları."
-                            ),
+                            "Kutular",
+                            "Kapaklı kutulara oyma veya boyama yoluyla desen işliyorum.",
                         ),
                         (
-                            "Tepsiler ve tekil çalışmalar",
+                            "Tepsiler ve diğer işler",
                             (
-                                "Kişiye veya mekâna özel tasarlanan, tek örnek sanat "
-                                "parçaları."
+                                "Tepsi ve benzeri parçaları istediğiniz ölçülere göre "
+                                "tasarlıyorum."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "atolyeler",
-                    "title": "Atölyeler",
-                    "body": "El aletleriyle güvenli, adım adım ahşap oyma ve üretim deneyimi.",
+                    "title": "Oyma atölyeleri",
+                    "body": (
+                        "Atölyede el aletleriyle çalışıyoruz. Daha önce ahşap oymuş olmanız "
+                        "gerekmiyor."
+                    ),
                     "features": [
                         (
-                            "Kaşık oyma başlangıç",
+                            "İlk kaşığınız",
                             (
-                                "Hiç deneyimi olmayanlar için ilk kaşığını baştan sona oyma "
-                                "atölyesi."
+                                "Bir tahta parçasına kaşığın şeklini çiziyor, çanağını "
+                                "oyuyor ve sapını biçimlendiriyoruz."
                             ),
                         ),
                         (
-                            "Temel ahşap işçiliği",
+                            "El aletleri",
                             (
-                                "El aletlerinin kullanımı, ağaç lifini okuma ve temel "
-                                "şekillendirme teknikleri."
+                                "Ağacın lif yönünü okumayı, bıçağı ve oluklu iskarpelayı "
+                                "güvenli kullanmayı gösteriyorum."
                             ),
                         ),
                         (
-                            "Grup ve kurum atölyeleri",
+                            "Gruplar",
                             (
-                                "Okullar, ekipler, topluluklar ve özel etkinlikler için "
-                                "kurgulanmış buluşmalar."
+                                "Okullar, şirketler ve topluluklar için grup atölyeleri "
+                                "düzenliyorum."
                             ),
                         ),
                         (
-                            "Eksiksiz hazırlık",
+                            "Malzemeler",
                             (
-                                "Kullanılacak tüm ahşap malzeme ve el aletleri atölye "
-                                "boyunca sağlanır."
+                                "Her katılımcı için ahşabı ve el aletlerini ben "
+                                "getiriyorum."
                             ),
                         ),
                     ],
@@ -993,72 +989,66 @@ ART = {
                     "id": "commissions",
                     "title": "Commissions",
                     "body": (
-                        "Each piece is carved individually by hand from selected solid "
-                        "timber."
+                        "We can choose the wood, shape and dimensions together based on how "
+                        "you plan to use the piece."
                     ),
                     "features": [
                         (
                             "Spoons and scoops",
                             (
-                                "Traditional Anatolian and original forms carved in "
-                                "boxwood, oak, maple and hornbeam."
+                                "I carve spoons and scoops from boxwood, oak, maple and "
+                                "hornbeam, among other woods."
                             ),
                         ),
                         (
                             "Kuksas and bowls",
                             (
-                                "Nordic-style carved drinking cups, vessels and tactile "
-                                "everyday bowls."
+                                "A kuksa is a traditional Nordic drinking cup carved from "
+                                "wood. I also make cups and bowls for everyday use."
                             ),
                         ),
+                        ("Boxes", "I make lidded boxes with carved or painted decoration."),
                         (
-                            "Lidded and painted boxes",
+                            "Trays and other pieces",
                             (
-                                "Carefully fitted boxes with carved details and painted "
-                                "finishes."
-                            ),
-                        ),
-                        (
-                            "Trays and one-off pieces",
-                            (
-                                "Unique sculptural and functional works designed around a "
-                                "brief."
+                                "I design trays and individual pieces to fit your space and "
+                                "measurements."
                             ),
                         ),
                     ],
                 },
                 {
                     "id": "workshops",
-                    "title": "Workshops",
+                    "title": "Carving workshops",
                     "body": (
-                        "A calm, step-by-step introduction to carving and hand-tool "
-                        "woodworking."
+                        "We work with hand tools. You can join even if you have never "
+                        "carved wood before."
                     ),
                     "features": [
                         (
-                            "Beginner spoon carving",
+                            "Your first spoon",
                             (
-                                "Go from a blank of wood to your own finished spoon in a "
-                                "guided session."
+                                "We mark out a spoon on a wooden blank, hollow out the bowl "
+                                "and shape the handle."
                             ),
                         ),
                         (
-                            "Hand-tool fundamentals",
+                            "Hand tools",
                             (
-                                "Reading grain, safe knife and gouge technique, and shaping "
-                                "essentials."
+                                "I show you how to read the grain and use a carving knife "
+                                "and gouge safely."
                             ),
                         ),
                         (
-                            "Group and institutional sessions",
+                            "Groups",
                             (
-                                "Tailored workshops for schools, teams, associations and "
-                                "events."
+                                "I run group workshops for schools, companies and community "
+                                "organisations."
                             ),
                         ),
                         (
-                            "Everything provided",
-                            "Timber and hand tools are supplied for every participant.",
+                            "Materials",
+                            "I provide the wood and hand tools for each participant.",
                         ),
                     ],
                 },
@@ -1116,74 +1106,75 @@ ART = {
             "offers": [
                 {
                     "id": "commandes",
-                    "title": "Sur commande",
+                    "title": "Commandes",
                     "body": (
-                        "Chaque objet est façonné à la main à partir d’essences de bois "
-                        "soigneusement choisies."
+                        "Nous choisissons ensemble l’essence de bois, la forme et les "
+                        "dimensions de la pièce en fonction de son usage."
                     ),
                     "features": [
                         (
                             "Cuillères et doseurs",
                             (
-                                "Formes traditionnelles et originales sculptées dans le "
-                                "buis, le chêne, l’érable ou le charme."
+                                "Je sculpte des cuillères et des doseurs, notamment en "
+                                "buis, en chêne, en érable et en charme."
                             ),
                         ),
                         (
                             "Kuksas et bols",
                             (
-                                "Tasses sculptées d’inspiration nordique et bols du "
-                                "quotidien."
+                                "La kuksa est une tasse nordique traditionnelle sculptée "
+                                "dans le bois. Je réalise aussi des tasses et des bols pour "
+                                "le quotidien."
                             ),
                         ),
                         (
-                            "Boîtes à couvercle et boîtes peintes",
+                            "Boîtes",
                             (
-                                "Coffrets ajustés avec décors sculptés et finitions "
-                                "peintes."
+                                "Je fabrique des boîtes à couvercle ornées de motifs "
+                                "sculptés ou peints."
                             ),
                         ),
                         (
-                            "Plateaux et pièces uniques",
-                            "Créations singulières réalisées selon vos envies.",
+                            "Plateaux et autres pièces",
+                            (
+                                "Je dessine des plateaux et des pièces uniques aux "
+                                "dimensions de votre choix."
+                            ),
                         ),
                     ],
                 },
                 {
                     "id": "ateliers",
-                    "title": "Ateliers",
+                    "title": "Ateliers de sculpture",
                     "body": (
-                        "Une initiation progressive et concrète à la sculpture et au "
-                        "travail du bois aux outils à main."
+                        "Nous travaillons avec des outils à main. Les ateliers sont ouverts "
+                        "aux débutants."
                     ),
                     "features": [
                         (
-                            "Sculpture de cuillère",
+                            "Votre première cuillère",
                             (
-                                "Un atelier guidé pour réaliser sa première cuillère, même "
-                                "sans expérience."
+                                "Nous traçons la cuillère sur une pièce de bois, creusons "
+                                "le cuilleron et façonnons le manche."
                             ),
                         ),
                         (
-                            "Bases des outils à main",
+                            "Outils à main",
                             (
-                                "Lecture du fil du bois, gestes sûrs et techniques "
-                                "fondamentales."
+                                "Je vous montre comment lire le fil du bois et manier le "
+                                "couteau et la gouge en toute sécurité."
                             ),
                         ),
                         (
-                            "Ateliers de groupe",
+                            "Groupes",
                             (
-                                "Séances conçues pour écoles, entreprises, associations et "
-                                "événements."
+                                "J’anime des ateliers pour les écoles, les entreprises et "
+                                "les associations."
                             ),
                         ),
                         (
-                            "Matériel fourni",
-                            (
-                                "Le bois et l’ensemble des outils à main sont mis à "
-                                "disposition."
-                            ),
+                            "Matériel",
+                            "Je fournis le bois et les outils pour chaque participant.",
                         ),
                     ],
                 },
@@ -1225,9 +1216,9 @@ KASIK_APP = {
             "privacy_anchor": "#turkce",
             "title": "Konya Kaşığı Atölyesi ile 3B kaşık tasarımı",
             "description": (
-                "Geleneksel Konya ahşap kaşıkları için %100 çevrimdışı, parametrik 3B "
-                "CAD/CAM Android tasarım uygulaması. A4 1:1 PDF teknik resim, ikili STL ve "
-                "R12 DXF çıktıları."
+                "Konya kaşıkları için çevrimdışı çalışan bir Android CAD/CAM uygulaması. Üç "
+                "boyutlu modelden gerçek boyutlu PDF çizimleri, STL ve DXF dosyaları "
+                "oluşturun."
             ),
             "ids": {
                 "features": "ozellikler",
@@ -1254,7 +1245,7 @@ KASIK_APP = {
                 "Konya Kaşığı Atölyesi parametrik CAD görünümü: geleneksel Konya kaşığının "
                 "üst plan, yan kesit, teğet kılavuzları ve D-D kesit çizimi."
             ),
-            "cta_privacy": "Gizlilik Politikası",
+            "cta_privacy": "Gizlilik politikası",
             "cta_contact": "Bize yazın",
             "mail_subject": "Konya Kaşığı Atölyesi hakkında",
             "specs": [
@@ -1266,134 +1257,129 @@ KASIK_APP = {
             "features_title": "Kaşık tasarımı",
             "pillars": [
                 {
-                    "title": "Parametrik kaşık geometrisi",
+                    "title": "Çanak ve sap",
                     "body": (
-                        "Etkileşimli 3B model, 2B çizimler, üretim kuralları ve tüm dışa "
-                        "aktarımlar tek bir matematiksel kaynaktan anlık üretilir."
+                        "Ölçüleri belirlerken ahşap hacmini, çanağın kapasitesini ve "
+                        "kaşığın ağırlık merkezini görebilirsiniz."
                     ),
                     "features": [
                         (
-                            "İki Yumurta tekne modeli",
+                            "İki yumurta modeli",
                             (
-                                "Kaşık çanağını düz ağız plakasına (d₁-e) sahip iki "
-                                "benzer Hügelschäffer yumurtası arasında oluşturur; boyun "
-                                "tepesi l₂’den otomatik geçen B kipi ve elle aralık "
-                                "belirlenen A kipi sunar."
+                                "Çanağın iç ve dış yüzeyleri iki Hügelschäffer yumurtasıyla "
+                                "tanımlanır. A kipinde aralığı siz seçersiniz. B kipinde "
+                                "uygulama aralığı boyun tepesine (l₂) göre ayarlar."
                             ),
                         ),
                         (
-                            "Geleneksel taslak teknesi (f₂)",
+                            "Geleneksel çanak",
                             (
-                                "Sabit kenar genişliği, süpereliptik dış gövde, belirgin "
-                                "d₁-f₁ omurga hattı ve canlı 3B en ince cidar denetimiyle "
-                                "klasik model."
+                                "Bu modelde (f₂) kenar genişliği sabittir. Süpereliptik "
+                                "gövdede omurga hattını ve cidarın en ince yerini 3B "
+                                "görünümde inceleyebilirsiniz."
                             ),
                         ),
                         (
-                            "Simetrik ve serbest asimetrik plan",
+                            "Simetrik ve asimetrik çizim",
                             (
-                                "Üst ve alt yarıları bağımsız biçimlendirin; sap ucu g₂ "
-                                "veya çanak ucu r’yi yumuşak bir sırt eğrisi boyunca "
-                                "eksenden kaydırın."
+                                "İki yarıyı ayrı ayrı biçimlendirebilir, sapın veya çanağın "
+                                "ucunu orta eksenden kaydırabilirsiniz."
                             ),
                         ),
                         (
-                            "Teğet üçgeni eğrileri ve fiziksel analiz",
+                            "Profil eğrileri",
                             (
-                                "İçbükey/dışbükey dolgunluk kontrolü, bant testere taslağı "
-                                "için küt görünüm ve anlık ahşap hacmi (cm³), kapasite (ml) "
-                                "ile ağırlık merkezi hesabı."
+                                "Teğet üçgenleriyle içbükey ve dışbükey eğrileri "
+                                "ayarlayabilir, şerit testerede kesilecek parçanın kaba "
+                                "biçimini görebilirsiniz."
                             ),
                         ),
                     ],
                 },
                 {
-                    "title": "Etkileşimli 3B ve 2B atölye",
+                    "title": "Çizim ve model",
                     "body": (
-                        "Doğrudan dokunmatik ekranlar için kurgulanmış akıcı 3B sahne ve "
-                        "hassas 2B teknik taslak düzenleyici."
+                        "Üstten ve yandan çizimleri düzenleyebilir veya doğrudan 3B model "
+                        "üzerinde çalışabilirsiniz."
                     ),
                     "features": [
                         (
-                            "OpenGL ES 3.0 3B görünüm",
+                            "Görünüm",
                             (
-                                "Prosedürel şimşir ahşap dokusu, ağız bakış hattı dâhil 7 "
-                                "kamera açısı, merkez kesit düzlemi, tel kafes, tezgâh "
-                                "ızgarası ve a-e ekseni dönüşü."
+                                "Yedi kamera açısı arasından seçim yapın. Şimşir dokusunu, "
+                                "tel kafesi ve orta kesiti incelemek için modeli boyuna "
+                                "ekseni etrafında döndürün."
                             ),
                         ),
                         (
-                            "Doğrudan 3B tutamaç düzenleme",
+                            "3B düzenleme",
                             (
-                                "Yan veya üst taslak tutamaçlarını doğrudan 3B kaşık yüzeyi "
-                                "üzerinde sürükleyerek anlık biçimlendirme."
+                                "Üst ve yan çizimlerin kontrol noktalarını kaşığın "
+                                "yüzeyinde sürükleyerek biçimini değiştirin."
                             ),
                         ),
                         (
-                            "2B yan ve üst CAD taslakları",
+                            "2B çizim",
                             (
-                                "%50 ile %4000 arasında yakınlaştırma, 10 mm ızgara, taralı boyun yüzey "
-                                "üçgenleri, canlı üretim kuralı uyarıları ve hassas sayısal "
-                                "giriş."
+                                "Çizimi %50 ile %4000 arasında büyütüp küçültün. Ölçüleri "
+                                "sayıyla girin veya 10 mm aralıklı ızgarayı kullanın. "
+                                "Uygulama üretim sınırlarını aşan yerleri işaretler."
                             ),
                         ),
                         (
-                            "Telefon ve tablet uyumu",
+                            "Telefon ve tablet",
                             (
-                                "Telefonlarda sürüklenebilir 3B + 2B bölünmüş atölye, "
-                                "tabletlerde çok panelli çalışma alanı, 50 adımlı Geri "
-                                "Al/Yinele, hazır Konya şablonları, Türkçe/İngilizce dil ve "
-                                "koyu/gün ışığı temaları."
+                                "Telefonda bölünmüş ekranı, tablette birden çok paneli "
+                                "kullanabilirsiniz. Uygulamada hazır modeller, yerel arşiv, 50 adımlık "
+                                "geri alma, Türkçe ve İngilizce arayüz ile açık ve koyu "
+                                "temalar bulunur."
                             ),
                         ),
                     ],
                 },
             ],
             "exports_title": "Dosya biçimleri",
-            "exports_lead": (
-                "Cihaza kaydetme veya doğrudan paylaşım desteğiyle el oymasından CNC "
-                "tezgâhına kadar her aşama için standart dosya biçimleri."
-            ),
+            "exports_lead": "Dosyaları cihazınıza kaydedebilir veya doğrudan paylaşabilirsiniz.",
             "exports": [
                 (
                     "PDF",
-                    "A4 Yatay 1:1 Teknik Resim",
+                    "Gerçek boyutlu teknik çizim",
                     (
-                        "Yan ve üst görünüş, 25 mm baskı ölçeği doğrulama çubuğu, ağırlık "
-                        "merkezi, 6 enine kesit (A-A’dan F-F’ye) ve tam ölçü tablosu içeren "
-                        "2 sayfalık vektör çizim."
+                        "İki sayfalık A4 çizimde üst ve yan görünüşler, altı enine kesit, "
+                        "ağırlık merkezi, ölçü tablosu ve baskı ölçeğini kontrol etmek için "
+                        "25 mm uzunluğunda bir çizgi yer alır."
                     ),
                 ),
                 (
                     "STL",
-                    "İkili (Binary) 3B Ağ",
+                    "Üç boyutlu ağ",
                     (
-                        "CNC freze ve 3B yazıcılar için milimetre biriminde, Z = 0 tezgâh "
-                        "düzlemine oturan su geçirmez yüksek çözünürlüklü üçgen ağ."
+                        "CNC freze ve 3B yazıcı için milimetre cinsinden ikili STL biçiminde kapalı bir üçgen "
+                        "ağ oluşturur. Modelin tabanı Z = 0 düzlemindedir."
                     ),
                 ),
                 (
                     "DXF",
-                    "R12 ASCII 2B Şablon",
+                    "Kesim şablonu",
                     (
-                        "Bant testere taslağı, pantograf ve 2B CAM yazılımları için "
-                        "katmanlı plan ve yan kontürler."
+                        "Şerit testere, pantograf ve 2B CAM için üst ve yan kontürleri ayrı "
+                        "katmanlarda saklar. Dosya biçimi R12 ASCII’dir."
                     ),
                 ),
                 (
                     "PNG",
-                    "Yüksek Çözünürlüklü Pafta",
+                    "Görünüş paftaları",
                     (
-                        "1920x1200 mevcut 3B stüdyo görüntüsü ve 6 görünüşlü ortografik "
-                        "referans paftası."
+                        "1920 x 1200 piksel boyutunda bir 3B görüntü ve altı görünüşlü bir "
+                        "teknik pafta oluşturur."
                     ),
                 ),
                 (
                     "JSON",
-                    "Parametrik Tasarım Dosyası",
+                    "Tasarım dosyası",
                     (
-                        "Tüm ölçü ve tercihlerinizi saklayan, kolayca yedeklenip "
-                        "paylaşılabilen hafif tasarım dosyası."
+                        "Tasarımı tekrar düzenleyebilmeniz için ölçüleri ve tercihleri "
+                        "saklar."
                     ),
                 ),
             ],
@@ -1403,7 +1389,7 @@ KASIK_APP = {
                 "gerekmez. Reklam ve izleme yazılımı içermez. Tasarımlarınız cihazınızda "
                 "kalır."
             ),
-            "privacy_cta": "Tam gizlilik politikasını oku",
+            "privacy_cta": "Gizlilik politikası",
             "contact_title": "Destek ve bilgilendirme",
             "contact_lead": (
                 "Çıkış tarihi veya uygulamanın atölyenizde kullanımıyla ilgili sorularınızı "
@@ -1416,9 +1402,8 @@ KASIK_APP = {
             "privacy_anchor": "#english",
             "title": "3D spoon design with Konya Spoon Studio for Android",
             "description": (
-                "A 100% offline parametric 3D CAD/CAM Android application for crafting "
-                "traditional Anatolian Konya wooden spoons, with A4 1:1 PDF blueprints, "
-                "binary STL and R12 DXF exports."
+                "Offline 3D CAD/CAM for traditional Konya spoons on Android. Create "
+                "full-size PDF drawings, STL meshes and DXF templates from one model."
             ),
             "ids": {
                 "features": "features",
@@ -1445,7 +1430,7 @@ KASIK_APP = {
                 "Konya Spoon Studio parametric CAD drawing showing top plan view, side "
                 "elevation, tangent construction guides and cross-section D-D."
             ),
-            "cta_privacy": "Privacy Policy",
+            "cta_privacy": "Privacy policy",
             "cta_contact": "Contact us",
             "mail_subject": "Konya Spoon Studio enquiry",
             "specs": [
@@ -1457,132 +1442,126 @@ KASIK_APP = {
             "features_title": "Designing a spoon",
             "pillars": [
                 {
-                    "title": "Parametric spoon geometry",
+                    "title": "Bowl and handle",
                     "body": (
-                        "Every 3D mesh, 2D CAD drawing, craft rule check and export is "
-                        "computed live from a single mathematical source of truth."
+                        "As you change the dimensions, the app calculates the volume of "
+                        "wood, the capacity of the bowl and the spoon’s centre of gravity."
                     ),
                     "features": [
                         (
-                            "Two-Egg bowl model",
+                            "Two-egg model",
                             (
-                                "Constructs the bowl between two similar Hügelschäffer eggs "
-                                "with a flat rim plane (d₁-e): switch between automatic "
-                                "Mode B seating flush through neck peak l₂ and manual Mode "
-                                "A spacing."
+                                "Two Hügelschäffer eggs define the inside and outside of "
+                                "the bowl. Set their spacing by hand in mode A or let mode "
+                                "B fit the bowl to the neck peak (l₂)."
                             ),
                         ),
                         (
-                            "Classic sketch-woven bowl (f₂)",
+                            "Traditional bowl",
                             (
-                                "Constant-width rim band, superelliptic outer belly, crisp "
-                                "d₁-f₁ keel crease and live 3D minimum wall-thickness "
-                                "inspection."
+                                "This model (f₂) has a constant rim width and a "
+                                "superelliptic outer profile. The 3D view shows the keel "
+                                "and the thinnest part of the wall."
                             ),
                         ),
                         (
-                            "Symmetric and free asymmetric plan",
+                            "Symmetry",
                             (
-                                "Shape upper and lower halves independently and curve "
-                                "handle tip g₂ or bowl tip r off-axis along a smooth spine."
+                                "Shape the two halves independently. Move the tip of the "
+                                "handle or bowl away from the centre line to make an "
+                                "asymmetric spoon."
                             ),
                         ),
                         (
-                            "Tangent-triangle curves and physical metrics",
+                            "Profile curves",
                             (
-                                "Concave/convex fullness shaping, blunt band-saw blank "
-                                "mode, and live wood volume (cm³), bowl capacity (mL) and "
-                                "centre of gravity."
+                                "Use tangent triangles to adjust concave and convex curves. "
+                                "Preview the rough outline of the blank for the band saw."
                             ),
                         ),
                     ],
                 },
                 {
-                    "title": "Interactive 3D and 2D studio",
-                    "body": (
-                        "Touch-ergonomic real-time 3D rendering paired with a precision 2D "
-                        "side and plan CAD editor."
-                    ),
+                    "title": "Drawings and model",
+                    "body": "Edit the plan and side views or work directly on the 3D model.",
                     "features": [
                         (
-                            "OpenGL ES 3.0 3D viewport",
+                            "Viewing the spoon",
                             (
-                                "Procedural boxwood grain shading, 7 camera presets "
-                                "including rim sightline, centre cross-section clip, "
-                                "wireframe overlay, workbench grid and a-e axis roll."
+                                "Choose from seven camera angles, including a view along "
+                                "the rim. Rotate the spoon about its long axis and inspect "
+                                "the boxwood grain, wireframe or centre section."
                             ),
                         ),
                         (
-                            "Direct 3D handle editing",
+                            "3D editing",
                             (
-                                "Project side or top sketch handles directly onto the 3D "
-                                "surface and sculpt along constrained rays and planes."
+                                "Drag control points from the plan and side drawings on the "
+                                "spoon’s surface to change its shape."
                             ),
                         ),
                         (
-                            "2D side and top CAD sketch editor",
+                            "2D drawing",
                             (
-                                "Pinch to zoom from 50% to 4000%, 10 mm grid, hatched neck facets, "
-                                "live rule-violation highlights and exact numeric entry."
+                                "Zoom from 50% to 4000%. Enter exact dimensions or use the "
+                                "10 mm grid. The editor marks areas that fall outside "
+                                "machining limits."
                             ),
                         ),
                         (
-                            "Adaptive phone and tablet workspace",
+                            "Phones and tablets",
                             (
-                                "Draggable split studio on phones, multi-pane workstation "
-                                "on tablets, 50-step Undo/Redo, curated Konya presets, "
-                                "local library, English/Turkish UI and dark/daylight "
-                                "themes."
+                                "Adjust the split view on phones or use several panels on "
+                                "tablets. The app includes Konya presets, a local library, "
+                                "50 levels of undo, light and dark themes and a choice of "
+                                "English or Turkish."
                             ),
                         ),
                     ],
                 },
             ],
             "exports_title": "Export formats",
-            "exports_lead": (
-                "Save straight to your device or share cleanly via standard formats for "
-                "hand carving, band-saw templates and CNC machining."
-            ),
+            "exports_lead": "Save the files to your device or share them directly from the app.",
             "exports": [
                 (
                     "PDF",
-                    "A4 Landscape 1:1 Vector Blueprint",
+                    "Full-size technical drawing",
                     (
-                        "2-page printable drawing with side and plan views, 25 mm scale "
-                        "verification bar, centre of gravity, 6 cross-sections (A-A to F-F) "
-                        "and full dimension table."
+                        "Two A4 pages show the plan and side views, six cross sections, "
+                        "centre of gravity and dimensions. A 25 mm reference line lets you "
+                        "check the print scale."
                     ),
                 ),
                 (
                     "STL",
-                    "Watertight Binary 3D Mesh",
+                    "3D mesh",
                     (
-                        "High-resolution millimetre mesh aligned to the Z = 0 workbench "
-                        "plane for CNC milling and 3D printing."
+                        "A closed triangle mesh in binary STL, in millimetres for CNC milling and 3D "
+                        "printing. The model sits on the Z = 0 plane."
                     ),
                 ),
                 (
                     "DXF",
-                    "R12 ASCII 2D Templates",
+                    "Cutting template",
                     (
-                        "Layered plan and side outlines formatted cleanly for band-saw "
-                        "templates, pantographs and 2D CAM."
+                        "An R12 ASCII file with plan and side outlines on separate layers "
+                        "for band saws, pantographs and 2D CAM."
                     ),
                 ),
                 (
                     "PNG",
-                    "High-Resolution Studio Sheets",
+                    "Reference images",
                     (
-                        "1920x1200 current 3D render and a 6-view orthographic reference "
-                        "composite sheet."
+                        "The current 3D view at 1920 x 1200 pixels and a reference sheet "
+                        "with six orthographic views."
                     ),
                 ),
                 (
                     "JSON",
-                    "Parametric Design Files",
+                    "Design file",
                     (
-                        "Lightweight, portable design files to back up, archive and "
-                        "exchange exact spoon specifications."
+                        "Saves dimensions and settings so you can edit the model again or "
+                        "share it."
                     ),
                 ),
             ],
@@ -1591,7 +1570,7 @@ KASIK_APP = {
                 "The app works offline without internet permission. It requires no account, "
                 "contains no ads or trackers and keeps your designs on your device."
             ),
-            "privacy_cta": "Read the full Privacy Policy",
+            "privacy_cta": "Privacy policy",
             "contact_title": "Support and enquiries",
             "contact_lead": "Write to us about the release or how to use the app in your workshop.",
             "status": "We’re developing the app for release as a paid download on Google Play.",
@@ -1601,9 +1580,9 @@ KASIK_APP = {
             "privacy_anchor": "#english",
             "title": "Conception de cuillères en 3D avec Konya Spoon Studio",
             "description": (
-                "Application Android de CAO/FAO 3D paramétrique 100 % hors ligne pour la "
-                "conception de cuillères traditionnelles de Konya en bois : plans PDF A4 "
-                "1:1, STL binaire et DXF R12."
+                "Application Android de CAO/FAO hors ligne pour les cuillères de Konya. "
+                "Produisez des plans PDF grandeur nature, des maillages STL et des gabarits "
+                "DXF."
             ),
             "ids": {
                 "features": "fonctionnalites",
@@ -1642,83 +1621,86 @@ KASIK_APP = {
             "features_title": "Conception d’une cuillère",
             "pillars": [
                 {
-                    "title": "Géométrie paramétrique",
+                    "title": "Cuilleron et manche",
                     "body": (
-                        "Vue 3D, plans 2D, règles de fabrication et exports proviennent en "
-                        "temps réel d’un unique modèle mathématique."
+                        "À chaque modification des dimensions, l’application calcule le "
+                        "volume de bois, la contenance du cuilleron et le centre de gravité "
+                        "de la cuillère."
                     ),
                     "features": [
                         (
-                            "Modèle de cuilleron à deux œufs",
+                            "Modèle à deux œufs",
                             (
-                                "Construit le volume du cuilleron entre deux œufs de "
-                                "Hügelschäffer avec bord plat (d₁-e), en mode automatique "
-                                "B par le col l₂ ou en réglage manuel A."
+                                "Deux œufs de Hügelschäffer définissent les surfaces "
+                                "intérieure et extérieure du cuilleron. Réglez leur écart "
+                                "en mode A ou laissez le mode B l’ajuster au sommet du col "
+                                "(l₂)."
                             ),
                         ),
                         (
-                            "Cuilleron classique (f₂)",
+                            "Cuilleron traditionnel",
                             (
-                                "Bord d’épaisseur constante, profil superelliptique, arête "
-                                "d₁-f₁ marquée et contrôle en direct de l’épaisseur "
-                                "minimale de paroi."
+                                "Ce modèle (f₂) présente un bord de largeur constante et un "
+                                "profil extérieur superelliptique. La vue 3D montre l’arête "
+                                "et la partie la plus mince de la paroi."
                             ),
                         ),
                         (
-                            "Plan symétrique ou asymétrique libre",
+                            "Symétrie",
                             (
-                                "Ajustez indépendamment les deux moitiés et décalez la "
-                                "pointe du manche g₂ ou du cuilleron r le long d’une courbe "
-                                "dorsale fluide."
+                                "Modelez les deux moitiés séparément. Décalez le bout du "
+                                "manche ou du cuilleron par rapport à l’axe pour obtenir "
+                                "une forme asymétrique."
                             ),
                         ),
                         (
-                            "Courbes tangentes et mesures physiques",
+                            "Courbes du profil",
                             (
-                                "Courbes concaves/convexes contrôlées par triangles "
-                                "tangents, mode ébauche brute et calcul en direct du volume "
-                                "(cm³), de la contenance (mL) et du centre de gravité."
+                                "Réglez les courbes concaves et convexes à l’aide de "
+                                "triangles tangents. Affichez le contour de l’ébauche à "
+                                "découper à la scie à ruban."
                             ),
                         ),
                     ],
                 },
                 {
-                    "title": "Atelier 3D et 2D interactif",
+                    "title": "Plans et modèle",
                     "body": (
-                        "Une interface tactile réactive qui associe visualisation 3D et "
-                        "dessin technique 2D de haute précision."
+                        "Modifiez les vues de dessus et de profil ou travaillez directement "
+                        "sur le modèle 3D."
                     ),
                     "features": [
                         (
-                            "Scène 3D OpenGL ES 3.0",
+                            "Vues de la cuillère",
                             (
-                                "Grain de buis procédural, 7 angles de caméra, coupe "
-                                "médiane, fil de fer, grille d’établi et rotation autour de "
-                                "l’axe a-e."
+                                "Choisissez parmi sept angles de vue. Faites pivoter la "
+                                "cuillère autour de son axe longitudinal pour examiner le "
+                                "veinage du buis, le maillage ou la coupe centrale."
                             ),
                         ),
                         (
-                            "Édition directe en 3D",
+                            "Modification en 3D",
                             (
-                                "Projetez les poignées d’esquisse sur la surface 3D et "
-                                "sculptez directement selon des axes et plans contraints."
+                                "Déplacez les points de contrôle des vues de dessus et de "
+                                "profil sur la surface de la cuillère pour en modifier la "
+                                "forme."
                             ),
                         ),
                         (
-                            "Éditeur CAO 2D profil et plan",
+                            "Dessin en 2D",
                             (
-                                "Zoom de 50 % à 4000 %, grille 10 mm, facettes de col "
-                                "hachurées, alertes de règles en direct et saisie numérique "
-                                "précise."
+                                "Réglez le zoom de 50 % à 4 000 %. Saisissez les dimensions "
+                                "ou utilisez la grille de 10 mm. L’éditeur signale les "
+                                "zones qui dépassent les limites d’usinage."
                             ),
                         ),
                         (
-                            "Adapté aux téléphones et tablettes",
+                            "Téléphones et tablettes",
                             (
-                                "Atelier partagé 3D + 2D sur téléphone, espace "
-                                "multipanneaux sur tablette, historique 50 étapes, "
-                                "bibliothèque locale, interface anglais/turc et thèmes "
-                                "sombre/clair."
+                                "Ajustez l’écran partagé sur téléphone ou utilisez "
+                                "plusieurs panneaux sur tablette. L’application propose des "
+                                "modèles de Konya, 50 niveaux d’annulation, deux thèmes et "
+                                "une interface en turc ou en anglais."
                             ),
                         ),
                     ],
@@ -1726,46 +1708,50 @@ KASIK_APP = {
             ],
             "exports_title": "Formats d’exportation",
             "exports_lead": (
-                "Enregistrez localement ou partagez directement des fichiers standards pour "
-                "la sculpture à la main, le découpage et l’usinage CNC."
+                "Enregistrez les fichiers sur votre appareil ou partagez-les depuis "
+                "l’application."
             ),
             "exports": [
                 (
                     "PDF",
-                    "Plan vectoriel A4 1:1",
+                    "Plan grandeur nature",
                     (
-                        "Plan imprimable sur 2 pages avec vues latérale et de dessus, règle "
-                        "d’échelle 25 mm, centre de gravité, 6 coupes (A-A à F-F) et "
-                        "tableau de cotes."
+                        "Deux pages A4 présentent les vues de dessus et de profil, six "
+                        "coupes, le centre de gravité et les cotes. Un trait de 25 mm "
+                        "permet de vérifier l’échelle d’impression."
                     ),
                 ),
                 (
                     "STL",
-                    "Maillage 3D binaire étanche",
+                    "Maillage 3D",
                     (
-                        "Maillage haute résolution en millimètres calé sur le plan Z = 0 "
-                        "pour fraisage CNC et impression 3D."
+                        "Maillage triangulaire fermé au format STL binaire, en millimètres, pour le fraisage CNC "
+                        "et l’impression 3D. Le modèle repose sur le plan Z = 0."
                     ),
                 ),
                 (
                     "DXF",
-                    "Gabarits 2D R12 ASCII",
+                    "Gabarit de découpe",
                     (
-                        "Contours de plan et de profil sur calques dédiés pour scie à "
-                        "ruban, pantographe et FAO 2D."
+                        "Fichier R12 ASCII avec contours de dessus et de profil sur des "
+                        "calques distincts pour la scie à ruban, le pantographe et la FAO "
+                        "2D."
                     ),
                 ),
                 (
                     "PNG",
-                    "Planches haute résolution",
-                    "Rendu 3D 1920x1200 et planche orthographique à 6 vues.",
+                    "Vues de référence",
+                    (
+                        "Vue 3D actuelle de 1 920 x 1 200 pixels et planche de six vues "
+                        "orthogonales."
+                    ),
                 ),
                 (
                     "JSON",
-                    "Fichiers de conception",
+                    "Fichier de conception",
                     (
-                        "Fichiers paramétriques légers pour sauvegarder et partager vos "
-                        "modèles."
+                        "Conserve les dimensions et les réglages pour modifier ou partager "
+                        "le modèle."
                     ),
                 ),
             ],
@@ -1775,7 +1761,7 @@ KASIK_APP = {
                 "Elle ne nécessite aucun compte et ne contient ni publicité ni traceur. Vos "
                 "modèles restent sur votre appareil."
             ),
-            "privacy_cta": "Lire la politique de confidentialité",
+            "privacy_cta": "Politique de confidentialité",
             "contact_title": "Support et renseignements",
             "contact_lead": (
                 "Écrivez-nous pour toute question sur la sortie de l’application ou son "
