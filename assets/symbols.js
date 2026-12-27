@@ -125,23 +125,51 @@
       opening: part.matches(".opening"),
       part,
     }));
+    const bin = 96;
+    const across = Math.ceil(width / bin) || 1;
+    const down = Math.ceil(height / bin) || 1;
+    const grid = Array.from({ length: across * down }, () => []);
     symbols = [];
-    for (const size of small ? [40, 30, 22] : [68, 48, 34, 24]) {
+    for (const size of small ? [24, 18, 13] : [36, 26, 19, 14]) {
       const reach = size * 0.46;
-      const between = size * 0.35 + (small ? 18 : 32);
-      for (let tries = width * height / (size * 26); tries > 0; tries--) {
+      const between = size * 0.35 + (small ? 11 : 17);
+      const minRoom = small ? Math.max(reach + 13, 25) : Math.max(reach + 18, 32);
+      const wide = small ? 44 : 56;
+      for (let tries = width * height / (size * 11); tries > 0; tries--) {
         const x = random() * width, y = random() * height, room = space(x, y);
-        if (room < (small ? Math.max(reach + 16, 36) : Math.max(reach + 26, 48))) continue;
+        if (room < minRoom) continue;
         // In a narrow place they keep further apart, so as not to form a line.
-        const apart = reach + between + Math.max(0, 80 - room) * 0.9;
-        if (symbols.some(s => (s.x - x) ** 2 + (s.y - y) ** 2 < (s.reach + apart) ** 2)) continue;
-        symbols.push({
+        const apart = reach + between + Math.max(0, wide - room) * 0.85;
+        const gx = Math.min(across - 1, x / bin | 0);
+        const gy = Math.min(down - 1, y / bin | 0);
+        const y0 = gy > 0 ? gy - 1 : 0, y1 = gy + 1 < down ? gy + 1 : down - 1;
+        const x0 = gx > 0 ? gx - 1 : 0, x1 = gx + 1 < across ? gx + 1 : across - 1;
+        let crowded = false;
+        for (let ny = y0; ny <= y1 && !crowded; ny++) {
+          const row = ny * across;
+          for (let nx = x0; nx <= x1; nx++) {
+            const bucket = grid[row + nx];
+            for (let k = 0; k < bucket.length; k++) {
+              const s = bucket[k];
+              const dx = s.x - x, dy = s.y - y, limit = s.reach + apart;
+              if (dx * dx + dy * dy < limit * limit) {
+                crowded = true;
+                break;
+              }
+            }
+            if (crowded) break;
+          }
+        }
+        if (crowded) continue;
+        const sym = {
           size, reach, x, y, homeX: x, homeY: y,
           vx: 0, vy: 0, turn: 0, twist: 0, glow: 0,
           tilt: (random() - 0.5) * 0.6, phase: random() * 7, pace: 0.25 + random() * 0.3,
-          strength: 0.62 - size / 150,
+          strength: 0.62 - size / 80,
           zone: zones.find(z => y < z.end) || zones[zones.length - 1],
-        });
+        };
+        symbols.push(sym);
+        grid[gy * across + gx].push(sym);
       }
     }
     // Deal them from top to bottom, every symbol once before any returns.
@@ -173,29 +201,37 @@
       }
       return colours.get(zone)[k];
     };
+    const glyphs = new Map();
     let x = 0, y = 0, shelf = 0;
     atlas.width = 1024;
     for (const s of symbols) {
-      ink.font = `${s.size * scale}px ${FONT}`;
-      const m = ink.measureText(s.sign);
-      s.left = Math.ceil(m.actualBoundingBoxLeft) + 1;
-      s.rise = Math.ceil(m.actualBoundingBoxAscent) + 1;
-      s.w = s.left + Math.ceil(m.actualBoundingBoxRight) + 1;
-      s.h = s.rise + Math.ceil(m.actualBoundingBoxDescent) + 1;
-      if (x + s.w > atlas.width) {
-        x = 0;
-        y += shelf;
-        shelf = 0;
+      const fill = colour(s);
+      const key = `${s.sign}\0${s.size}\0${fill}`;
+      let g = glyphs.get(key);
+      if (!g) {
+        ink.font = `${s.size * scale}px ${FONT}`;
+        const m = ink.measureText(s.sign);
+        const left = Math.ceil(m.actualBoundingBoxLeft) + 1;
+        const rise = Math.ceil(m.actualBoundingBoxAscent) + 1;
+        const w = left + Math.ceil(m.actualBoundingBoxRight) + 1;
+        const h = rise + Math.ceil(m.actualBoundingBoxDescent) + 1;
+        if (x + w > atlas.width) {
+          x = 0;
+          y += shelf;
+          shelf = 0;
+        }
+        g = { sign: s.sign, size: s.size, fill, left, rise, w, h, sx: x, sy: y };
+        glyphs.set(key, g);
+        x += w;
+        shelf = Math.max(shelf, h);
       }
-      [s.sx, s.sy] = [x, y];
-      x += s.w;
-      shelf = Math.max(shelf, s.h);
+      [s.sx, s.sy, s.w, s.h] = [g.sx, g.sy, g.w, g.h];
     }
     atlas.height = y + shelf || 1;
-    for (const s of symbols) {
-      ink.font = `${s.size * scale}px ${FONT}`;
-      ink.fillStyle = colour(s);
-      ink.fillText(s.sign, s.sx + s.left, s.sy + s.rise);
+    for (const g of glyphs.values()) {
+      ink.font = `${g.size * scale}px ${FONT}`;
+      ink.fillStyle = g.fill;
+      ink.fillText(g.sign, g.sx + g.left, g.sy + g.rise);
     }
   }
 
@@ -228,7 +264,10 @@
     uy *= brake;
 
     const near = symbols.filter(s => s.y > top - 90 && s.y < top + tall + 90);
-    for (const s of near) {
+    near.sort((a, b) => a.y - b.y);
+    const span = near.reduce((m, s) => Math.max(m, s.reach), 0) * 2 + 9;
+    for (let i = 0; i < near.length; i++) {
+      const s = near[i];
       // The current is that of a stream function, so it gathers the symbols
       // nowhere. A light pull keeps each one near its place.
       const a = Math.cos(0.0058 * s.x + 0.0041 * s.y + 0.23 * t);
@@ -238,7 +277,7 @@
       let v = tempo * (-9.2 * a + 5 * b - 6.8 * c + 0.09 * (s.homeY - s.y));
 
       // Text and pictures are shores.
-      const need = s.reach + 18, d = space(s.x, s.y);
+      const need = s.reach + 13, d = space(s.x, s.y);
       if (d < need) {
         const gx = space(s.x + CELL, s.y) - space(s.x - CELL, s.y);
         const gy = space(s.x, s.y + CELL) - space(s.x, s.y - CELL);
@@ -248,13 +287,17 @@
       }
 
       // They keep out of one another's way.
-      for (const o of near) {
-        const ex = s.x - o.x, ey = s.y - o.y, gap = s.reach + o.reach + 14;
-        const ee = ex * ex + ey * ey;
-        if (ee >= gap * gap || o === s) continue;
-        const e = Math.sqrt(ee) || 1;
-        u += ex / e * (gap - e) * 2.4;
-        v += ey / e * (gap - e) * 2.4;
+      for (const step of [-1, 1]) {
+        for (let j = i + step; j >= 0 && j < near.length; j += step) {
+          const o = near[j], ey = s.y - o.y;
+          if (Math.abs(ey) >= span) break;
+          const ex = s.x - o.x, gap = s.reach + o.reach + 9;
+          const ee = ex * ex + ey * ey;
+          if (ee >= gap * gap) continue;
+          const e = Math.sqrt(ee) || 1;
+          u += ex / e * (gap - e) * 2.4;
+          v += ey / e * (gap - e) * 2.4;
+        }
       }
 
       // The flow around a cylinder that moves through still water, with a slight
@@ -268,7 +311,7 @@
         const along = 2 * (ux * dx + uy * dy) / (rr || 1);
         u += flow * (along * dx - ux) + dx / r * 150 * fade;
         v += flow * (along * dy - uy) + dy / r * 150 * fade;
-        s.twist += (ux * dy - uy * dx) / r * fade * 0.006 * dt * 60 / s.size;
+        s.twist += (ux * dy - uy * dx) / r * fade * 0.006 * dt * 34 / s.size;
       }
 
       // They brighten as it comes near.
@@ -277,10 +320,12 @@
       const drag = ease(dt, 0.3);
       s.vx += (u - s.vx) * drag;
       s.vy += (v - s.vy) * drag;
-      s.x += s.vx * dt;
-      s.y += s.vy * dt;
       s.twist -= (s.twist * 1.6 + s.turn * 0.9) * dt;
       s.turn += s.twist * dt;
+    }
+    for (const s of near) {
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
     }
   }
 
