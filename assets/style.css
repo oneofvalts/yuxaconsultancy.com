@@ -160,7 +160,7 @@ button, select { color: inherit; font: inherit; cursor: pointer; }
 }
 .ico-fill { stroke: none; fill: currentColor; }
 
-/* Navigation */
+/* Navigation, and the languages and the theme in the footer */
 header.site {
   position: sticky;
   z-index: 5;
@@ -169,7 +169,7 @@ header.site {
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
-.site .wrap, .sections, .header-tools, .langs, .social, .social a {
+.site .wrap, .sections, .settings, .langs, .social, .social a {
   display: flex;
   align-items: center;
 }
@@ -195,10 +195,12 @@ header .wrap { min-height: var(--header); }
   font: 600 1.28rem var(--serif);
 }
 .sections { gap: clamp(1rem, 2.1vw, 2rem); font-size: 0.98rem; }
+/* The room to tap around the first and the last control reaches into the margins. */
+.settings { margin-inline: -0.52rem -0.75rem; }
 .langs { color: var(--muted); font-size: 0.86rem; }
 .langs a { justify-content: center; min-width: 2.25rem; }
 .langs [aria-current] { font-weight: 500; }
-header button {
+.menu-toggle, .theme-toggle {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -207,17 +209,15 @@ header button {
   border: 0;
   border-radius: 4px;
 }
-header button:hover, .menu-toggle[aria-expanded="true"] { background: var(--wash); }
+.menu-toggle:hover, .theme-toggle:hover, .menu-toggle[aria-expanded="true"] { background: var(--wash); }
 .menu-toggle, .ico-sun, [aria-pressed="true"] .ico-moon { display: none; }
 [aria-pressed="true"] .ico-sun { display: block; }
 
 @media (max-width: 56rem) {
   :root { --header: 3.875rem; }
   header.site .wrap { flex-wrap: wrap; gap: 0; }
-  .header-tools { margin-left: auto; }
-  .menu-toggle { order: 1; display: grid; }
+  .menu-toggle { display: grid; }
   .sections {
-    order: 2;
     width: 100%;
     flex-wrap: wrap;
     gap: 0 1rem;
@@ -247,7 +247,6 @@ header button:hover, .menu-toggle[aria-expanded="true"] { background: var(--wash
 }
 @media (max-width: 21rem) {
   :root { --gutter: 1rem; }
-  .langs a { min-width: 2rem; }
 }
 
 /* Calls to action */

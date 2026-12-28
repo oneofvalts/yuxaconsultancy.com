@@ -31,7 +31,7 @@
 <link rel="preload" href="../../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=e834d0bf">
+<link rel="stylesheet" href="../../assets/style.css?v=32a4c7cd">
 <script src="../../assets/symbols.js?v=378fc10f" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/fr/maths/", "url": "https://yuxaconsultancy.com/fr/maths/", "name": "Cours de maths, Lean 4 et modélisation mathématique", "description": "Abdullah Uyu donne des cours de maths en français, en turc et en anglais. Il travaille avec des chercheurs et des entreprises sur des preuves en Lean 4 et la modélisation.", "inLanguage": "fr", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og.png", "about": {"@id": "https://yuxaconsultancy.com/matematik/#person"}}, {"@type": "Person", "@id": "https://yuxaconsultancy.com/matematik/#person", "name": "Abdullah Uyu", "jobTitle": "Professeur de maths et de programmation, consultant en Lean 4 et IA", "url": "https://yuxaconsultancy.com/fr/maths/", "worksFor": {"@id": "https://yuxaconsultancy.com/#organisation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Galatasaray Üniversitesi"}, "knowsLanguage": ["tr", "fr", "en"], "knowsAbout": ["Mathematics", "Computer Science", "Formal Verification", "Lean 4", "Artificial Intelligence"]}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://yuxaconsultancy.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Maths", "item": "https://yuxaconsultancy.com/fr/maths/"}]}]}</script>
 </head>
@@ -41,26 +41,8 @@
 <a class="wordmark" href="../../fr/" aria-label="YUXA Consultancy">YUXA<span> Consultancy</span></a>
 <button class="menu-toggle" type="button" aria-label="Menu principal" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" class="sections" aria-label="Menu principal"><a href="../../fr/maths/" aria-current="page">Maths</a><a href="../../fr/informatique/">Informatique</a><a href="../../fr/art/">Art</a><a href="#contact">Contact</a></nav>
-<div class="header-tools"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../matematik/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/maths/" hreflang="en" lang="en" title="English">EN</a><a href="../../fr/maths/" hreflang="fr" lang="fr" title="Français" aria-current="page">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Basculer entre le thème sombre et le thème clair" title="Basculer entre le thème sombre et le thème clair"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div>
 </div></header><script>
-// The initial theme is applied in the head before the first paint.
 (() => {
-  const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const toggle = document.querySelector(".theme-toggle");
-  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
-  toggle.hidden = false;
-  sync();
-  system.addEventListener("change", sync);
-  toggle.addEventListener("click", () => {
-    root.dataset.theme = dark() ? "light" : "dark";
-    try {
-      localStorage.setItem("yuxa-theme", root.dataset.theme);
-    } catch {}
-    sync();
-  });
-
   // With no script the links are shown in the normal flow.
   const menu = document.querySelector(".menu-toggle");
   const nav = document.getElementById("navigation");
@@ -103,6 +85,25 @@
 <div><div class="buttons"><a class="btn primary" href="https://wa.me/message/E5OQUKF24TRFM1" target="_blank" rel="noopener"><span>WhatsApp</span></a><a class="btn" href="https://calendar.app.google/b4TrMwy2mpcnn3G67" target="_blank" rel="noopener"><span>Rendez-vous</span></a><a class="btn" href="mailto:contact@yuxaconsultancy.com?subject=Demande%20de%20conseil%20ou%20de%20cours"><span>contact@yuxaconsultancy.com</span></a></div><a class="back-link" href="../../fr/">Retour à l’accueil</a></div>
 </div></section>
 </main>
-<footer class="site"><div class="wrap"><p class="copyright">© 2026 YUXA Consultancy</p><ul class="social"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>YouTube</span></a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4v10.2a3.8 3.8 0 1 1-3-3.7"/><path d="M14.5 4c.9 2.4 2.7 4 5 4.3"/></svg><span>TikTok</span></a></li></ul></div></footer>
+<footer class="site"><div class="wrap"><p class="copyright">© 2026 YUXA Consultancy</p><ul class="social"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>YouTube</span></a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4v10.2a3.8 3.8 0 1 1-3-3.7"/><path d="M14.5 4c.9 2.4 2.7 4 5 4.3"/></svg><span>TikTok</span></a></li></ul><div class="settings"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../matematik/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/maths/" hreflang="en" lang="en" title="English">EN</a><a href="../../fr/maths/" hreflang="fr" lang="fr" title="Français" aria-current="page">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Basculer entre le thème sombre et le thème clair" title="Basculer entre le thème sombre et le thème clair"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div></div></footer><script>
+// The initial theme is applied in the head before the first paint.
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const toggle = document.querySelector(".theme-toggle");
+  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  toggle.hidden = false;
+  sync();
+  system.addEventListener("change", sync);
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = dark() ? "light" : "dark";
+    try {
+      localStorage.setItem("yuxa-theme", root.dataset.theme);
+    } catch {}
+    sync();
+  });
+})();
+</script>
 </body>
 </html>

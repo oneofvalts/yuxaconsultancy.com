@@ -325,24 +325,6 @@ def header(*, lang, prefix, current):
             mark = ' aria-current="true"'
         sections.append(f'<a href="{href}"{mark}>{label}</a>')
 
-    translated = current == "home" or current in C.WORK_PAGES or current in C.APP_PAGES
-    langs = []
-    for code in C.LANGS:
-        if current in C.WORK_PAGES or current in C.APP_PAGES:
-            path = route_path(current, code)
-        else:
-            path = C.PAGES[code]["path"]
-        mark = ' aria-current="page"' if translated and code == lang else ""
-        target = f"{prefix}{path}" or "./"
-        langs.append(
-            f'<a href="{target}" hreflang="{code}" lang="{code}" '
-            f'title="{LANG_NAMES[code]}"{mark}>{code.upper()}</a>'
-        )
-    theme_btn = (
-        f'<button type="button" class="theme-toggle" hidden '
-        f'aria-label="{esc(page["theme_toggle"])}" title="{esc(page["theme_toggle"])}">'
-        f'{ICONS["sun"]}{ICONS["moon"]}</button>'
-    )
     return (
         f'<a class="skip" href="#main">{page["skip"]}</a>\n'
         '<header class="site"><div class="wrap">\n'
@@ -351,9 +333,6 @@ def header(*, lang, prefix, current):
         f'<button class="menu-toggle" type="button" aria-label="{page["nav_label"]}" '
         f'aria-controls="navigation" aria-expanded="false" hidden>{ICONS["menu"]}</button>\n'
         f'<nav id="navigation" class="sections" aria-label="{page["nav_label"]}">{"".join(sections)}</nav>\n'
-        f'<div class="header-tools">'
-        f'<nav class="langs" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
-        f'{theme_btn}</div>\n'
         "</div></header>"
         + inline_script("site.js")
     )
@@ -383,7 +362,27 @@ def section(anchor, title, *parts, cls=""):
     return "\n".join([f'<section{attrs}><div class="wrap">', heading, *parts, "</div></section>"])
 
 
-def footer(text):
+def footer(*, lang, prefix, current):
+    """The copyright, the social accounts, the languages and the light or dark theme."""
+    page = C.PAGES[lang]
+    translated = current == "home" or current in C.WORK_PAGES or current in C.APP_PAGES
+    langs = []
+    for code in C.LANGS:
+        if current in C.WORK_PAGES or current in C.APP_PAGES:
+            path = route_path(current, code)
+        else:
+            path = C.PAGES[code]["path"]
+        mark = ' aria-current="page"' if translated and code == lang else ""
+        target = f"{prefix}{path}" or "./"
+        langs.append(
+            f'<a href="{target}" hreflang="{code}" lang="{code}" '
+            f'title="{LANG_NAMES[code]}"{mark}>{code.upper()}</a>'
+        )
+    theme_btn = (
+        f'<button type="button" class="theme-toggle" hidden '
+        f'aria-label="{esc(page["theme_toggle"])}" title="{esc(page["theme_toggle"])}">'
+        f'{ICONS["sun"]}{ICONS["moon"]}</button>'
+    )
     social = "".join(
         f'<li><a {link(href, "noopener me")}>{ICONS[key]}<span>{name}</span></a></li>'
         for key, name, _, href in C.SOCIAL
@@ -391,7 +390,11 @@ def footer(text):
     social_html = f'<ul class="social">{social}</ul>' if social else ""
     return (
         '<footer class="site"><div class="wrap">'
-        f'<p class="copyright">{text}</p>{social_html}</div></footer>'
+        f'<p class="copyright">{typo(lang, page["footer"])}</p>{social_html}'
+        f'<div class="settings">'
+        f'<nav class="langs" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
+        f'{theme_btn}</div></div></footer>'
+        + inline_script("theme.js")
     )
 
 
@@ -653,7 +656,7 @@ def home_page(lang):
             lead=t(page["contact_lead"]),
         ),
         "</main>",
-        footer(t(page["footer"])),
+        footer(lang=lang, prefix=prefix, current="home"),
     ])
     return document(
         lang=lang,
@@ -853,7 +856,7 @@ def work_page(key, lang):
         f'</div><div class="drawing" aria-hidden="true"><span class="{spec["ornament"]}"></span></div></div>',
         *sections,
         "</main>",
-        footer(t(page["footer"])),
+        footer(lang=lang, prefix=prefix, current=key),
     ])
     jsonld = [
         person_node(person, lang),
@@ -938,7 +941,7 @@ def studio_body(spec, lang, page, w, prefix):
             lead=t(w["contact_lead"]), back=all_apps_link(key, lang, prefix),
         ),
         "</main>",
-        footer(t(page["footer"])),
+        footer(lang=lang, prefix=prefix, current=key),
     ])
 
 
@@ -983,7 +986,7 @@ def rhythm_body(spec, lang, page, w, prefix):
             back=all_apps_link(spec["key"], lang, prefix),
         ),
         "</main>",
-        footer(t(page["footer"])),
+        footer(lang=lang, prefix=prefix, current=spec["key"]),
     ])
 
 
@@ -1051,7 +1054,7 @@ def rhythm_policy_page(policy, related):
         f'<a href="{prefix}{related["path"]}">{related["heading"]}</a>',
         policy_clauses(policy["sections"], "h2"),
         '</div></div></main>',
-        footer(tr["footer"]),
+        footer(lang="tr", prefix=prefix, current=None),
     ])
     return document(
         lang="tr", prefix=prefix, title=policy["title"], description=policy["description"],
@@ -1108,7 +1111,7 @@ def privacy_page():
         policy_block("english", "en", p["english"]),
         policy_block("turkce", "tr", p["turkish"]),
         "</main>",
-        footer(typo("tr", C.PAGES["tr"]["footer"])),
+        footer(lang="tr", prefix=prefix, current=None),
     ])
     jsonld = [
         organisation(full=False),
@@ -1165,7 +1168,7 @@ def not_found_page():
         f'<a class="btn" href="/en/"><span>Home</span></a>'
         f'<a class="btn" href="/fr/"><span>Accueil</span></a>'
         "</div></div></div></main>",
-        footer(typo("tr", page["footer"])),
+        footer(lang="tr", prefix="/", current=None),
     ])
     return document(
         lang="tr",

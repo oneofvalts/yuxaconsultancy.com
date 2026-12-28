@@ -86,11 +86,12 @@ This repository is public. No phone numbers, no addresses, nothing private: not 
 - `assets/youtube-banner.jpg`: Web-optimised copy of YUXA's YouTube channel artwork.
 - `assets/favicon.svg` and `assets/apple-touch-icon.png`: Site icon (`python3 tools/make_favicon.py` + `rsvg-convert`).
 - `assets/og.png`, `assets/og-art.jpg`, `assets/og-kasik.png`: 1200 x 630 social previews (`python3 tools/make_og.py`).
-- `assets/site.js`: Theme switching and mobile navigation. Scrolling is native and content is visible immediately.
+- `assets/site.js`: Mobile navigation. Scrolling is native and content is visible immediately.
+- `assets/theme.js`: The light and dark theme button, in the footer beside the language links.
 - `assets/symbols.js`: The drifting symbols.
 - `assets/products.js` and `assets/viewer.js`: Product shelf tabs and fullscreen photo viewer on the Art pages.
 
-The build embeds the navigation and product controls beside their markup to avoid layout shifts while the catalogue loads. The stylesheet and viewer URLs change when their contents change.
+The build embeds the navigation, theme and product controls beside their markup to avoid layout shifts while the catalogue loads. The stylesheet and viewer URLs change when their contents change.
 
 The banner, the spoon illustration and the photographs on the home page have smaller WebP copies with a JPEG fallback. Rebuild them after replacing a source.
 
