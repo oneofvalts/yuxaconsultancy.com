@@ -257,7 +257,7 @@ def document(
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
     ]
-    for font in ("Go-Regular", "Go-Medium", "SourceSerif4-Semibold"):
+    for font in ("Go-Regular", "Go-Medium", "Tinos-Bold"):
         head.append(
             f'<link rel="preload" href="{prefix}assets/fonts/{font}.woff2" as="font" '
             'type="font/woff2" crossorigin>'

@@ -9,7 +9,7 @@ Writes:
 - assets/og-kasik.png   (Konya Spoon Studio pages, with the drawing of make_kasik_art.py)
 
 Requires rsvg-convert and ImageMagick (`magick`). Uses installed Go and
-Source Serif 4 fonts when rendering SVGs via librsvg.
+Tinos fonts when rendering SVGs via librsvg.
 
 They use the ef-elea-dark colours of style.css.
 """
@@ -70,7 +70,7 @@ def og_main() -> str:
   <image href="{knot_uri}" x="572" y="29" width="606" height="572"/>
   <g font-family="Go, sans-serif">
     <text x="64" y="128" fill="{FIELDS['maths']}" font-size="60" font-weight="500" letter-spacing="8">YUXA</text>
-    <g fill="{INK}" font-family="'Source Serif 4', Georgia, serif" font-size="60" font-weight="600" letter-spacing="-2">
+    <g fill="{INK}" font-family="Tinos, 'Times New Roman', serif" font-size="60" font-weight="700" letter-spacing="-1">
       <text x="62" y="252"><tspan fill="{FIELDS['maths']}">Matematik</tspan>,</text>
       <text x="62" y="318" fill="{FIELDS['computing']}">bilgisayar bilimleri</text>
       <text x="62" y="384">ve <tspan fill="{FIELDS['art']}">sanat</tspan></text>
@@ -101,7 +101,7 @@ def og_art() -> str:
     <rect x="520" y="0" width="140" height="630" fill="url(#fade)"/>
   </g>
   <text x="708" y="128" fill="{FIELDS['maths']}" font-family="Go, sans-serif" font-size="60" font-weight="500" letter-spacing="8">YUXA</text>
-  <text x="706" y="286" fill="{FIELDS['art']}" font-family="'Source Serif 4', Georgia, serif" font-size="92" font-weight="600" letter-spacing="-3">Sanat</text>
+  <text x="706" y="286" fill="{FIELDS['art']}" font-family="Tinos, 'Times New Roman', serif" font-size="92" font-weight="700" letter-spacing="-1.5">Sanat</text>
   <text x="708" y="340" fill="{MUTED}" font-family="Go, sans-serif" font-size="30">Art</text>
   <text x="708" y="482" fill="{INK}" font-family="Go, sans-serif" font-size="26" font-weight="500">Durmuş Uyu</text>
   <text x="708" y="566" fill="{INK}" font-family="Go, sans-serif" font-size="24">yuxaconsultancy.com/sanat</text>
@@ -116,7 +116,7 @@ def og_kasik() -> str:
   <rect width="660" height="630" fill="{PANEL}"/>
   <image href="{cover_uri}" x="0" y="95" width="660" height="440"/>
   <text x="708" y="128" fill="{FIELDS['maths']}" font-family="Go, sans-serif" font-size="60" font-weight="500" letter-spacing="8">YUXA</text>
-  <g fill="{INK}" font-family="'Source Serif 4', Georgia, serif" font-size="62" font-weight="600" letter-spacing="-2">
+  <g fill="{INK}" font-family="Tinos, 'Times New Roman', serif" font-size="62" font-weight="700" letter-spacing="-1">
     <text x="706" y="256">Konya Kaşığı</text>
     <text x="706" y="324">Atölyesi</text>
   </g>

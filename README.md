@@ -31,7 +31,7 @@ It opens with a trefoil knot whose three arcs stand for the three fields: a coor
 
 The words of a row are under `"chapter"` in `content.py`, and its links lead to the sections of the work page. A new field needs an entry there, a name in `opening`, `ids` and `nav` of every language, a colour in `assets/style.css`, and a panel: a drawing (`"drawing"`), photographs (`"showcase"`) or a class of the stylesheet (`"panel"`).
 
-`build.py` sets the knot and the figure of Desargues's theorem into the page, where the stylesheet gives them the colours of the light or the dark theme. After changing the knot, redraw the social preview as well. The second command needs rsvg-convert, ImageMagick and the Go and Source Serif 4 fonts.
+`build.py` sets the knot and the figure of Desargues's theorem into the page, where the stylesheet gives them the colours of the light or the dark theme. After changing the knot, redraw the social preview as well. The second command needs rsvg-convert, ImageMagick and the Go and Tinos fonts.
 
 ```sh
 python3 tools/make_trefoil.py
@@ -76,7 +76,7 @@ This repository is public. No phone numbers, no addresses, nothing private: not 
 
 ## Assets
 
-- `assets/fonts/`: Self-hosted WOFF2 subsets. The pages use **Go** (Regular, Italic, Medium), **Source Serif 4** (Semibold) and, in the policies, **Go Mono**. `Symbols.woff2` holds the drifting symbols, from **IBM Plex Math** (`python3 tools/make_symbols.py`). See the `LICENSE-*.txt` files.
+- `assets/fonts/`: Self-hosted WOFF2 subsets. The pages use **Go** (Regular, Italic, Medium), **Tinos** (Bold) and, in the policies, **Go Mono**. `Symbols.woff2` holds the drifting symbols, from **IBM Plex Math** (`python3 tools/make_symbols.py`). See the `LICENSE-*.txt` files. A heading with a character outside the ranges under "The heading font" needs them widened.
 - `assets/trefoil.svg`: The knot of the home page (`python3 tools/make_trefoil.py`).
 - `assets/automaton.png`: Gliders of rule 110 on their background, one pixel for each cell, for the computer science panel (`python3 tools/make_automaton.py`).
 - `assets/configuration.svg`: The ten points and ten lines of Desargues's theorem, for the mathematics panel. `assets/desargues.svg` is the same theorem as a finished plate (both by `python3 tools/make_desargues.py`).
@@ -106,6 +106,16 @@ for name in chip-carved-plane-cup-01 rug-pattern-box-01 small-chestnut-cup-03; d
       -define webp:method=6 "assets/showcase/$name-$width.webp"
   done
 done
+```
+
+## The heading font
+
+Tinos has a regular and a bold weight; the headings use the bold. TeX Live has the original.
+
+```sh
+python3 -m fontTools.subset "$(kpsewhich Tinos-Bold.ttf)" --flavor=woff2 \
+  --layout-features=ccmp,kern,mark,mkmk --output-file=assets/fonts/Tinos-Bold.woff2 \
+  --unicodes=0020-007E,00A0-017F,02BC,2012-2015,2018-201A,201C-201E,2022,2026,202F,2032-2033,2039-203A,20AC,2122,2190-2193,2212
 ```
 
 ## Domain
