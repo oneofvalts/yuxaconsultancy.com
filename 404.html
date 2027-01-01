@@ -20,9 +20,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("yuxa-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="/assets/classic-ui.css?v=76525e96">
-<link rel="stylesheet" href="/assets/style.css?v=55de4575">
+<link rel="stylesheet" href="/assets/classic-ui.css?v=841ff636">
+<link rel="stylesheet" href="/assets/style.css?v=2a60c966">
 </head>
 <body>
 <div class="cu-page">
@@ -59,28 +58,7 @@
 <h1>Sayfa bulunamadı.</h1>
 <p class="lead"><span lang="en">Page not found.</span> <span lang="fr">Page introuvable.</span></p>
 <div class="buttons"><a href="/"><span>Ana sayfa</span></a><a href="/en/"><span>Home</span></a><a href="/fr/"><span>Accueil</span></a></div></main>
-<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul><div class="settings cu-row cu-push"><nav class="langs cu-row" aria-label="Dil, Language, Langue"><a href="/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/fr/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="theme-toggle" hidden data-dark="Koyu tema" data-light="Açık tema"></button></div></footer><script>
-// The initial theme is applied in the head before the first paint.
-(() => {
-  const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const toggle = document.querySelector(".theme-toggle");
-  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-  const sync = () => {
-    toggle.textContent = dark() ? toggle.dataset.light : toggle.dataset.dark;
-  };
-  toggle.hidden = false;
-  sync();
-  system.addEventListener("change", sync);
-  toggle.addEventListener("click", () => {
-    root.dataset.theme = dark() ? "light" : "dark";
-    try {
-      localStorage.setItem("yuxa-theme", root.dataset.theme);
-    } catch {}
-    sync();
-  });
-})();
-</script>
+<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer>
 </div>
 </body>
 </html>

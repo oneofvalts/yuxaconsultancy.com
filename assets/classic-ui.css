@@ -31,21 +31,8 @@
   background: var(--cu-paper);
   color-scheme: light;
 }
-.classic-ui[data-theme='dark'] {
-  --cu-paper: #191919;
-  --cu-ink: #eee;
-  --cu-muted: #bbb;
-  --cu-line: #393939;
-  --cu-rule: #686868;
-  --cu-heading: #2c2c2c;
-  --cu-stripe: #202020;
-  --cu-hover: #353535;
-  --cu-link: #aecfff;
-  --cu-selected: #25384e;
-  color-scheme: dark;
-}
 @media (prefers-color-scheme: dark) {
-  .classic-ui:not([data-theme="light"]) {
+  .classic-ui {
     --cu-paper: #191919;
     --cu-ink: #eee;
     --cu-muted: #bbb;

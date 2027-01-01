@@ -10,11 +10,6 @@
   const REST = 45e3; // the drift stops when nobody has moved for this long
 
   const page = document.querySelector(".cu-page");
-  const toggle = document.querySelector(".motion-toggle");
-  let paused = false;
-  try {
-    paused = localStorage.getItem("yuxa-symbols") === "paused";
-  } catch {}
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(pointer: coarse)");
   const layer = document.createElement("div");
@@ -300,7 +295,7 @@
 
   function wake() {
     stirred = performance.now();
-    if (!frame && !paused && !still.matches && symbols.length) {
+    if (!frame && !still.matches && symbols.length) {
       last = stirred;
       frame = requestAnimationFrame(tick);
     }
@@ -347,24 +342,12 @@
     const observer = new ResizeObserver(changed);
     observer.observe(document.body);
     observer.observe(page);
-    new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ["data-theme"] });
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
-    function syncMotion() {
-      toggle.hidden = still.matches;
-      toggle.textContent = paused ? toggle.dataset.resume : toggle.dataset.pause;
+    still.addEventListener("change", () => {
       cancelAnimationFrame(frame);
       frame = 0;
       wake();
-    }
-    toggle.addEventListener("click", () => {
-      paused = !paused;
-      try {
-        localStorage.setItem("yuxa-symbols", paused ? "paused" : "playing");
-      } catch {}
-      syncMotion();
     });
-    still.addEventListener("change", syncMotion);
-    syncMotion();
     addEventListener("pointermove", event => {
       [pointer.x, pointer.y, pointer.there] = [event.clientX, event.clientY, 1];
       wake();
@@ -374,7 +357,7 @@
     addEventListener("pointercancel", gone, { passive: true });
     addEventListener("scroll", () => {
       scrolled = performance.now();
-      if ((paused || still.matches) && follow()) draw(clock);
+      if (still.matches && follow()) draw(clock);
       wake();
     }, { passive: true });
   }

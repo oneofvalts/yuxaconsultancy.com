@@ -29,15 +29,6 @@ import content as C
 ROOT = Path(__file__).resolve().parent
 NBSP, NNBSP = "\u00a0", "\u202f"  # no-break space, narrow no-break space
 
-LANG_NAMES = {"tr": "Türkçe", "en": "English", "fr": "Français"}
-
-# Pre-paint theme initializer (respects saved preference, falls back to prefers-color-scheme).
-THEME_INIT_SCRIPT = (
-    '<script>try{var t=localStorage.getItem("yuxa-theme");'
-    'if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>'
-)
-
-
 def typo(lang: str, text: str) -> str:
     """Keep numbers next to units and apply French spacing rules."""
     text = text.replace("Lean 4", "Lean" + NBSP + "4")
@@ -161,6 +152,22 @@ def inline_script(name):
     return f"<script>\n{source}</script>"
 
 
+def locale_script(pages, lang, prefix):
+    """Map the current page and its translated anchors to all browser languages."""
+    source = pages[lang]
+    routes = {}
+    for code, page in pages.items():
+        fragments = {anchor: page["ids"][key] for key, anchor in source["ids"].items()}
+        for src, dst in zip(source.get("offers", ()), page.get("offers", ()), strict=True):
+            fragments[src["id"]] = dst["id"]
+        routes[code] = {
+            "path": prefix + page["path"] or "./",
+            "anchors": {k: v for k, v in fragments.items() if k != v},
+        }
+    script = (ROOT / "assets/locale.js").read_text(encoding="utf-8")
+    return f'<script>\n{script}({json.dumps(routes, ensure_ascii=False)});</script>'
+
+
 def document(
     *,
     lang,
@@ -173,6 +180,7 @@ def document(
     image="assets/og.png",
     jsonld=(),
     alternates=(),
+    translations=None,
     scripts=(),
     index=True,
     tab_title=None,
@@ -186,6 +194,8 @@ def document(
         f"<title>{esc(tab_title or title)}</title>",
         f'<meta name="description" content="{esc(description)}">',
     ]
+    if translations:
+        head.append(locale_script(translations, lang, prefix))
     if not index:
         head.append('<meta name="robots" content="noindex">')
     if canonical:
@@ -216,7 +226,6 @@ def document(
         '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">',
         f'<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
-        THEME_INIT_SCRIPT,
     ]
     for stylesheet in ("assets/classic-ui.css", "assets/style.css"):
         head.append(f'<link rel="stylesheet" href="{prefix}{asset(stylesheet)}">')
@@ -315,44 +324,16 @@ def section(anchor, title, *parts, cls=""):
     return "\n".join([f'<section{attrs}>', heading, *parts, "</section>"])
 
 
-def footer(*, lang, prefix, current):
-    """The copyright, the social accounts, the languages and the light or dark theme."""
-    page = C.PAGES[lang]
-    translated = current == "home" or current in C.WORK_PAGES or current in C.APP_PAGES
-    langs = []
-    for code in C.LANGS:
-        if current in C.WORK_PAGES or current in C.APP_PAGES:
-            path = route_path(current, code)
-        else:
-            path = C.PAGES[code]["path"]
-        mark = ' aria-current="page"' if translated and code == lang else ""
-        target = f"{prefix}{path}" or "./"
-        langs.append(
-            f'<a href="{target}" hreflang="{code}" lang="{code}" '
-            f'title="{LANG_NAMES[code]}"{mark}>{code.upper()}</a>'
-        )
-    motion = ""
-    if translated:
-        pause, resume = page["motion"]
-        motion = (
-            f'<button type="button" class="motion-toggle" hidden '
-            f'data-pause="{pause}" data-resume="{resume}">{pause}</button>'
-        )
+def footer(lang, *, channel=False):
+    """Link the channel once on pages with a dedicated YouTube section."""
     social = "".join(
         f'<li><a {link(href, "noopener me")}>{name}</a></li>'
-        for _, name, _, href in C.SOCIAL
+        for key, name, _, href in C.SOCIAL if not (channel and key == "youtube")
     )
-    social_html = f'<ul class="social cu-row">{social}</ul>' if social else ""
-    dark, light = page["theme_toggle"]
     return (
         '<footer class="site cu-row">'
-        f'<span class="copyright">{typo(lang, page["footer"])}</span>{social_html}'
-        f'<div class="settings cu-row cu-push">'
-        f'<nav class="langs cu-row" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
-        f'{motion}<button type="button" class="theme-toggle" hidden '
-        f'data-dark="{dark}" data-light="{light}"></button>'
-        '</div></footer>'
-        + inline_script("theme.js")
+        f'<span class="copyright">{typo(lang, C.PAGES[lang]["footer"])}</span>'
+        f'<ul class="social cu-row cu-push">{social}</ul></footer>'
     )
 
 
@@ -630,7 +611,7 @@ def home_page(lang):
             lead=t(page["contact_lead"]),
         ),
         "</main>",
-        footer(lang=lang, prefix=prefix, current="home"),
+        footer(lang, channel=True),
     ])
     return document(
         lang=lang,
@@ -643,6 +624,7 @@ def home_page(lang):
         body=body,
         jsonld=[website(), organisation(), *(person_node(m, lang) for m in C.TEAM)],
         alternates=home_alternates(),
+        translations=C.PAGES,
         about=ORGANISATION,
         page_class="page-home",
         scripts=["assets/symbols.js"],
@@ -822,7 +804,7 @@ def work_page(key, lang):
         contact_buttons(page, email_label=page["cta_email"], **buttons),
         *sections,
         "</main>",
-        footer(lang=lang, prefix=prefix, current=key),
+        footer(lang, channel=spec.get("show_youtube")),
     ])
     jsonld = [
         person_node(person, lang),
@@ -843,6 +825,7 @@ def work_page(key, lang):
         image=spec["image"],
         jsonld=jsonld,
         alternates=route_alternates(key),
+        translations=spec["pages"],
         scripts=scripts,
         about=person_id(person),
         page_class=f"page-{key}",
@@ -905,7 +888,7 @@ def studio_body(spec, lang, page, w, prefix):
             lead=t(w["contact_lead"]), back=all_apps_link(key, lang, prefix),
         ),
         "</main>",
-        footer(lang=lang, prefix=prefix, current=key),
+        footer(lang, channel=spec.get("show_youtube")),
     ])
 
 
@@ -949,7 +932,7 @@ def rhythm_body(spec, lang, page, w, prefix):
             back=all_apps_link(spec["key"], lang, prefix),
         ),
         "</main>",
-        footer(lang=lang, prefix=prefix, current=spec["key"]),
+        footer(lang),
     ])
 
 
@@ -982,6 +965,7 @@ def app_page(key, lang):
         image=spec["image"],
         jsonld=jsonld,
         alternates=route_alternates(key),
+        translations=spec["pages"],
         about=app_ld["@id"],
         page_class="page-app",
         scripts=["assets/symbols.js"],
@@ -1014,7 +998,7 @@ def rhythm_policy_page(policy, related):
         f'<a href="{prefix}{related["path"]}">{related["heading"]}</a>',
         policy_clauses(policy["sections"], "h2"),
         '</main>',
-        footer(lang="tr", prefix=prefix, current=None),
+        footer("tr"),
     ])
     return document(
         lang="tr", prefix=prefix, title=policy["title"], description=policy["description"],
@@ -1064,7 +1048,7 @@ def privacy_page():
         policy_block("english", "en", p["english"]),
         policy_block("turkce", "tr", p["turkish"]),
         "</main>",
-        footer(lang="tr", prefix=prefix, current=None),
+        footer("tr"),
     ])
     jsonld = [
         organisation(full=False),
@@ -1099,7 +1083,7 @@ def redirect_page(src_path: str, dst_path: str) -> str:
         f'<link rel="canonical" href="{abs_target}">\n'
         f'<meta http-equiv="refresh" content="0; url={rel_target}">\n'
         f"<title>Yönlendiriliyor</title>\n"
-        f'<script>location.replace("{rel_target}" + location.hash);</script>\n'
+        f'<script>location.replace("{rel_target}" + location.search + location.hash);</script>\n'
         "</head>\n<body>\n"
         f'<p><a href="{rel_target}">{abs_target}</a></p>\n'
         "</body>\n</html>\n"
@@ -1120,7 +1104,7 @@ def not_found_page():
         f'<a href="/en/"><span>Home</span></a>'
         f'<a href="/fr/"><span>Accueil</span></a>'
         "</div></main>",
-        footer(lang="tr", prefix="/", current=None),
+        footer("tr"),
     ])
     return document(
         lang="tr",

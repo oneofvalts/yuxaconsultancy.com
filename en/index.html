@@ -6,6 +6,24 @@
 <meta name="color-scheme" content="dark light">
 <title>Yuxa</title>
 <meta name="description" content="At YUXA we teach mathematics and programming, build software and make art. Explore our lessons, apps, artwork and workshops.">
+<script>
+// build.py supplies the translated routes immediately after this function.
+(routes => {
+  function followLanguage() {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const language = preferences.map(tag => tag.toLowerCase().split("-")[0])
+      .find(code => Object.hasOwn(routes, code)) || "tr";
+    if (language === document.documentElement.lang) return;
+
+    const { path, anchors } = routes[language];
+    const id = location.hash.slice(1);
+    const hash = Object.hasOwn(anchors, id) ? "#" + anchors[id] : location.hash;
+    location.replace(path + location.search + hash);
+  }
+  followLanguage();
+  addEventListener("languagechange", followLanguage);
+})
+({"tr": {"path": "../", "anchors": {"mathematics": "matematik", "computer-science": "bilgisayar-bilimleri", "art": "sanat", "contact": "iletisim"}}, "en": {"path": "../en/", "anchors": {}}, "fr": {"path": "../fr/", "anchors": {"mathematics": "mathematiques", "computer-science": "informatique"}}});</script>
 <link rel="canonical" href="https://yuxaconsultancy.com/en/">
 <link rel="alternate" hreflang="tr" href="https://yuxaconsultancy.com/">
 <link rel="alternate" hreflang="en" href="https://yuxaconsultancy.com/en/">
@@ -27,10 +45,9 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("yuxa-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="../assets/classic-ui.css?v=76525e96">
-<link rel="stylesheet" href="../assets/style.css?v=55de4575">
-<script src="../assets/symbols.js?v=b4b0e007" defer></script>
+<link rel="stylesheet" href="../assets/classic-ui.css?v=841ff636">
+<link rel="stylesheet" href="../assets/style.css?v=2a60c966">
+<script src="../assets/symbols.js?v=8da3a246" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/en/", "url": "https://yuxaconsultancy.com/en/", "name": "Mathematics, computer science and art at YUXA", "description": "At YUXA we teach mathematics and programming, build software and make art. Explore our lessons, apps, artwork and workshops.", "inLanguage": "en", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og.png", "about": {"@id": "https://yuxaconsultancy.com/#organisation"}}, {"@type": "WebSite", "@id": "https://yuxaconsultancy.com/#website", "name": "YUXA Consultancy", "alternateName": "YUXA", "url": "https://yuxaconsultancy.com/", "inLanguage": ["tr", "en", "fr"], "publisher": {"@id": "https://yuxaconsultancy.com/#organisation"}}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/", "alternateName": "YUXA", "logo": "https://yuxaconsultancy.com/assets/apple-touch-icon.png", "image": "https://yuxaconsultancy.com/assets/og.png", "email": "contact@yuxaconsultancy.com", "address": {"@type": "PostalAddress", "addressCountry": "TR"}, "knowsLanguage": ["tr", "en", "fr"], "sameAs": ["https://www.youtube.com/@yuxamatematik", "https://www.instagram.com/yuxaconsultancy/", "https://www.tiktok.com/@yuxa.consultancy"], "founder": {"@id": "https://yuxaconsultancy.com/matematik/#person"}, "member": [{"@id": "https://yuxaconsultancy.com/matematik/#person"}, {"@id": "https://yuxaconsultancy.com/sanat/#person"}]}, {"@type": "Person", "@id": "https://yuxaconsultancy.com/matematik/#person", "name": "Abdullah Uyu", "jobTitle": "Maths and programming tutor, Lean 4 and AI consultant", "url": "https://yuxaconsultancy.com/en/maths/", "worksFor": {"@id": "https://yuxaconsultancy.com/#organisation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Galatasaray Üniversitesi"}, "knowsLanguage": ["tr", "fr", "en"], "knowsAbout": ["Mathematics", "Computer Science", "Formal Verification", "Lean 4", "Artificial Intelligence"]}, {"@type": "Person", "@id": "https://yuxaconsultancy.com/sanat/#person", "name": "Durmuş Uyu", "jobTitle": "Woodcarver and workshop instructor", "url": "https://yuxaconsultancy.com/en/art/", "worksFor": {"@id": "https://yuxaconsultancy.com/#organisation"}, "knowsAbout": ["Woodcarving", "Woodworking", "Handcrafted Art"]}]}</script>
 </head>
 <body>
@@ -78,28 +95,7 @@
 <div class="buttons"><a href="https://wa.me/message/E5OQUKF24TRFM1" target="_blank" rel="noopener">WhatsApp</a><a href="https://calendar.app.google/b4TrMwy2mpcnn3G67" target="_blank" rel="noopener">Book a call</a><a href="mailto:contact@yuxaconsultancy.com?subject=Enquiry">contact@yuxaconsultancy.com</a></div>
 </section>
 </main>
-<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul><div class="settings cu-row cu-push"><nav class="langs cu-row" aria-label="Dil, Language, Langue"><a href="../" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../en/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../fr/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="motion-toggle" hidden data-pause="Pause symbols" data-resume="Resume symbols">Pause symbols</button><button type="button" class="theme-toggle" hidden data-dark="Dark mode" data-light="Light mode"></button></div></footer><script>
-// The initial theme is applied in the head before the first paint.
-(() => {
-  const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const toggle = document.querySelector(".theme-toggle");
-  const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-  const sync = () => {
-    toggle.textContent = dark() ? toggle.dataset.light : toggle.dataset.dark;
-  };
-  toggle.hidden = false;
-  sync();
-  system.addEventListener("change", sync);
-  toggle.addEventListener("click", () => {
-    root.dataset.theme = dark() ? "light" : "dark";
-    try {
-      localStorage.setItem("yuxa-theme", root.dataset.theme);
-    } catch {}
-    sync();
-  });
-})();
-</script>
+<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer>
 </div>
 </body>
 </html>
