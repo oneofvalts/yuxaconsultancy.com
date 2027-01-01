@@ -75,18 +75,5 @@
     addEventListener("hashchange", () => select(location.hash, true));
     for (const { panel } of products.values()) panel.hidden = true;
     select(products.has(location.hash) ? location.hash : tabs[0].hash, false);
-
-    // The preview still opens the complete album in the viewer.
-    const more = document.querySelector(".show-album");
-    if (more) {
-      const extra = [...more.previousElementSibling.children].slice(8);
-      for (const link of extra) link.hidden = true;
-      more.hidden = !extra.length;
-      more.addEventListener("click", () => {
-        for (const link of extra) link.hidden = false;
-        extra[0].focus({ preventScroll: true });
-        more.hidden = true;
-      });
-    }
   });
 })();

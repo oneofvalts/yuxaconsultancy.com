@@ -63,11 +63,8 @@ PAGES = {
         ),
         "skip": "İçeriğe geç",
         "home": "Ana sayfa",
-        "back": "Ana sayfaya dön",
         "menu": "Menü",
-        "columns": ("Alan", "Neler yapıyoruz?", "Bölümler"),
-        "artwork": ("Çizimleri ve fotoğrafları göster", "Çizimleri ve fotoğrafları gizle"),
-        "illustration": ("Görseli göster", "Görseli gizle"),
+        "columns": ("Alan", "Neler yapıyoruz?"),
         "viewer": {"close": "Kapat", "prev": "Önceki fotoğraf", "next": "Sonraki fotoğraf"},
         "ids": {
             "maths": "matematik",
@@ -84,12 +81,6 @@ PAGES = {
             ("contact", "İletişim"),
         ],
         "opening": {
-            "title": "{maths}, {computing} ve {art}",
-            "fields": {
-                "maths": "Matematik",
-                "computing": "bilgisayar bilimleri",
-                "art": "sanat",
-            },
             "lead": (
                 "YUXA’da ders veriyor, yazılım geliştiriyor ve sanat üretiyoruz. Yakında "
                 "edebiyat, şiir ve müzik çalışmalarımızı da burada paylaşacağız."
@@ -101,7 +92,6 @@ PAGES = {
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Randevu al",
-        "cta_email": "E-posta",
         "mail_subject": "Bilgi talebi",
         "book_subject": "Görüşme talebi",
         "contact_title": "İletişim",
@@ -121,11 +111,8 @@ PAGES = {
         ),
         "skip": "Skip to content",
         "home": "Home",
-        "back": "Back to the home page",
         "menu": "Menu",
-        "columns": ("Field", "What we do", "Sections"),
-        "artwork": ("Show drawings and photographs", "Hide drawings and photographs"),
-        "illustration": ("Show illustration", "Hide illustration"),
+        "columns": ("Field", "What we do"),
         "viewer": {"close": "Close", "prev": "Previous photo", "next": "Next photo"},
         "ids": {
             "maths": "mathematics",
@@ -142,12 +129,6 @@ PAGES = {
             ("contact", "Contact"),
         ],
         "opening": {
-            "title": "{maths}, {computing} and {art}",
-            "fields": {
-                "maths": "Mathematics",
-                "computing": "computer science",
-                "art": "art",
-            },
             "lead": (
                 "At YUXA we teach, build software and make art. We’ll soon be sharing our "
                 "work in literature, poetry and music here too."
@@ -159,7 +140,6 @@ PAGES = {
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Book a call",
-        "cta_email": "Email",
         "mail_subject": "Enquiry",
         "book_subject": "Call request",
         "contact_title": "Contact",
@@ -180,11 +160,8 @@ PAGES = {
         ),
         "skip": "Aller au contenu",
         "home": "Accueil",
-        "back": "Retour à l’accueil",
         "menu": "Menu",
-        "columns": ("Domaine", "Nos activités", "Rubriques"),
-        "artwork": ("Afficher les dessins et les photos", "Masquer les dessins et les photos"),
-        "illustration": ("Afficher l’illustration", "Masquer l’illustration"),
+        "columns": ("Domaine", "Nos activités"),
         "viewer": {"close": "Fermer", "prev": "Photo précédente", "next": "Photo suivante"},
         "ids": {
             "maths": "mathematiques",
@@ -201,12 +178,6 @@ PAGES = {
             ("contact", "Contact"),
         ],
         "opening": {
-            "title": "{maths}, {computing} et {art}",
-            "fields": {
-                "maths": "Mathématiques",
-                "computing": "informatique",
-                "art": "art",
-            },
             "lead": (
                 "Chez YUXA, nous enseignons, développons des logiciels et créons des œuvres "
                 "d’art. Nous partagerons bientôt ici nos travaux en littérature, en poésie "
@@ -220,7 +191,6 @@ PAGES = {
         },
         "cta_whatsapp": "WhatsApp",
         "cta_book": "Rendez-vous",
-        "cta_email": "E-mail",
         "mail_subject": "Demande de renseignements",
         "book_subject": "Demande d’échange",
         "contact_title": "Contact",
@@ -247,7 +217,6 @@ YOUTUBE = {
                 "YUXA YouTube kanal görseli: Desargues teoremi, lambda eğrisi, doğal "
                 "tümdengelim, Hopf liflemesi ve otomat diyagramı."
             ),
-            "cta": "YouTube kanalına git",
             "series": [
                 (
                     "Haydi Lean Öğrenelim!",
@@ -282,7 +251,6 @@ YOUTUBE = {
                 "YUXA YouTube channel artwork showing Desargues’s theorem, a Bézier lambda "
                 "curve, a natural deduction proof, the Hopf fibration and an automaton."
             ),
-            "cta": "Watch on YouTube",
             "series": [
                 (
                     "Haydi Lean Öğrenelim!",
@@ -317,7 +285,6 @@ YOUTUBE = {
                 "Bannière YouTube de YUXA : théorème de Desargues, courbe lambda, déduction "
                 "naturelle, fibration de Hopf et automate."
             ),
-            "cta": "Voir sur YouTube",
             "series": [
                 (
                     "Haydi Lean Öğrenelim !",
@@ -865,9 +832,7 @@ COMPUTING = {
                         (
                             "Lean 4",
                             (
-                                "Lean 4 hem programlama dili hem de ispat denetleyicisidir. "
-                                "İspat yazmayı öğrenmek isterseniz <a "
-                                "href='../matematik/#lean4'>Lean 4 derslerine</a> bakabilirsiniz."
+                                "Lean 4 hem programlama dili hem de ispat denetleyicisidir."
                             ),
                         ),
                         (
@@ -905,7 +870,6 @@ COMPUTING = {
                 },
             ],
             "apps_title": "Android uygulamaları",
-            "all_apps": "Tüm uygulamalar",
             "contact_title": "İletişim",
             "contact_lead": (
                 "Ders için çalışmak istediğiniz konuyu, proje içinse çözmek istediğiniz "
@@ -964,9 +928,7 @@ COMPUTING = {
                         (
                             "Lean 4",
                             (
-                                "Lean 4 is both a programming language and a proof checker. "
-                                "To learn how to write proofs, see the "
-                                "<a href='../maths/#lean4'>Lean 4 lessons</a>."
+                                "Lean 4 is both a programming language and a proof checker."
                             ),
                         ),
                         (
@@ -1004,7 +966,6 @@ COMPUTING = {
                 },
             ],
             "apps_title": "Android apps",
-            "all_apps": "All apps",
             "contact_title": "Contact",
             "contact_lead": "Tell me what you’re studying or describe the problem you’re working on.",
         },
@@ -1063,9 +1024,7 @@ COMPUTING = {
                             "Lean 4",
                             (
                                 "Lean 4 est à la fois un langage de programmation et un "
-                                "vérificateur de preuves. Pour apprendre à écrire des "
-                                "preuves, consultez les <a href='../maths/#lean4'>cours "
-                                "de Lean 4</a>."
+                                "vérificateur de preuves."
                             ),
                         ),
                         (
@@ -1104,7 +1063,6 @@ COMPUTING = {
                 },
             ],
             "apps_title": "Applications Android",
-            "all_apps": "Toutes les applications",
             "contact_title": "Contact",
             "contact_lead": (
                 "Indiquez-moi le sujet que vous souhaitez étudier ou le problème que vous "
@@ -1169,7 +1127,6 @@ ART = {
             "one_photo": "1 fotoğraf",
             "count": "{} fotoğraf",
             "album_title": "Atölyeden fotoğraflar",
-            "show_album": "{} fotoğrafın tümünü göster",
             "offers_title": "Özel sipariş ve atölyeler",
             "offers": [
                 {
@@ -1252,7 +1209,6 @@ ART = {
                     "Android uygulamamızda kaşığın ölçülerini belirleyip oyma için gerçek "
                     "boyutlu bir şablon hazırlayabilirsiniz."
                 ),
-                "link": "Uygulama hakkında",
             },
             "contact_title": "Sipariş ve iletişim",
             "contact_lead": (
@@ -1290,7 +1246,6 @@ ART = {
             "one_photo": "1 photo",
             "count": "{} photos",
             "album_title": "Studio photographs",
-            "show_album": "Show all {} photos",
             "offers_title": "Commissions and workshops",
             "offers": [
                 {
@@ -1367,7 +1322,6 @@ ART = {
                     "Set the dimensions of a spoon in our Android app and print a full-size "
                     "template for carving."
                 ),
-                "link": "About the app",
             },
             "contact_title": "Orders and contact",
             "contact_lead": (
@@ -1407,7 +1361,6 @@ ART = {
             "one_photo": "1 photo",
             "count": "{} photos",
             "album_title": "Photos de l’atelier",
-            "show_album": "Voir les {} photos",
             "offers_title": "Commandes et ateliers",
             "offers": [
                 {
@@ -1491,7 +1444,6 @@ ART = {
                     "Définissez les dimensions de votre cuillère dans notre application "
                     "Android et imprimez un gabarit grandeur nature."
                 ),
-                "link": "Voir l’application",
             },
             "contact_title": "Commandes et contact",
             "contact_lead": (
@@ -1538,7 +1490,6 @@ KASIK_APP = {
                     "şablon, CNC tezgâhı için STL veya DXF dosyası hazırlayın. Uygulama "
                     "geliştirme aşamasında."
                 ),
-                "cta": "Tasarım araçları",
                 "privacy_link": "Gizlilik politikası",
             },
             "heading": "Konya Kaşığı Atölyesi",
@@ -1551,8 +1502,6 @@ KASIK_APP = {
                 "Konya kaşığının üstten ve yandan çizimi, teğet üçgenleri ve yumurta "
                 "eğrileriyle birlikte."
             ),
-            "cta_privacy": "Gizlilik politikası",
-            "cta_contact": "Bize yazın",
             "mail_subject": "Konya Kaşığı Atölyesi hakkında",
             "specs": [
                 ("69", "Parametrik ölçü"),
@@ -1723,7 +1672,6 @@ KASIK_APP = {
                     "template or export STL and DXF files for machining. The app is in "
                     "development."
                 ),
-                "cta": "Design tools",
                 "privacy_link": "Privacy policy",
             },
             "heading": "Konya Spoon Studio",
@@ -1736,8 +1684,6 @@ KASIK_APP = {
                 "A Konya spoon drawn from above and from the side, with its tangent "
                 "triangles and egg curves."
             ),
-            "cta_privacy": "Privacy policy",
-            "cta_contact": "Contact us",
             "mail_subject": "Konya Spoon Studio enquiry",
             "specs": [
                 ("69", "Parametric controls"),
@@ -1902,7 +1848,6 @@ KASIK_APP = {
                     "nature ou exportez des fichiers STL et DXF pour l’usinage. Application "
                     "en développement."
                 ),
-                "cta": "Outils de conception",
                 "privacy_link": "Politique de confidentialité",
             },
             "heading": "Konya Spoon Studio",
@@ -1915,8 +1860,6 @@ KASIK_APP = {
                 "Une cuillère de Konya dessinée de dessus et de profil, avec ses triangles "
                 "tangents et ses courbes en œuf."
             ),
-            "cta_privacy": "Politique de confidentialité",
-            "cta_contact": "Nous écrire",
             "mail_subject": "Demande Konya Spoon Studio",
             "specs": [
                 ("69", "Paramètres géométriques"),
@@ -2166,7 +2109,7 @@ KASIK_PRIVACY = {
                         "If this Privacy Policy is updated in a future release, the updated "
                         "version will be published at the same URL with a revised effective "
                         f"date. For privacy questions or support requests, contact: "
-                        f'<a href="mailto:{APP_SUPPORT_EMAIL}">{APP_SUPPORT_EMAIL}</a>.'
+                        f"{APP_SUPPORT_EMAIL}."
                     ),
                 ],
             ),
@@ -2244,7 +2187,7 @@ KASIK_PRIVACY = {
                         "Bu Gizlilik Politikası güncellenirse yeni sürüm aynı adreste "
                         "güncellenmiş yürürlük tarihiyle yayımlanır. Gizlilik soruları ve destek "
                         "talepleri için iletişim: "
-                        f'<a href="mailto:{APP_SUPPORT_EMAIL}">{APP_SUPPORT_EMAIL}</a>.'
+                        f"{APP_SUPPORT_EMAIL}."
                     ),
                 ],
             ),
@@ -2277,7 +2220,6 @@ RITIM_APP = {
                     "Telefonunuzda iki elle şimşir kaşık çalın. Örnek ritimleri yavaşlatıp "
                     "çalışın, bir ezgiye eşlik edin ve kaydınızı dinleyin."
                 ),
-                "cta": "Ritim Kaşık nasıl çalınır?",
                 "privacy_link": "Gizlilik politikası",
             },
             "lead": (
@@ -2341,7 +2283,6 @@ RITIM_APP = {
                     "practice rhythm, play along to a tune and listen back to your "
                     "recording."
                 ),
-                "cta": "How to play Ritim Kaşık",
                 "privacy_link": "Privacy policy (Türkçe)",
             },
             "lead": (
@@ -2405,7 +2346,6 @@ RITIM_APP = {
                     "Ralentissez un rythme, accompagnez une mélodie et réécoutez votre "
                     "enregistrement."
                 ),
-                "cta": "Comment jouer avec Ritim Kaşık",
                 "privacy_link": "Politique de confidentialité (turc)",
             },
             "lead": (
@@ -2519,8 +2459,8 @@ RITIM_PRIVACY = {
                     'YouTube veya Spotify’ı açtığınızda, arama ve bağlantı bilgileriniz ilgili '
                     'hizmete iletilebilir. Mini oynatıcılar internet bağlantısını ve tarayıcı '
                     'depolama alanını kullanabilir. Spotify’ın cihazınızda paylaştığı parça '
-                    'bilgileri uygulamada gösterilebilir. Bu hizmetlerin veri uygulamaları için <a '
-                    'href="https://policies.google.com/privacy?hl=tr">Google</a> ve <a '
+                    'bilgileri uygulamada gösterilebilir. Bu hizmetlerin veri uygulamaları için '
+                    'Google ve <a '
                     'href="https://www.spotify.com/tr/legal/privacy-policy/">Spotify</a> gizlilik '
                     'politikalarına bakabilirsiniz.'
                 ),
@@ -2646,7 +2586,7 @@ RITIM_TERMS = {
             [
                 (
                     "Bu koşullar, satın alım veya kayıtlarınızla ilgili sorularınız için "
-                    f'<a href="mailto:{EMAIL}">{EMAIL}</a> adresinden bize yazabilirsiniz. '
+                    f'{EMAIL} adresinden bize yazabilirsiniz. '
                     "Ödeme desteği isterken kart bilgilerinizi veya şifrenizi göndermeyin."
                 ),
             ],

@@ -268,34 +268,37 @@ def link(href, rel=""):
 def header(*, lang, prefix, current):
     page = C.PAGES[lang]
     home = f"{prefix}{page['path']}" or "./"
+    skip = f'<a class="skip" href="#main">{page["skip"]}</a>'
     if current == "home":
-        ids, base = page["ids"], ""
-    elif current in C.WORK_PAGES:
-        ids, base = C.WORK_PAGES[current]["pages"][lang]["ids"], ""
-    elif current in C.APP_PAGES:
-        ids, base = C.APP_PAGES[current]["pages"][lang]["ids"], ""
-    else:
-        ids, base = page["ids"], home
+        # The field names in the directory are the home page navigation.
+        return (
+            f'{skip}<header class="site cu-bar"><h1>YUXA Consultancy</h1>'
+            f'<a class="cu-push" href="#{page["ids"]["contact"]}">{dict(page["nav"])["contact"]}</a>'
+            '</header>'
+        )
 
     listing = listing_of(current) if current in C.APP_PAGES else None
     sections = []
     for key, label in page["nav"]:
+        if key == current:
+            sections.append(f'<span aria-current="page">{label}</span>')
+            continue
+        mark = ""
         if key in C.WORK_PAGES:
             href = f"{prefix}{route_path(key, lang)}"
+            if key == listing:
+                href += "#" + C.WORK_PAGES[key]["pages"][lang]["ids"]["apps"]
+                mark = ' aria-current="true"'
+        elif current in C.WORK_PAGES or current in C.APP_PAGES:
+            spec = C.WORK_PAGES.get(current) or C.APP_PAGES[current]
+            href = "#" + spec["pages"][lang]["ids"][key]
         else:
-            href = f"{base}#{ids[key]}"
-        mark = ""
-        if key == current:
-            mark = ' aria-current="page"'
-        elif key == listing:
-            mark = ' aria-current="true"'
+            href = f'{home}#{page["ids"][key]}'
         sections.append(f'<a href="{href}"{mark}>{label}</a>')
 
-    home_mark = ' aria-current="page"' if current == "home" else ""
     return (
-        f'<a class="skip" href="#main">{page["skip"]}</a>\n'
-        '<header class="site cu-bar">\n'
-        f'<a href="{home}"{home_mark}>YUXA Consultancy</a>\n'
+        f'{skip}<header class="site cu-bar">\n'
+        f'<a href="{home}">YUXA Consultancy</a>\n'
         f'<button class="menu-toggle cu-push" type="button" aria-controls="navigation" '
         f'aria-expanded="false" hidden>{page["menu"]}</button>\n'
         f'<nav id="navigation" class="cu-row" aria-label="{page["nav_label"]}">{"".join(sections)}</nav>\n'
@@ -353,37 +356,18 @@ def service_groups(offers, t):
     return "".join(groups)
 
 
-def illustrations(lang, content, *, collection=False):
-    """Keep the illustrations available on request, including without scripts."""
-    show, hide = C.PAGES[lang]["artwork" if collection else "illustration"]
-    return (
-        '<details class="illustrations">'
-        f'<summary><span>{show}</span><span>{hide}</span></summary>'
-        f'<div class="{"plates" if collection else "plate"}">{content}</div></details>'
-    )
-
-
-def channel_art(lang, prefix):
-    yt = C.YOUTUBE
-    banner = cover_img(yt["banner"], yt["pages"][lang]["banner_alt"], prefix)
-    return f'<a {link(yt["url"], "me")}>{banner}</a>'
-
-
-def youtube_showcase(lang, content):
+def youtube_showcase(lang, prefix, content):
     yt = C.YOUTUBE
     w = yt["pages"][lang]
+    banner = cover_img(yt["banner"], w["banner_alt"], prefix)
     return (
-        '<div class="section-bar">'
-        f'<h2>{typo(lang, w["title"])}</h2>'
-        f'<a class="cu-push" {link(yt["url"], "me")}>{typo(lang, w["cta"])}</a>'
-        f'</div>{content}'
+        f'<h2><a {link(yt["url"], "me")}>{typo(lang, w["title"])}</a></h2>'
+        f'<div class="channel">{banner}{content}</div>'
     )
 
 
-def contact_section(anchor, title, buttons, *, lead="", back=""):
-    lead = lead and f"<p>{lead}</p>"
-    return section(anchor, None, f'<div class="section-bar"><h2>{title}</h2>{back}</div>',
-                   lead, buttons, cls="contact")
+def contact_section(anchor, title, buttons, *, lead=""):
+    return section(anchor, title, f"<p>{lead}</p>" if lead else "", buttons, cls="contact")
 
 
 # Structured data: one node per thing, linked by @id across the pages.
@@ -488,16 +472,14 @@ def app_summary(spec, lang, prefix):
         f'<h3><a href="{target}">{t(w["heading"])}</a></h3>'
         f'<p>{t(summary["text"])}</p>'
         '<div class="actions">'
-        f'<a class="action" href="{target}">{t(summary["cta"])}</a>'
         f'<a href="{privacy}">{t(summary["privacy_link"])}</a>'
         '</div></article>'
     )
 
 
 def showcase(spec, lang, prefix):
-    """Photographs of three pieces, each linked to its place on the work page."""
-    page = f"{prefix}{spec['pages'][lang]['path']}"
-    links = []
+    """Photographs of three pieces in the home page collection."""
+    pictures = []
     for stem, slug in spec["showcase"]:
         jpeg = f"{spec['photo_dir']}{stem}-1000.jpg"
         width, height = copy_size(jpeg)
@@ -507,41 +489,22 @@ def showcase(spec, lang, prefix):
             f"{prefix}assets/showcase/{stem}-{w}.webp {min(w, full)}w" for w in (640, 1280)
         )
         alt = typo(lang, spec["photo_alt"][lang].format(product_name(spec, slug, lang)))
-        links.append(
-            f'<a href="{page}#{slug}"><picture>'
-            f'<source type="image/webp" sizes="(max-width: 600px) 54vw, 220px" srcset="{copies}">'
+        pictures.append(
+            '<picture>'
+            f'<source type="image/webp" sizes="(max-width: 650px) 50vw, 170px" srcset="{copies}">'
             f'<img src="{prefix}{jpeg}" width="{width}" height="{height}" '
-            f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture></a>'
+            f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture>'
         )
-    return f'<figure class="showcase">{"".join(links)}</figure>'
-
-
-def chapter_links(spec, lang):
-    """The sections of a work page that its chapter on the home page leads to."""
-    w = spec["pages"][lang]
-    links = [(offer["id"], offer["title"]) for offer in w["offers"]]
-    if "products" in spec:
-        links.insert(0, (w["ids"]["gallery"], w["gallery_title"]))
-    if "apps" in spec:
-        links.append((w["ids"]["apps"], w["apps_title"]))
-    return links
+    return f'<figure class="showcase">{"".join(pictures)}</figure>'
 
 
 def chapter(key, lang, prefix):
-    """A field on the home page: what we do and where to read more."""
-    spec, page = C.WORK_PAGES[key], C.PAGES[lang]
-    w = spec["pages"][lang]
-    t = lambda s: typo(lang, s)  # noqa: E731
-    words = w["chapter"]
-    target = f"{prefix}{w['path']}"
-    links = "".join(
-        f'<li><a href="{target}#{anchor}">{t(title)}</a></li>'
-        for anchor, title in chapter_links(spec, lang)
-    )
+    page = C.PAGES[lang]
+    w = C.WORK_PAGES[key]["pages"][lang]
     return (
         f'<tr id="{page["ids"][key]}">'
-        f'<th scope="row"><a href="{target}">{t(w["heading"])}</a></th>'
-        f'<td><p>{t(words["text"])}</p></td><td><ul class="links">{links}</ul></td></tr>'
+        f'<th scope="row"><a href="{prefix}{w["path"]}">{typo(lang, w["heading"])}</a></th>'
+        f'<td><p>{typo(lang, w["chapter"]["text"])}</p></td></tr>'
     )
 
 
@@ -568,30 +531,16 @@ def artwork(lang, prefix):
             figures.append(f'<figure class="diagram">{inline_svg(spec["drawing"], label)}</figure>')
         else:
             figures.append(f'<figure class="{spec["panel"]}" role="img" aria-label="{esc(label)}"></figure>')
-    figures.append(channel_art(lang, prefix))
-    return illustrations(lang, "".join(figures), collection=True)
+    return f'<div class="plates">{"".join(figures)}</div>'
 
 
-def channel_chapter(lang):
+def channel_chapter(lang, prefix):
     anchor = C.PAGES[lang]["ids"]["youtube"]
     series = "".join(
         f"<li><h3>{typo(lang, title)}</h3><p>{typo(lang, text)}</p></li>"
         for title, text in C.YOUTUBE["pages"][lang]["series"]
     )
-    return section(anchor, None, youtube_showcase(lang, f'<ul class="series">{series}</ul>'))
-
-
-def opening(lang):
-    page = C.PAGES[lang]
-    words = page["opening"]
-    fields = {
-        key: f'<a href="#{page["ids"][key]}">{name}</a>'
-        for key, name in words["fields"].items()
-    }
-    return (
-        f'<h1 class="cu-heading">{typo(lang, words["title"].format(**fields))}</h1>'
-        f'<p class="lead">{typo(lang, words["lead"])}</p>'
-    )
+    return section(anchor, None, youtube_showcase(lang, prefix, f'<ul class="series">{series}</ul>'))
 
 
 def home_page(lang):
@@ -601,10 +550,10 @@ def home_page(lang):
     body = "\n".join([
         header(lang=lang, prefix=prefix, current="home"),
         '<main id="main" class="cu-main">',
-        opening(lang),
+        f'<p class="lead">{t(page["opening"]["lead"])}</p>',
         directory(lang, prefix),
         artwork(lang, prefix),
-        channel_chapter(lang),
+        channel_chapter(lang, prefix),
         contact_section(
             page["ids"]["contact"], t(page["contact_title"]),
             contact_buttons(page, email_label=C.EMAIL),
@@ -749,17 +698,6 @@ def work_page(key, lang):
                 "" if "album" in spec else viewer(lang, w["gallery_title"]),
             )
         )
-    if "album" in spec:
-        sections.append(
-            section(
-                ids["album"],
-                t(w["album_title"]),
-                gallery(spec, lang, prefix, spec["album"]),
-                f'<button type="button" class="cu-button show-album" hidden>'
-                f'{t(w["show_album"].format(len(spec["album"])))}</button>',
-                viewer(lang, w["gallery_title"]),
-            )
-        )
     if "products" in spec or "album" in spec:
         scripts.append("assets/viewer.js")
 
@@ -776,24 +714,31 @@ def work_page(key, lang):
         sections.append(section(ids["apps"], t(w["apps_title"]), f'<div class="pair apps">{apps}</div>'))
 
     if spec.get("show_youtube"):
-        details = illustrations(lang, channel_art(lang, prefix))
         description = f'<p>{t(C.YOUTUBE["pages"][lang]["lead"])}</p>'
-        sections.append(section(None, None, youtube_showcase(lang, description + details)))
+        sections.append(section(None, None, youtube_showcase(lang, prefix, description)))
 
     if spec.get("show_kasik_callout") and "kasik_callout" in w:
         kc = w["kasik_callout"]
         kasik_href = f"{prefix}{route_path('kasik', lang)}"
         callout = (
-            f'<h2>{t(kc["title"])}</h2><p>{t(kc["text"])}</p>'
-            f'<a class="action" href="{kasik_href}">{t(kc["link"])}</a>'
+            f'<h2><a href="{kasik_href}">{t(kc["title"])}</a></h2><p>{t(kc["text"])}</p>'
         )
         sections.append(section(None, None, callout, cls="related-app"))
+
+    if "album" in spec:
+        # A photograph in a piece's gallery already has a place in the catalogue.
+        listed = {stem for product in spec["products"] for stem in product["photos"]}
+        album = [(stem, key) for stem, key in spec["album"] if stem not in listed]
+        sections.append(section(
+            ids["album"], t(w["album_title"]),
+            gallery(spec, lang, prefix, album),
+            viewer(lang, w["gallery_title"]),
+        ))
 
     sections.append(contact_section(
         ids["contact"], t(w["contact_title"]),
         contact_buttons(page, email_label=C.EMAIL, **buttons),
         lead=t(w["contact_lead"]),
-        back=f'<a class="back-link" href="{prefix}{page["path"]}">{t(page["back"])}</a>',
     ))
     body = "\n".join([
         header(lang=lang, prefix=prefix, current=key),
@@ -801,7 +746,6 @@ def work_page(key, lang):
         f'<div class="cu-heading"><h1>{t(w["heading"])}</h1>'
         f'<span class="author">{person["name"]}</span></div>',
         f'<p class="lead">{t(w["lead"])}</p>',
-        contact_buttons(page, email_label=page["cta_email"], **buttons),
         *sections,
         "</main>",
         footer(lang, channel=spec.get("show_youtube")),
@@ -830,12 +774,6 @@ def work_page(key, lang):
         about=person_id(person),
         page_class=f"page-{key}",
     )
-
-
-def all_apps_link(app, lang, prefix):
-    """The way back from an app's page to the list of apps."""
-    w = C.WORK_PAGES[listing_of(app)]["pages"][lang]
-    return f'<a class="back-link" href="{prefix}{w["path"]}#{w["ids"]["apps"]}">{w["all_apps"]}</a>'
 
 
 def studio_body(spec, lang, page, w, prefix):
@@ -867,11 +805,7 @@ def studio_body(spec, lang, page, w, prefix):
         f'<h1 class="cu-heading">{t(w["heading"])}</h1>'
         f'<p class="lead">{t(w["lead"])}</p>'
         f'<p>{t(w["status"])}</p>'
-        '<div class="buttons">'
-        f'<a href="#{ids["contact"]}">{t(w["cta_contact"])}</a>'
-        f'<a href="{privacy_href}">{t(w["cta_privacy"])}</a>'
-        '</div>',
-        illustrations(lang, cover_img(spec["cover"], w["cover_alt"], prefix)),
+        f'<div class="plate">{cover_img(spec["cover"], w["cover_alt"], prefix)}</div>',
         f'<dl class="specs">{specs}</dl>',
         section(ids["features"], t(w["features_title"]), service_groups(w["pillars"], t)),
         section(
@@ -885,7 +819,7 @@ def studio_body(spec, lang, page, w, prefix):
         ),
         contact_section(
             ids["contact"], t(w["contact_title"]), support,
-            lead=t(w["contact_lead"]), back=all_apps_link(key, lang, prefix),
+            lead=t(w["contact_lead"]),
         ),
         "</main>",
         footer(lang, channel=spec.get("show_youtube")),
@@ -906,11 +840,7 @@ def rhythm_body(spec, lang, page, w, prefix):
         f'<div class="cu-heading"><h1>{t(w["heading"])}</h1>'
         f'<span class="platform">{t(w["platform"])}</span></div>',
         f'<p class="lead">{t(w["lead"])}</p>'
-        '<div class="buttons">'
-        f'<a href="#{ids["features"]}"><span>{t(w["free"])}</span></a>'
-        f'<a href="#usta"><span>{t(w["usta"])}</span></a>'
-        '</div>',
-        illustrations(lang, cover_img(spec["cover"], w["cover_alt"], prefix)),
+        f'<div class="plate">{cover_img(spec["cover"], w["cover_alt"], prefix)}</div>',
         '<figure class="rhythm-sample">',
         f'<figcaption id="sample">{t(w["sample"])}</figcaption>'
         f'<audio controls preload="none" aria-labelledby="sample" src="{prefix}{spec["audio"]}"></audio>'
@@ -929,7 +859,6 @@ def rhythm_body(spec, lang, page, w, prefix):
         contact_section(
             ids["contact"], t(w["contact"]),
             contact_buttons(page, email_label=C.EMAIL, subject=w["heading"], booking=False),
-            back=all_apps_link(spec["key"], lang, prefix),
         ),
         "</main>",
         footer(lang),
@@ -1037,14 +966,9 @@ def privacy_page():
         header(lang="tr", prefix=prefix, current=None),
         '<main id="main" class="cu-main">',
         '<div class="cu-heading"><h1>Privacy Policy / Gizlilik Politikası</h1>'
-        '<span>Konya Spoon Studio / Konya Kaşığı Atölyesi</span></div>'
+        '</div>'
         f"{meta_bar}"
-        '<div class="buttons">'
-        f'<a href="#english"><span>English</span></a>'
-        f'<a href="#turkce"><span>Türkçe</span></a>'
-        f'<a href="{prefix}{route_path("kasik", "tr")}"><span>Konya Kaşığı Atölyesi</span></a>'
-        f'<a href="{prefix}{route_path("kasik", "en")}"><span>Konya Spoon Studio (EN)</span></a>'
-        "</div>",
+        f'<a href="{prefix}{route_path("kasik", "tr")}">Konya Spoon Studio / Konya Kaşığı Atölyesi</a>',
         policy_block("english", "en", p["english"]),
         policy_block("turkce", "tr", p["turkish"]),
         "</main>",
@@ -1099,11 +1023,7 @@ def not_found_page():
         "<h1>Sayfa bulunamadı.</h1>",
         '<p class="lead"><span lang="en">Page not found.</span> '
         '<span lang="fr">Page introuvable.</span></p>',
-        '<div class="buttons">'
-        f'<a href="/"><span>Ana sayfa</span></a>'
-        f'<a href="/en/"><span>Home</span></a>'
-        f'<a href="/fr/"><span>Accueil</span></a>'
-        "</div></main>",
+        "</main>",
         footer("tr"),
     ])
     return document(
