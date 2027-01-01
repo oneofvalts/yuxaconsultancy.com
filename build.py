@@ -658,7 +658,17 @@ def products(spec, lang, prefix, w):
         )
     return (
         '<div class="shelf-and-products">'
-        f'<nav class="shelf" aria-label="{esc(w["index_label"])}">{"".join(groups)}</nav>'
+        '<div class="shelf-heading">'
+        f'<h2>{t(w["gallery_title"])}</h2>'
+        f'<button class="picker-toggle" type="button" hidden aria-expanded="false" '
+        f'aria-controls="works-index" data-close="{C.PAGES[lang]["viewer"]["close"]}">'
+        f'{t(w["choose"])}</button></div>'
+        f'<nav class="shelf" id="works-index" aria-label="{esc(w["index_label"])}">'
+        '<div class="shelf-filter" hidden>'
+        f'<input type="search" placeholder="{esc(w["search"])}" aria-label="{esc(w["search"])}" '
+        'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">'
+        f'<output data-empty="{esc(w["empty"])}"></output></div>'
+        f'<div class="shelf-list">{"".join(groups)}</div></nav>'
         + inline_script("products.js")
         + f'<div class="products">{"".join(panels)}</div></div>'
     )
@@ -692,8 +702,7 @@ def work_page(key, lang):
     if "products" in spec:
         sections.append(
             section(
-                ids["gallery"],
-                t(w["gallery_title"]),
+                ids["gallery"], None,
                 products(spec, lang, prefix, w),
                 "" if "album" in spec else viewer(lang, w["gallery_title"]),
             )
