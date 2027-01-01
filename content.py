@@ -1083,7 +1083,7 @@ ART = {
     # is upright and the others lie on their side, so that together they fill
     # a rectangle on phones.
     "showcase": [
-        ("chip-carved-plane-cup-01", "chip-carved-plane-cup"),
+        ("wide-bowl-boxwood-spoon-01", "wide-bowl-boxwood-spoon"),
         ("rug-pattern-box-01", "rug-pattern-box"),
         ("small-chestnut-cup-03", "small-chestnut-cup"),
     ],

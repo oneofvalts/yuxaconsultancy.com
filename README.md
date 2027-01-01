@@ -106,7 +106,7 @@ for image in assets/youtube-banner.jpg assets/ritim-kasik/spoons.jpg; do
   magick "$image" -resize '1120x>' -strip -quality 84 -define webp:method=6 "${image%.jpg}.webp"
 done
 # The photographs under "showcase" in content.py
-for name in chip-carved-plane-cup-01 rug-pattern-box-01 small-chestnut-cup-03; do
+for name in wide-bowl-boxwood-spoon-01 rug-pattern-box-01 small-chestnut-cup-03; do
   for width in 640 1280; do
     magick "assets/woodwork/$name-2000.jpg" -resize "${width}x>" -strip -quality 80 \
       -define webp:method=6 "assets/showcase/$name-$width.webp"
