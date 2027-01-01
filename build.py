@@ -247,8 +247,8 @@ def document(
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191919">',
         '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">',
-        f'<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">',
-        f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
+        f'<link rel="icon" href="{prefix}{asset("assets/favicon.svg")}" type="image/svg+xml" sizes="any">',
+        f'<link rel="apple-touch-icon" href="{prefix}{asset("assets/apple-touch-icon.png")}" sizes="180x180">',
     ]
     for stylesheet in ("assets/classic-ui.css", "assets/style.css"):
         head.append(f'<link rel="stylesheet" href="{prefix}{asset(stylesheet)}">')

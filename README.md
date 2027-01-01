@@ -90,7 +90,7 @@ This repository is public. No phone numbers, no addresses, nothing private: not 
 - `assets/kasik-icon.svg`, `assets/kasik-cover.svg`, `assets/spoon-blueprint.svg`: Konya Spoon Studio icon, construction drawing and ornament (`python3 tools/make_kasik_art.py`).
 - `assets/cardioid.svg`, `assets/rule110.svg` and `assets/rings.svg`: Earlier ornaments kept as source artwork (`python3 tools/make_ornaments.py`).
 - `assets/youtube-banner.jpg`: Web-optimised copy of YUXA's YouTube channel artwork.
-- `assets/favicon.svg` and `assets/apple-touch-icon.png`: Site icon (`python3 tools/make_favicon.py` + `rsvg-convert`).
+- `assets/favicon.svg` draws the serif Y in the Classic UI light and dark colours. After editing it, run `python3 tools/make_favicon.py` to regenerate `assets/apple-touch-icon.png` and `favicon.ico` with rsvg-convert and ImageMagick, then rebuild the site.
 - `assets/og.png`, `assets/og-art.jpg`, `assets/og-kasik.png`: 1200 x 630 social previews (`python3 tools/make_og.py`).
 - `assets/site.js`: Mobile navigation. Scrolling is native and content is visible immediately.
 - `assets/locale.js` selects the language from the routes supplied by the build.
