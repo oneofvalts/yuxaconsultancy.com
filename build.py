@@ -745,10 +745,6 @@ def work_page(key, lang):
         apps = "".join(app_summary(C.APP_PAGES[app], lang, prefix) for app in spec["apps"])
         sections.append(section(ids["apps"], t(w["apps_title"]), f'<div class="pair apps">{apps}</div>'))
 
-    if spec.get("show_youtube"):
-        description = f'<p>{t(C.YOUTUBE["pages"][lang]["lead"])}</p>'
-        sections.append(section(None, None, youtube_showcase(lang, prefix, description)))
-
     if spec.get("show_kasik_callout") and "kasik_callout" in w:
         kc = w["kasik_callout"]
         kasik_href = f"{prefix}{route_path('kasik', lang)}"
@@ -767,11 +763,17 @@ def work_page(key, lang):
             viewer(lang, w["gallery_title"]),
         ))
 
-    sections.append(contact_section(
+    contact = contact_section(
         ids["contact"], t(w["contact_title"]),
         contact_buttons(page, email_label=C.EMAIL, **buttons),
         lead=t(w["contact_lead"]),
-    ))
+    )
+    if spec.get("show_youtube"):
+        description = f'<p>{t(C.YOUTUBE["pages"][lang]["lead"])}</p>'
+        channel = section(None, None, youtube_showcase(lang, prefix, description))
+        sections.append(f'<div class="channel-contact">{channel}{contact}</div>')
+    else:
+        sections.append(contact)
     body = "\n".join([
         header(lang=lang, prefix=prefix, current=key),
         '<main id="main" class="cu-main">',

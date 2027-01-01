@@ -163,6 +163,16 @@ section:target > h2 { background: var(--cu-selected); }
 }
 .channel picture img { width: 100%; }
 .channel .series li { grid-template-columns: 26% minmax(0, 1fr); }
+@media (min-width: 651px) {
+  .channel-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .channel-contact .channel { grid-template-columns: 29% minmax(0, 1fr); }
+  .channel-contact p { text-wrap: balance; }
+  .channel-contact .buttons { column-gap: 10px; }
+}
 @media (max-width: 650px) {
   .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .showcase { grid-column: 1 / -1; aspect-ratio: 1.5; width: 100%; }
