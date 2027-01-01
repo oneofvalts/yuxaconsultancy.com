@@ -73,7 +73,7 @@
       const wide = small ? 34 : 56;
       for (let tries = width * height / (size * 11); tries > 0; tries--) {
         const x = random() * width, y = random() * height, room = space(x, y);
-        if (room < minRoom) continue;
+        if (room < minRoom || Math.min(x, width - x, y, height - y) < reach + 3) continue;
         // In a narrow place they keep further apart, so as not to form a line.
         const apart = reach + between + Math.max(0, wide - room) * 0.85;
         const gx = Math.min(across - 1, x / bin | 0);
@@ -98,7 +98,7 @@
         }
         if (crowded) continue;
         const sym = {
-          size, reach, x, y, homeX: x, homeY: y,
+          size, reach, x, y,
           vx: 0, vy: 0, turn: 0, twist: 0, glow: 0,
           tilt: (random() - 0.5) * 0.6, phase: random() * 7, pace: 0.25 + random() * 0.3,
           strength: (small ? 0.4 : 0.33) - size / 200,
@@ -175,7 +175,58 @@
   const pointer = { x: 0, y: 0, there: 0, grip: 0, cx: 0, cy: 0 };
   const BODY = 74, REACH = 250;
 
-  function move(dt, t, tempo) {
+  // Reflect the velocity normal to the edge, keeping the tangential motion.
+  function contain(s) {
+    const radius = s.reach + 3;
+    if (s.x < radius || s.x > width - radius) {
+      s.x = clamp(s.x, radius, width - radius);
+      s.vx = s.x === radius ? Math.abs(s.vx) : -Math.abs(s.vx);
+    }
+    if (s.y < radius || s.y > height - radius) {
+      s.y = clamp(s.y, radius, height - radius);
+      s.vy = s.y === radius ? Math.abs(s.vy) : -Math.abs(s.vy);
+    }
+
+    // The nearest point on the reading column, including its bottom corners
+    // and both sides of the strip below the mobile navigation.
+    const dx = s.x - clamp(s.x, left, right);
+    let dy = Math.max(0, s.y - endY);
+    if (s.y > gapY && s.y < startY) {
+      dy = s.y - (s.y < (startY + gapY) / 2 ? gapY : startY);
+    }
+    const distance = Math.hypot(dx, dy);
+    if (distance >= radius + 4 || !distance) return;
+    const nx = dx / distance, ny = dy / distance;
+    const overlap = radius + 4 - distance;
+    s.x += nx * overlap;
+    s.y += ny * overlap;
+    const inward = Math.min(0, s.vx * nx + s.vy * ny);
+    s.vx -= 2 * inward * nx;
+    s.vy -= 2 * inward * ny;
+  }
+
+  // Equal masses exchange normal velocity on impact. Separate the circles
+  // even when they are already moving apart, without giving a second kick.
+  function collide(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const gap = a.reach + b.reach + 8;
+    if (dx * dx + dy * dy >= gap * gap) return;
+    const distance = Math.hypot(dx, dy);
+    const nx = distance ? dx / distance : 1, ny = distance ? dy / distance : 0;
+    const shift = (gap - distance) / 2;
+    a.x -= nx * shift;
+    a.y -= ny * shift;
+    b.x += nx * shift;
+    b.y += ny * shift;
+    const closing = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+    if (closing <= 0) return;
+    a.vx -= closing * nx;
+    a.vy -= closing * ny;
+    b.vx += closing * nx;
+    b.vy += closing * ny;
+  }
+
+  function move(dt, tempo) {
     const p = pointer, goalY = p.y + scrollY;
     if (p.grip < 0.02) [p.cx, p.cy] = [p.x, goalY];
     p.grip += (p.there - p.grip) * ease(dt, 0.25);
@@ -188,41 +239,13 @@
     uy *= brake;
 
     const near = symbols.filter(s => s.y > top - 90 && s.y < top + tall + 90);
-    near.sort((a, b) => a.y - b.y);
-    const span = near.reduce((m, s) => Math.max(m, s.reach), 0) * 2 + 9;
-    for (let i = 0; i < near.length; i++) {
-      const s = near[i];
-      // The current is that of a stream function, so it gathers the symbols
-      // nowhere. A light pull keeps each one near its place.
-      const a = Math.cos(0.0058 * s.x + 0.0041 * s.y + 0.23 * t);
-      const b = Math.cos(-0.0035 * s.x + 0.0069 * s.y - 0.19 * t + 2);
-      const c = Math.cos(0.0023 * s.x - 0.0029 * s.y + 0.14 * t + 4);
-      let u = tempo * (6.5 * a + 9.8 * b - 8.6 * c + 0.09 * (s.homeX - s.x));
-      let v = tempo * (-9.2 * a + 5 * b - 6.8 * c + 0.09 * (s.homeY - s.y));
-
-      // Ease away from the document.
-      const need = s.reach + 8, d = space(s.x, s.y);
-      if (d < need) {
-        const gx = space(s.x + 4, s.y) - space(s.x - 4, s.y);
-        const gy = space(s.x, s.y + 4) - space(s.x, s.y - 4);
-        const push = (need - d) * 2.4 / (Math.hypot(gx, gy) || 1);
-        u += gx * push;
-        v += gy * push;
-      }
-
-      // They keep out of one another's way.
-      for (const step of [-1, 1]) {
-        for (let j = i + step; j >= 0 && j < near.length; j += step) {
-          const o = near[j], ey = s.y - o.y;
-          if (Math.abs(ey) >= span) break;
-          const ex = s.x - o.x, gap = s.reach + o.reach + 9;
-          const ee = ex * ex + ey * ey;
-          if (ee >= gap * gap) continue;
-          const e = Math.sqrt(ee) || 1;
-          u += ex / e * (gap - e) * 2.4;
-          v += ey / e * (gap - e) * 2.4;
-        }
-      }
+    // Independent random impulses with drag give smooth Brownian paths.
+    // Keep the velocity variance the same at idle and pointer frame rates.
+    const decay = Math.exp(-dt / 1.1);
+    const noise = 6.5 * Math.sqrt(12 * (1 - decay * decay));
+    for (const s of near) {
+      s.vx = decay * s.vx + noise * (Math.random() - 0.5);
+      s.vy = decay * s.vy + noise * (Math.random() - 0.5);
 
       // The flow around a cylinder that moves through still water, with a slight
       // push outwards so that nothing rests under the pointer.
@@ -233,23 +256,37 @@
         fade = p.grip * (1 - r / REACH) ** 2;
         const flow = 0.95 * fade * BODY * BODY / Math.max(rr, BODY * BODY);
         const along = 2 * (ux * dx + uy * dy) / (rr || 1);
-        u += flow * (along * dx - ux) + dx / r * 150 * fade;
-        v += flow * (along * dy - uy) + dy / r * 150 * fade;
+        const response = ease(dt, 0.35);
+        s.vx += response * (flow * (along * dx - ux) + dx / r * 36 * fade);
+        s.vy += response * (flow * (along * dy - uy) + dy / r * 36 * fade);
         s.twist += (ux * dy - uy * dx) / r * fade * 0.006 * dt * 34 / s.size;
       }
 
       // They brighten as it comes near.
       s.glow += (Math.min(1, 2.2 * fade) - s.glow) * ease(dt, 0.3);
 
-      const drag = ease(dt, 0.3);
-      s.vx += (u - s.vx) * drag;
-      s.vy += (v - s.vy) * drag;
+      const limit = 16 + 28 * s.glow;
+      const speed = Math.hypot(s.vx, s.vy);
+      if (speed > limit) {
+        s.vx *= limit / speed;
+        s.vy *= limit / speed;
+      }
       s.twist -= (s.twist * 1.6 + s.turn * 0.9) * dt;
       s.turn += s.twist * dt;
+      s.x += s.vx * dt * tempo;
+      s.y += s.vy * dt * tempo;
+      contain(s);
     }
-    for (const s of near) {
-      s.x += s.vx * dt;
-      s.y += s.vy * dt;
+
+    // Sort vertically so each nearby pair is tested just once.
+    near.sort((a, b) => a.y - b.y);
+    const span = near.reduce((m, s) => Math.max(m, s.reach), 0) * 2 + 8;
+    for (let i = 0; i < near.length; i++) {
+      const a = near[i];
+      for (let j = i + 1; j < near.length && near[j].y - a.y < span; j++) {
+        collide(a, near[j]);
+      }
+      contain(a);
     }
   }
 
@@ -285,7 +322,7 @@
     last = now;
     tempo += ((quiet < REST ? 1 : 0) - tempo) * ease(dt, 1.2);
     clock += dt * tempo;
-    move(dt, clock, tempo);
+    move(dt, tempo);
     draw(clock);
     if (quiet > REST && tempo < 0.01) {
       cancelAnimationFrame(frame);
