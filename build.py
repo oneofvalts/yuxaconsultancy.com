@@ -873,10 +873,6 @@ def rhythm_body(spec, lang, page, w, prefix):
         f'<span class="platform">{t(w["platform"])}</span></div>',
         f'<p class="lead">{t(w["lead"])}</p>'
         f'<div class="plate">{cover_img(spec["cover"], w["cover_alt"], prefix)}</div>',
-        '<figure class="rhythm-sample">',
-        f'<figcaption id="sample">{t(w["sample"])}</figcaption>'
-        f'<audio controls preload="none" aria-labelledby="sample" src="{prefix}{spec["audio"]}"></audio>'
-        '</figure>',
         section(ids["features"], t(w["free"]), f'<div class="columns">{features}</div>'),
         section(
             "usta", t(w["usta"]),

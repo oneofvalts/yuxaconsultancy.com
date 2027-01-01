@@ -2213,7 +2213,6 @@ RITIM_APP = {
     "cover": "assets/ritim-kasik/spoons.jpg",
     "image": "assets/ritim-kasik/preview.jpg",
     "privacy_path": "ritim-kasik/privacy/",
-    "audio": "assets/ritim-kasik/tik-ti-ki.mp3",
     "pages": {
         "tr": {
             "path": "ritim-kasik/",
@@ -2239,7 +2238,6 @@ RITIM_APP = {
             "platform": "<span><span lang=\"en\">Android</span> 8.0 ve üzeri</span>",
             "cover_alt": "Sol ve sağ el için birer çift şimşir kaşık",
             "terms_link": "Kullanım koşulları",
-            "sample": "İki elle Tık-tı-kı",
             "free": "Ücretsiz özellikler",
             "features": [
                 (
@@ -2302,7 +2300,6 @@ RITIM_APP = {
             "platform": "Android 8.0 or later",
             "cover_alt": "Two pairs of boxwood spoons, one for each hand",
             "terms_link": "Terms of service (Turkish)",
-            "sample": "Tık-tı-kı with both hands",
             "free": "Free features",
             "features": [
                 (
@@ -2366,7 +2363,6 @@ RITIM_APP = {
             "platform": "Android 8.0 ou version ultérieure",
             "cover_alt": "Deux paires de cuillères en buis, une pour chaque main",
             "terms_link": "Conditions d’utilisation (turc)",
-            "sample": "Tık-tı-kı à deux mains",
             "free": "Fonctions gratuites",
             "features": [
                 (
