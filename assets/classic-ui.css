@@ -1,0 +1,258 @@
+/* Classic UI typography, colours and controls. */
+@font-face {
+  font-family: 'Monaspace Neon';
+  src: url('./fonts/MonaspaceNeon-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Monaspace Neon';
+  src: url('./fonts/MonaspaceNeon-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+.classic-ui {
+  --cu-paper: #fff;
+  --cu-ink: #111;
+  --cu-muted: #555;
+  --cu-line: #ddd;
+  --cu-rule: #aaa;
+  --cu-heading: #eee;
+  --cu-stripe: #f8f8f8;
+  --cu-hover: #eaeaea;
+  --cu-link: #143f7d;
+  --cu-selected: #e6eef9;
+  --cu-sans: Arial, sans-serif;
+  --cu-serif: 'Times New Roman', serif;
+  --cu-mono: 'Monaspace Neon', monospace;
+  --cu-edge: clamp(6px, 1.2vw, 12px);
+  font: 9pt/1.35 var(--cu-sans);
+  color: var(--cu-ink);
+  background: var(--cu-paper);
+  color-scheme: light;
+}
+.classic-ui[data-theme='dark'] {
+  --cu-paper: #191919;
+  --cu-ink: #eee;
+  --cu-muted: #bbb;
+  --cu-line: #393939;
+  --cu-rule: #686868;
+  --cu-heading: #2c2c2c;
+  --cu-stripe: #202020;
+  --cu-hover: #353535;
+  --cu-link: #aecfff;
+  --cu-selected: #25384e;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .classic-ui:not([data-theme="light"]) {
+    --cu-paper: #191919;
+    --cu-ink: #eee;
+    --cu-muted: #bbb;
+    --cu-line: #393939;
+    --cu-rule: #686868;
+    --cu-heading: #2c2c2c;
+    --cu-stripe: #202020;
+    --cu-hover: #353535;
+    --cu-link: #aecfff;
+    --cu-selected: #25384e;
+    color-scheme: dark;
+  }
+}
+.classic-ui,
+.classic-ui * {
+  box-sizing: border-box;
+}
+.classic-ui [hidden] {
+  display: none !important;
+}
+.classic-ui :where(body, h1, h2, h3, h4, p, pre, dl, dd, button, input, select, textarea) {
+  margin: 0;
+}
+.classic-ui :where(h1, h2, h3, h4) {
+  font: bold 10pt/1.3 var(--cu-serif);
+  overflow-wrap: anywhere;
+}
+.classic-ui :where(p, .cu-prose) {
+  font: 10pt/1.45 var(--cu-serif);
+  max-width: 105ch;
+}
+.classic-ui :where(p + p) {
+  margin-top: 6px;
+}
+.classic-ui :where(code, pre, samp, kbd) {
+  font: 9pt/18px var(--cu-mono);
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+.classic-ui strong code {
+  font-weight: 600;
+}
+
+/* Plain text actions. Use .cu-button for a boxed form action. */
+.classic-ui :where(button, select) {
+  font: 9pt/1.35 var(--cu-sans);
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 0;
+}
+.classic-ui button {
+  background: none;
+  border: 0;
+  padding: 1px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.classic-ui :is(a, button, summary) {
+  text-decoration: none;
+}
+.classic-ui :where(a, button, summary) {
+  color: var(--cu-link);
+}
+.classic-ui :is(a, button:enabled, summary):hover {
+  color: var(--cu-link);
+}
+.classic-ui :focus-visible {
+  outline: 1px dotted var(--cu-ink);
+  outline-offset: 2px;
+}
+.classic-ui :is([aria-current], [aria-pressed="true"]) {
+  font-weight: bold;
+}
+.classic-ui :disabled {
+  cursor: default;
+  color: var(--cu-muted);
+}
+.classic-ui select,
+.classic-ui .cu-button {
+  padding: 2px 8px;
+  background: var(--cu-heading);
+  border: 1px solid var(--cu-rule);
+  cursor: pointer;
+  min-height: 22px;
+  text-align: center;
+}
+.classic-ui :is(select, .cu-button):enabled:hover {
+  border-color: var(--cu-ink);
+}
+.classic-ui select:focus {
+  outline: 1px solid var(--cu-link);
+  outline-offset: 0;
+}
+.classic-ui summary {
+  list-style: none;
+  cursor: pointer;
+}
+.classic-ui summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Page and navigation. */
+.classic-ui .cu-page {
+  padding: clamp(6px, 1vw, 10px) var(--cu-edge) 0;
+}
+.classic-ui .cu-main {
+  padding: 9px var(--cu-edge) 14px;
+  min-width: 0;
+}
+.classic-ui :where(.cu-bar, .cu-row, .cu-heading) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+  min-width: 0;
+}
+.classic-ui .cu-bar {
+  padding: 5px var(--cu-edge);
+  background: var(--cu-heading);
+  border-bottom: 1px solid var(--cu-rule);
+  gap: 3px 15px;
+}
+.classic-ui .cu-bar a {
+  color: inherit;
+}
+.classic-ui .cu-bar a:hover {
+  color: var(--cu-link);
+}
+.classic-ui .cu-push {
+  margin-left: auto;
+}
+.classic-ui .cu-heading {
+  align-items: baseline;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--cu-rule);
+}
+
+.classic-ui table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+}
+.classic-ui :where(th, td) {
+  height: 23px;
+  vertical-align: middle;
+  padding: 2px 9px;
+}
+.classic-ui thead th {
+  border-block: 1px solid var(--cu-rule);
+  background: var(--cu-heading);
+  font-weight: bold;
+  white-space: nowrap;
+}
+.classic-ui tbody :is(th, td) {
+  border-bottom: 1px solid var(--cu-line);
+  overflow-wrap: anywhere;
+}
+.classic-ui tbody tr:nth-child(even) {
+  background: var(--cu-stripe);
+}
+.classic-ui tbody tr:hover {
+  background: var(--cu-hover);
+}
+
+@media (max-width: 730px) {
+  .classic-ui .cu-main {
+    padding: 6px 0;
+  }
+  .classic-ui :is(.cu-bar, .cu-row, .cu-heading) {
+    gap: 4px 9px;
+  }
+  .classic-ui :where(th, td) {
+    padding-inline: 5px;
+  }
+}
+@media (pointer: fine) and (forced-colors: none) {
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar-button {
+    display: none;
+  }
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar-track,
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar-corner {
+    background: var(--cu-stripe);
+  }
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar-thumb {
+    min-width: 28px;
+    min-height: 28px;
+    border: 2px solid transparent;
+    background-color: #858585;
+    background-clip: padding-box;
+  }
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--cu-muted);
+  }
+  :is(.classic-ui, .classic-ui *)::-webkit-scrollbar-thumb:active {
+    background-color: var(--cu-ink);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    :is(.classic-ui, .classic-ui *) {
+      scrollbar-width: thin;
+      scrollbar-color: #858585 var(--cu-stripe);
+    }
+  }
+}

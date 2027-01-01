@@ -4,7 +4,9 @@
   const system = matchMedia("(prefers-color-scheme: dark)");
   const toggle = document.querySelector(".theme-toggle");
   const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  const sync = () => {
+    toggle.textContent = dark() ? toggle.dataset.light : toggle.dataset.dark;
+  };
   toggle.hidden = false;
   sync();
   system.addEventListener("change", sync);

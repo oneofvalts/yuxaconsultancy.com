@@ -64,7 +64,12 @@ PAGES = {
         "skip": "İçeriğe geç",
         "home": "Ana sayfa",
         "back": "Ana sayfaya dön",
-        "theme_toggle": "Koyu veya açık temaya geç",
+        "theme_toggle": ("Koyu tema", "Açık tema"),
+        "menu": "Menü",
+        "columns": ("Alan", "Neler yapıyoruz?", "Bölümler"),
+        "artwork": ("Çizimleri ve fotoğrafları göster", "Çizimleri ve fotoğrafları gizle"),
+        "illustration": ("Görseli göster", "Görseli gizle"),
+        "motion": ("Simgeleri durdur", "Simgeleri hareket ettir"),
         "viewer": {"close": "Kapat", "prev": "Önceki fotoğraf", "next": "Sonraki fotoğraf"},
         "ids": {
             "maths": "matematik",
@@ -81,7 +86,7 @@ PAGES = {
             ("contact", "İletişim"),
         ],
         "opening": {
-            "title": "{maths},<br>{computing}<br>ve {art}",
+            "title": "{maths}, {computing} ve {art}",
             "fields": {
                 "maths": "Matematik",
                 "computing": "bilgisayar bilimleri",
@@ -119,7 +124,12 @@ PAGES = {
         "skip": "Skip to content",
         "home": "Home",
         "back": "Back to the home page",
-        "theme_toggle": "Switch between dark and light theme",
+        "theme_toggle": ("Dark mode", "Light mode"),
+        "menu": "Menu",
+        "columns": ("Field", "What we do", "Sections"),
+        "artwork": ("Show drawings and photographs", "Hide drawings and photographs"),
+        "illustration": ("Show illustration", "Hide illustration"),
+        "motion": ("Pause symbols", "Resume symbols"),
         "viewer": {"close": "Close", "prev": "Previous photo", "next": "Next photo"},
         "ids": {
             "maths": "mathematics",
@@ -136,7 +146,7 @@ PAGES = {
             ("contact", "Contact"),
         ],
         "opening": {
-            "title": "{maths},<br>{computing}<br>and {art}",
+            "title": "{maths}, {computing} and {art}",
             "fields": {
                 "maths": "Mathematics",
                 "computing": "computer science",
@@ -175,7 +185,12 @@ PAGES = {
         "skip": "Aller au contenu",
         "home": "Accueil",
         "back": "Retour à l’accueil",
-        "theme_toggle": "Basculer entre le thème sombre et le thème clair",
+        "theme_toggle": ("Mode sombre", "Mode clair"),
+        "menu": "Menu",
+        "columns": ("Domaine", "Nos activités", "Rubriques"),
+        "artwork": ("Afficher les dessins et les photos", "Masquer les dessins et les photos"),
+        "illustration": ("Afficher l’illustration", "Masquer l’illustration"),
+        "motion": ("Suspendre les symboles", "Animer les symboles"),
         "viewer": {"close": "Fermer", "prev": "Photo précédente", "next": "Photo suivante"},
         "ids": {
             "maths": "mathematiques",
@@ -192,7 +207,7 @@ PAGES = {
             ("contact", "Contact"),
         ],
         "opening": {
-            "title": "{maths},<br>{computing}<br>et {art}",
+            "title": "{maths}, {computing} et {art}",
             "fields": {
                 "maths": "Mathématiques",
                 "computing": "informatique",
@@ -376,7 +391,6 @@ TEAM = [
 MATHS = {
     "person": "Abdullah Uyu",
     "drawing": "configuration.svg",
-    "ornament": "cardioid",
     "image": "assets/og.png",
     "booking": True,
     "show_youtube": True,
@@ -799,7 +813,6 @@ MATHS = {
 COMPUTING = {
     "person": "Abdullah Uyu",
     "panel": "automaton",
-    "ornament": "rule110",
     "image": "assets/og.png",
     "booking": True,
     "apps": ["ritim", "kasik"],
@@ -1128,7 +1141,6 @@ ART = {
         "en": "Hand-carved wooden piece: {}",
         "fr": "Pièce en bois sculptée à la main : {}",
     },
-    "ornament": "rings",
     "image": "assets/og-art.jpg",
     "booking": False,
     "show_kasik_callout": True,
@@ -2109,7 +2121,7 @@ KASIK_PRIVACY = {
                 "2. Local On-Device Storage",
                 [
                     (
-                        "Your saved spoon designs (<code>saved_designs.json</code>) and "
+                        "Your saved spoon designs (<span class='filename'>saved_designs.json</span>) and "
                         "interface preferences (language, theme, active parameters) are stored "
                         "strictly in your device’s private application storage. If you have "
                         "Android Backup enabled on your device, Android may back up those local "
@@ -2189,7 +2201,7 @@ KASIK_PRIVACY = {
                 "2. Cihaz İçi Yerel Depolama",
                 [
                     (
-                        "Kaydettiğiniz kaşık tasarımları (<code>saved_designs.json</code>) ve "
+                        "Kaydettiğiniz kaşık tasarımları (<span class='filename'>saved_designs.json</span>) ve "
                         "arayüz tercihleriniz (dil, tema, etkin ölçüler) yalnızca cihazınızın "
                         "özel uygulama depolama alanında saklanır. Cihazınızda Android Yedekleme "
                         "etkinse, sistem ayarlarınıza bağlı olarak bu yerel tasarım ve tercih "
