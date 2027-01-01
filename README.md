@@ -47,10 +47,12 @@ python3 build.py
 
 ## The drifting symbols
 
-`assets/symbols.js` draws symbols from Lean source code around the reading column on the home, work and app pages. On narrow screens they drift in the space under the navigation. Each symbol changes direction independently, bounces off other symbols and the edges, and moves aside for the pointer.
+`assets/symbols.js` draws symbols from Lean source code around the reading column on the home, work and app pages. On narrow screens they drift in the space under the navigation.
+
+The script reads the ink of each glyph once per layout. As the symbols turn, their collision tests use the same rotated strokes that appear on screen. The drift slows in narrow spaces and gentle contacts lose energy. An approaching pointer can nudge symbols away. A stationary or retreating pointer only lights them up.
 
 - The canvas is part of the page and scrolls with it, so scrolling costs no script time.
-- The drift runs at thirty steps a second, at sixty near a moving pointer, and stops 45 seconds after the last movement.
+- The canvas redraws up to about thirty times a second, or sixty near a moving pointer. The drift settles after 45 seconds of inactivity.
 - Readers who ask their system for less motion see the symbols standing still. Without scripts there are none.
 
 To change the symbols, edit the list at the top of the script and make their font again. This needs fontTools, brotli and the TeX Live copy of IBM Plex Math.
