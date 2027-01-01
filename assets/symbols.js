@@ -7,10 +7,14 @@
   const SYMBOLS = ("λ ∀ ∃ → ⊢ ∧ ∨ ¬ ↔ ⟨_⟩ := λ ∀ ∃ → ↦ ∈ ≠ ∘ ≤ ⊆ ∪ ∩ ∅ ≃ ≅ ≡ ℕ ℤ ℚ ℝ ℂ "
     + "λ ∑ ∏ ∂ Π Σ ⊤ ⊥ ⊓ ⊔ ∞ α β γ ε φ ψ ω π ⊗ ⊕").split(" ");
   const FONT = '"Lean symbols"';
-  const CELL = 8; // of the map of empty space, in pixels
   const REST = 45e3; // the drift stops when nobody has moved for this long
 
-  const main = document.querySelector("main");
+  const page = document.querySelector(".cu-page");
+  const toggle = document.querySelector(".motion-toggle");
+  let paused = false;
+  try {
+    paused = localStorage.getItem("yuxa-symbols") === "paused";
+  } catch {}
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(pointer: coarse)");
   const layer = document.createElement("div");
@@ -23,7 +27,7 @@
 
   let width = 0, height = 0; // of the page
   let top = 0, tall = 0, scale = 1; // of the canvas
-  let columns = 0, rows = 0, room; // the map: distance to the nearest content
+  let left, right, startY, endY, gapY; // edges of the reading area
   let symbols = [];
 
   const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
@@ -40,91 +44,28 @@
     };
   }
 
-  // Mark every line of text, every picture and every rule between sections, then
-  // measure the way to them.
+  // Leave the entire reading column clear. On narrow screens there is a
+  // strip between the header and the text instead of two wide margins.
   function survey() {
-    columns = Math.ceil(width / CELL);
-    rows = Math.ceil(height / CELL);
-    const map = document.createElement("canvas");
-    map.width = columns;
-    map.height = rows;
-    const ink = map.getContext("2d", { willReadFrequently: true });
-    const page = new DOMMatrix([1 / CELL, 0, 0, 1 / CELL, 0, scrollY / CELL]);
-    ink.setTransform(page);
-    const mark = r => ink.fillRect(r.left, r.top, r.width, r.height);
-
-    const range = document.createRange();
-    for (const part of [main, document.querySelector("footer.site")]) {
-      const texts = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
-      while (texts.nextNode()) {
-        const { data, parentElement: box } = texts.currentNode;
-        if (!data.trim() || box.closest(".shelf")) continue;
-        range.selectNodeContents(texts.currentNode);
-        for (const line of range.getClientRects()) mark(line);
-      }
-      for (const thing of part.querySelectorAll(
-        ".btn, .ico, img, audio, select, .panel, .showcase, .drawing span")) {
-        mark(thing.getBoundingClientRect());
-      }
-      for (const box of [part, ...part.querySelectorAll("section, .service, .formats div")]) {
-        const { left, top: y, width: w } = box.getBoundingClientRect();
-        if (parseFloat(getComputedStyle(box).borderTopWidth)) ink.fillRect(left, y - CELL / 2, w, CELL);
-      }
-    }
-    // The index of the works slides along its column.
-    for (const shelf of main.querySelectorAll(".shelf")) {
-      const { left, width: w } = shelf.getBoundingClientRect();
-      const { top: y, height: h } = shelf.parentElement.getBoundingClientRect();
-      ink.fillRect(left, y, w, h);
-    }
-    // The knot leaves room in its loops: follow the string, not the frame.
-    for (const string of main.querySelectorAll("[data-tube]")) {
-      ink.setTransform(page.multiply(string.getScreenCTM()));
-      ink.lineWidth = string.dataset.tube;
-      ink.stroke(new Path2D(string.getAttribute("d")));
-    }
-    ink.setTransform(page);
-    ink.fillRect(0, -scrollY, width, main.offsetTop);
-
-    // Distances spread in two sweeps, down and back up.
-    const pixels = ink.getImageData(0, 0, columns, rows).data;
-    room = new Float32Array(columns * rows);
-    const near = CELL, far = CELL * Math.SQRT2;
-    for (let i = 0; i < room.length; i++) room[i] = pixels[4 * i + 3] > 25 ? 0 : 1e4;
-    const sweep = (i, back) => {
-      const x = i % columns, up = i - back * columns;
-      let d = room[i];
-      if (x > 0) d = Math.min(d, room[i - 1] + near);
-      if (x < columns - 1) d = Math.min(d, room[i + 1] + near);
-      if (up >= 0 && up < room.length) {
-        d = Math.min(d, room[up] + near);
-        if (x > 0) d = Math.min(d, room[up - 1] + far);
-        if (x < columns - 1) d = Math.min(d, room[up + 1] + far);
-      }
-      room[i] = d;
-    };
-    for (let i = 0; i < room.length; i++) sweep(i, 1);
-    for (let i = room.length - 1; i >= 0; i--) sweep(i, -1);
+    const bounds = page.getBoundingClientRect();
+    left = bounds.left;
+    right = bounds.right;
+    endY = bounds.bottom + scrollY;
+    const main = page.querySelector("main");
+    startY = main.getBoundingClientRect().top + scrollY;
+    gapY = startY - parseFloat(getComputedStyle(main).marginTop);
   }
 
-  // The distance from a point of the page to the nearest text or picture.
   function space(x, y) {
-    const u = clamp(x / CELL - 0.5, 0, columns - 1.01);
-    const v = clamp(y / CELL - 0.5, 0, rows - 1.01);
-    const i = v | 0, j = u | 0, a = u - j, b = v - i, k = i * columns + j;
-    return (room[k] * (1 - a) + room[k + 1] * a) * (1 - b)
-      + (room[k + columns] * (1 - a) + room[k + columns + 1] * a) * b;
+    const dx = Math.max(0, left - x, x - right);
+    const dy = Math.max(0, y - endY, Math.min(y - gapY, startY - y));
+    return Math.hypot(dx, dy);
   }
 
   // Fill the empty parts, the large symbols first and small ones between them.
   function arrange() {
     const random = dice(110);
-    const small = width < 720;
-    const zones = [...main.children].map(part => ({
-      end: part.getBoundingClientRect().bottom + scrollY,
-      opening: part.matches(".opening"),
-      part,
-    }));
+    const small = startY > gapY;
     const bin = 96;
     const across = Math.ceil(width / bin) || 1;
     const down = Math.ceil(height / bin) || 1;
@@ -132,9 +73,9 @@
     symbols = [];
     for (const size of small ? [24, 18, 13] : [36, 26, 19, 14]) {
       const reach = size * 0.46;
-      const between = size * 0.35 + (small ? 11 : 17);
-      const minRoom = small ? Math.max(reach + 13, 25) : Math.max(reach + 18, 32);
-      const wide = small ? 44 : 56;
+      const between = size * 0.35 + (small ? 8 : 17);
+      const minRoom = small ? reach + 8 : reach + 18;
+      const wide = small ? 34 : 56;
       for (let tries = width * height / (size * 11); tries > 0; tries--) {
         const x = random() * width, y = random() * height, room = space(x, y);
         if (room < minRoom) continue;
@@ -165,8 +106,7 @@
           size, reach, x, y, homeX: x, homeY: y,
           vx: 0, vy: 0, turn: 0, twist: 0, glow: 0,
           tilt: (random() - 0.5) * 0.6, phase: random() * 7, pace: 0.25 + random() * 0.3,
-          strength: 0.62 - size / 80,
-          zone: zones.find(z => y < z.end) || zones[zones.length - 1],
+          strength: (small ? 0.4 : 0.33) - size / 200,
         };
         symbols.push(sym);
         grid[gy * across + gx].push(sym);
@@ -175,7 +115,7 @@
     // Deal them from top to bottom, every symbol once before any returns.
     symbols.sort((a, b) => a.y - b.y);
     let deck = [];
-    symbols.forEach((s, i) => {
+    symbols.forEach(s => {
       if (!deck.length) {
         deck = [...SYMBOLS];
         for (let k = deck.length - 1; k > 0; k--) {
@@ -184,29 +124,18 @@
         }
       }
       s.sign = deck.pop();
-      s.hue = i % 3;
     });
   }
 
-  // Each symbol once, in the colours of the theme and of its part of the page.
+  // Cache each glyph once per size, in the muted ink of the current theme.
   function paint() {
     const ink = atlas.getContext("2d");
-    const hue = (part, name) => getComputedStyle(part).getPropertyValue(name).trim();
-    const colours = new Map();
-    const colour = ({ zone, hue: k }) => {
-      if (!colours.has(zone)) {
-        const field = zone.opening ? "" : hue(zone.part, "--field");
-        colours.set(zone, field ? [field, field, field]
-          : ["--accent", "--computing", "--art"].map(name => hue(zone.part, name)));
-      }
-      return colours.get(zone)[k];
-    };
+    const fill = getComputedStyle(page).getPropertyValue("--cu-muted").trim();
     const glyphs = new Map();
     let x = 0, y = 0, shelf = 0;
     atlas.width = 1024;
     for (const s of symbols) {
-      const fill = colour(s);
-      const key = `${s.sign}\0${s.size}\0${fill}`;
+      const key = `${s.sign}\0${s.size}`;
       let g = glyphs.get(key);
       if (!g) {
         ink.font = `${s.size * scale}px ${FONT}`;
@@ -276,11 +205,11 @@
       let u = tempo * (6.5 * a + 9.8 * b - 8.6 * c + 0.09 * (s.homeX - s.x));
       let v = tempo * (-9.2 * a + 5 * b - 6.8 * c + 0.09 * (s.homeY - s.y));
 
-      // Text and pictures are shores.
-      const need = s.reach + 13, d = space(s.x, s.y);
+      // Ease away from the document.
+      const need = s.reach + 8, d = space(s.x, s.y);
       if (d < need) {
-        const gx = space(s.x + CELL, s.y) - space(s.x - CELL, s.y);
-        const gy = space(s.x, s.y + CELL) - space(s.x, s.y - CELL);
+        const gx = space(s.x + 4, s.y) - space(s.x - 4, s.y);
+        const gy = space(s.x, s.y + 4) - space(s.x, s.y - 4);
         const push = (need - d) * 2.4 / (Math.hypot(gx, gy) || 1);
         u += gx * push;
         v += gy * push;
@@ -338,7 +267,7 @@
       if (!clear) continue;
       const angle = s.tilt + s.turn + 0.16 * Math.sin(s.pace * t + s.phase);
       const cos = Math.cos(angle), sin = Math.sin(angle);
-      pen.globalAlpha = clear * (s.strength + (0.95 - s.strength) * s.glow);
+      pen.globalAlpha = clear * (s.strength + (0.8 - s.strength) * s.glow);
       pen.setTransform(cos, sin, -sin, cos, s.x * scale, (s.y - top) * scale);
       pen.drawImage(atlas, s.sx, s.sy, s.w, s.h, -s.w / 2, -s.h / 2, s.w, s.h);
     }
@@ -371,7 +300,7 @@
 
   function wake() {
     stirred = performance.now();
-    if (!frame && !still.matches && symbols.length) {
+    if (!frame && !paused && !still.matches && symbols.length) {
       last = stirred;
       frame = requestAnimationFrame(tick);
     }
@@ -379,7 +308,8 @@
 
   let laidOut = "";
   function layOut() {
-    const size = [document.documentElement.clientWidth, document.body.offsetHeight];
+    survey();
+    const size = [document.documentElement.clientWidth, document.body.offsetHeight, startY, gapY, endY, innerHeight];
     if (laidOut === String(size)) return;
     laidOut = String(size);
     [width, height] = size;
@@ -391,11 +321,9 @@
     canvas.style.height = `${tall}px`;
     top = -1e9;
     follow();
-    survey();
     arrange();
     paint();
     draw(clock);
-    layer.classList.add("ready");
     wake();
   }
 
@@ -416,14 +344,27 @@
     await Promise.all([document.fonts.load(`20px ${FONT}`, "λ"), document.fonts.ready]);
     document.body.prepend(layer);
     layOut();
-    new ResizeObserver(changed).observe(document.body);
+    const observer = new ResizeObserver(changed);
+    observer.observe(document.body);
+    observer.observe(page);
     new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ["data-theme"] });
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
-    still.addEventListener("change", () => {
-      if (still.matches) cancelAnimationFrame(frame);
+    function syncMotion() {
+      toggle.hidden = still.matches;
+      toggle.textContent = paused ? toggle.dataset.resume : toggle.dataset.pause;
+      cancelAnimationFrame(frame);
       frame = 0;
       wake();
+    }
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      try {
+        localStorage.setItem("yuxa-symbols", paused ? "paused" : "playing");
+      } catch {}
+      syncMotion();
     });
+    still.addEventListener("change", syncMotion);
+    syncMotion();
     addEventListener("pointermove", event => {
       [pointer.x, pointer.y, pointer.there] = [event.clientX, event.clientY, 1];
       wake();
@@ -433,7 +374,7 @@
     addEventListener("pointercancel", gone, { passive: true });
     addEventListener("scroll", () => {
       scrolled = performance.now();
-      if (still.matches && follow()) draw(clock);
+      if ((paused || still.matches) && follow()) draw(clock);
       wake();
     }, { passive: true });
   }

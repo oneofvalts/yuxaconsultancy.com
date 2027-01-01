@@ -31,43 +31,6 @@ NBSP, NNBSP = "\u00a0", "\u202f"  # no-break space, narrow no-break space
 
 LANG_NAMES = {"tr": "Türkçe", "en": "English", "fr": "Français"}
 
-# Inline SVG controls and social marks.
-ICONS = {
-    "youtube": (
-        '<svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46'
-        'a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58'
-        'a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46'
-        'a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z'
-        'M9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>'
-    ),
-    "instagram": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<rect x="3" y="3" width="18" height="18" rx="5"/>'
-        '<circle cx="12" cy="12" r="4"/>'
-        '<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
-    ),
-    "tiktok": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M14.5 4v10.2a3.8 3.8 0 1 1-3-3.7"/>'
-        '<path d="M14.5 4c.9 2.4 2.7 4 5 4.3"/></svg>'
-    ),
-    "sun": (
-        '<svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true">'
-        '<circle cx="12" cy="12" r="4.2"/>'
-        '<path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6'
-        'M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>'
-    ),
-    "moon": (
-        '<svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg>'
-    ),
-    "menu": (
-        '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
-        '<path d="M3 6h18M3 12h18M3 18h18"/></svg>'
-    ),
-}
-
 # Pre-paint theme initializer (respects saved preference, falls back to prefers-color-scheme).
 THEME_INIT_SCRIPT = (
     '<script>try{var t=localStorage.getItem("yuxa-theme");'
@@ -156,13 +119,11 @@ def product_name(spec, slug: str, lang: str) -> str:
     return dict(zip(C.LANGS, spec["album_labels"][slug]))[lang]
 
 
-def cover_img(path: str, alt: str, prefix: str, eager: bool = False) -> str:
+def cover_img(path: str, alt: str, prefix: str) -> str:
     width, height = media_size(path)
     image = (
         f'<img src="{prefix}{path}" width="{width}" height="{height}" '
-        f'alt="{esc(alt)}" decoding="async"'
-        + (' fetchpriority="high"' if eager else ' loading="lazy"')
-        + ">"
+        f'alt="{esc(alt)}" decoding="async" loading="lazy">'
     )
     webp = Path(path).with_suffix(".webp")
     if (ROOT / webp).is_file():
@@ -251,18 +212,14 @@ def document(
     ]
     head += [
         '<meta name="twitter:card" content="summary_large_image">',
-        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222524">',
-        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf7">',
+        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191919">',
+        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">',
         f'<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">',
         THEME_INIT_SCRIPT,
     ]
-    for font in ("Go-Regular", "Go-Medium", "Tinos-Bold"):
-        head.append(
-            f'<link rel="preload" href="{prefix}assets/fonts/{font}.woff2" as="font" '
-            'type="font/woff2" crossorigin>'
-        )
-    head.append(f'<link rel="stylesheet" href="{prefix}{asset("assets/style.css")}">')
+    for stylesheet in ("assets/classic-ui.css", "assets/style.css"):
+        head.append(f'<link rel="stylesheet" href="{prefix}{asset(stylesheet)}">')
     head += [f'<script src="{prefix}{asset(path)}" defer></script>' for path in scripts]
     if jsonld:
         webpage = {
@@ -284,10 +241,10 @@ def document(
             + "</script>"
         )
     head_html = "\n".join(head)
-    cls = f' class="{page_class}"' if page_class else ""
+    cls = f"classic-ui {page_class}".rstrip()
     return (
-        f'<!doctype html>\n<html lang="{lang}"{cls}>\n<head>\n{head_html}\n</head>\n'
-        f"<body>\n{body}\n</body>\n</html>\n"
+        f'<!doctype html>\n<html lang="{lang}" class="{cls}">\n<head>\n{head_html}\n</head>\n'
+        f'<body>\n<div class="cu-page">\n{body}\n</div>\n</body>\n</html>\n'
     )
 
 
@@ -325,32 +282,28 @@ def header(*, lang, prefix, current):
             mark = ' aria-current="true"'
         sections.append(f'<a href="{href}"{mark}>{label}</a>')
 
+    home_mark = ' aria-current="page"' if current == "home" else ""
     return (
         f'<a class="skip" href="#main">{page["skip"]}</a>\n'
-        '<header class="site"><div class="wrap">\n'
-        f'<a class="wordmark" href="{home}" aria-label="YUXA Consultancy">'
-        'YUXA<span> Consultancy</span></a>\n'
-        f'<button class="menu-toggle" type="button" aria-label="{page["nav_label"]}" '
-        f'aria-controls="navigation" aria-expanded="false" hidden>{ICONS["menu"]}</button>\n'
-        f'<nav id="navigation" class="sections" aria-label="{page["nav_label"]}">{"".join(sections)}</nav>\n'
-        "</div></header>"
+        '<header class="site cu-bar">\n'
+        f'<a href="{home}"{home_mark}>YUXA Consultancy</a>\n'
+        f'<button class="menu-toggle cu-push" type="button" aria-controls="navigation" '
+        f'aria-expanded="false" hidden>{page["menu"]}</button>\n'
+        f'<nav id="navigation" class="cu-row" aria-label="{page["nav_label"]}">{"".join(sections)}</nav>\n'
+        "</header>"
         + inline_script("site.js")
     )
 
 
 def contact_buttons(page, *, email_label, subject=None, booking=True, email_addr=None):
-    """WhatsApp, optional call scheduling, and e-mail buttons."""
+    """WhatsApp, optional call scheduling, and e-mail links."""
     links = []
     if C.WHATSAPP_LINK:
-        links.append((link(C.WHATSAPP_LINK), page["cta_whatsapp"], True))
+        links.append((C.WHATSAPP_LINK, page["cta_whatsapp"]))
     if booking:
-        target = C.BOOKING_LINK or mailto(page["book_subject"], email_addr)
-        links.append((link(target), page["cta_book"], not links))
-    links.append((f'href="{mailto(subject or page["mail_subject"], email_addr)}"', email_label, not links))
-    items = "".join(
-        f'<a class="btn{" primary" if primary else ""}" {attrs}><span>{label}</span></a>'
-        for attrs, label, primary in links
-    )
+        links.append((C.BOOKING_LINK or mailto(page["book_subject"], email_addr), page["cta_book"]))
+    links.append((mailto(subject or page["mail_subject"], email_addr), email_label))
+    items = "".join(f'<a {link(target)}>{label}</a>' for target, label in links)
     return f'<div class="buttons">{items}</div>'
 
 
@@ -359,7 +312,7 @@ def section(anchor, title, *parts, cls=""):
     if cls:
         attrs += f' class="{cls}"'
     heading = f"<h2>{title}</h2>" if title else ""
-    return "\n".join([f'<section{attrs}><div class="wrap">', heading, *parts, "</div></section>"])
+    return "\n".join([f'<section{attrs}>', heading, *parts, "</section>"])
 
 
 def footer(*, lang, prefix, current):
@@ -378,22 +331,27 @@ def footer(*, lang, prefix, current):
             f'<a href="{target}" hreflang="{code}" lang="{code}" '
             f'title="{LANG_NAMES[code]}"{mark}>{code.upper()}</a>'
         )
-    theme_btn = (
-        f'<button type="button" class="theme-toggle" hidden '
-        f'aria-label="{esc(page["theme_toggle"])}" title="{esc(page["theme_toggle"])}">'
-        f'{ICONS["sun"]}{ICONS["moon"]}</button>'
-    )
+    motion = ""
+    if translated:
+        pause, resume = page["motion"]
+        motion = (
+            f'<button type="button" class="motion-toggle" hidden '
+            f'data-pause="{pause}" data-resume="{resume}">{pause}</button>'
+        )
     social = "".join(
-        f'<li><a {link(href, "noopener me")}>{ICONS[key]}<span>{name}</span></a></li>'
-        for key, name, _, href in C.SOCIAL
+        f'<li><a {link(href, "noopener me")}>{name}</a></li>'
+        for _, name, _, href in C.SOCIAL
     )
-    social_html = f'<ul class="social">{social}</ul>' if social else ""
+    social_html = f'<ul class="social cu-row">{social}</ul>' if social else ""
+    dark, light = page["theme_toggle"]
     return (
-        '<footer class="site"><div class="wrap">'
-        f'<p class="copyright">{typo(lang, page["footer"])}</p>{social_html}'
-        f'<div class="settings">'
-        f'<nav class="langs" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
-        f'{theme_btn}</div></div></footer>'
+        '<footer class="site cu-row">'
+        f'<span class="copyright">{typo(lang, page["footer"])}</span>{social_html}'
+        f'<div class="settings cu-row cu-push">'
+        f'<nav class="langs cu-row" aria-label="Dil, Language, Langue">{"".join(langs)}</nav>'
+        f'{motion}<button type="button" class="theme-toggle" hidden '
+        f'data-dark="{dark}" data-light="{light}"></button>'
+        '</div></footer>'
         + inline_script("theme.js")
     )
 
@@ -414,27 +372,37 @@ def service_groups(offers, t):
     return "".join(groups)
 
 
-def youtube_showcase(lang, prefix):
+def illustrations(lang, content, *, collection=False):
+    """Keep the illustrations available on request, including without scripts."""
+    show, hide = C.PAGES[lang]["artwork" if collection else "illustration"]
+    return (
+        '<details class="illustrations">'
+        f'<summary><span>{show}</span><span>{hide}</span></summary>'
+        f'<div class="{"plates" if collection else "plate"}">{content}</div></details>'
+    )
+
+
+def channel_art(lang, prefix):
+    yt = C.YOUTUBE
+    banner = cover_img(yt["banner"], yt["pages"][lang]["banner_alt"], prefix)
+    return f'<a {link(yt["url"], "me")}>{banner}</a>'
+
+
+def youtube_showcase(lang, content):
     yt = C.YOUTUBE
     w = yt["pages"][lang]
-    t = lambda s: typo(lang, s)  # noqa: E731
     return (
-        '<div class="channel">'
-        f'<a {link(yt["url"], "me")} tabindex="-1" aria-hidden="true">'
-        f'{cover_img(yt["banner"], w["banner_alt"], prefix)}</a>'
-        '<div>'
-        f'<h2>{t(w["title"])}</h2>'
-        f'<p>{t(w["lead"])}</p>'
-        f'<a class="action" {link(yt["url"], "me")}>{ICONS["youtube"]}{t(w["cta"])}</a>'
-        "</div></div>"
+        '<div class="section-bar">'
+        f'<h2>{typo(lang, w["title"])}</h2>'
+        f'<a class="cu-push" {link(yt["url"], "me")}>{typo(lang, w["cta"])}</a>'
+        f'</div>{content}'
     )
 
 
 def contact_section(anchor, title, buttons, *, lead="", back=""):
-    """The way to reach us: the words on one side, the buttons on the other."""
     lead = lead and f"<p>{lead}</p>"
-    words = f"<div><h2>{title}</h2>{lead}</div>"
-    return section(anchor, None, words, f"<div>{buttons}{back}</div>", cls="contact")
+    return section(anchor, None, f'<div class="section-bar"><h2>{title}</h2>{back}</div>',
+                   lead, buttons, cls="contact")
 
 
 # Structured data: one node per thing, linked by @id across the pages.
@@ -536,8 +504,6 @@ def app_summary(spec, lang, prefix):
     privacy = f"{prefix}{spec['privacy_path']}{w.get('privacy_anchor', '')}"
     return (
         '<article>'
-        f'<a class="app-visual" href="{target}" tabindex="-1" aria-hidden="true">'
-        f'{cover_img(spec["cover"], w["cover_alt"], prefix)}</a>'
         f'<h3><a href="{target}">{t(w["heading"])}</a></h3>'
         f'<p>{t(summary["text"])}</p>'
         '<div class="actions">'
@@ -562,7 +528,7 @@ def showcase(spec, lang, prefix):
         alt = typo(lang, spec["photo_alt"][lang].format(product_name(spec, slug, lang)))
         links.append(
             f'<a href="{page}#{slug}"><picture>'
-            f'<source type="image/webp" sizes="(max-width: 56rem) 54vw, 27vw" srcset="{copies}">'
+            f'<source type="image/webp" sizes="(max-width: 600px) 54vw, 220px" srcset="{copies}">'
             f'<img src="{prefix}{jpeg}" width="{width}" height="{height}" '
             f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture></a>'
         )
@@ -581,7 +547,7 @@ def chapter_links(spec, lang):
 
 
 def chapter(key, lang, prefix):
-    """A field on the home page: what we do, where to read more and something to look at."""
+    """A field on the home page: what we do and where to read more."""
     spec, page = C.WORK_PAGES[key], C.PAGES[lang]
     w = spec["pages"][lang]
     t = lambda s: typo(lang, s)  # noqa: E731
@@ -591,52 +557,59 @@ def chapter(key, lang, prefix):
         f'<li><a href="{target}#{anchor}">{t(title)}</a></li>'
         for anchor, title in chapter_links(spec, lang)
     )
-    if "showcase" in spec:
-        visual = showcase(spec, lang, prefix)
-    elif "drawing" in spec:
-        visual = f'<figure class="panel">{inline_svg(spec["drawing"], t(words["alt"]))}</figure>'
-    else:
-        visual = f'<figure class="panel {spec["panel"]}" role="img" aria-label="{esc(t(words["alt"]))}"></figure>'
     return (
-        f'<section id="{page["ids"][key]}" class="chapter {key}">\n'
-        f'<div class="text"><h2><a href="{target}">{t(w["heading"])}</a></h2>'
-        f'<p>{t(words["text"])}</p><ul class="links">{links}</ul></div>\n'
-        f"{visual}\n</section>"
+        f'<tr id="{page["ids"][key]}">'
+        f'<th scope="row"><a href="{target}">{t(w["heading"])}</a></th>'
+        f'<td><p>{t(words["text"])}</p></td><td><ul class="links">{links}</ul></td></tr>'
     )
 
 
-def channel_chapter(lang, prefix):
-    """The YouTube channel, in the last chapter of the home page."""
-    yt = C.YOUTUBE
-    w = yt["pages"][lang]
-    t = lambda s: typo(lang, s)  # noqa: E731
+def directory(lang, prefix):
+    page = C.PAGES[lang]
+    headings = "".join(f'<th scope="col">{typo(lang, label)}</th>' for label in page["columns"])
+    rows = "".join(chapter(key, lang, prefix) for key in C.WORK_PAGES)
+    return (
+        f'<table class="directory"><thead><tr>{headings}</tr></thead>'
+        f'<tbody>{rows}</tbody></table>'
+    )
+
+
+def artwork(lang, prefix):
+    words = C.PAGES[lang]["opening"]
+    knot = inline_svg("trefoil.svg", typo(lang, words["drawing"]))
+    figures = [f'<figure class="knot">{knot}</figure>']
+    for spec in C.WORK_PAGES.values():
+        if "showcase" in spec:
+            figures.append(showcase(spec, lang, prefix))
+            continue
+        label = typo(lang, spec["pages"][lang]["chapter"]["alt"])
+        if "drawing" in spec:
+            figures.append(f'<figure class="diagram">{inline_svg(spec["drawing"], label)}</figure>')
+        else:
+            figures.append(f'<figure class="{spec["panel"]}" role="img" aria-label="{esc(label)}"></figure>')
+    figures.append(channel_art(lang, prefix))
+    return illustrations(lang, "".join(figures), collection=True)
+
+
+def channel_chapter(lang):
+    anchor = C.PAGES[lang]["ids"]["youtube"]
     series = "".join(
-        f"<li><h3>{t(title)}</h3><p>{t(text)}</p></li>" for title, text in w["series"]
+        f"<li><h3>{typo(lang, title)}</h3><p>{typo(lang, text)}</p></li>"
+        for title, text in C.YOUTUBE["pages"][lang]["series"]
     )
-    return (
-        f'<section id="{C.PAGES[lang]["ids"]["youtube"]}" class="chapter youtube">\n'
-        f'<div class="text"><h2>{t(w["title"])}</h2><ul class="series">{series}</ul>'
-        f'<a class="action" {link(yt["url"], "me")}>{ICONS["youtube"]}{t(w["cta"])}</a></div>\n'
-        f'<figure class="panel"><a {link(yt["url"], "me")} tabindex="-1" aria-hidden="true">'
-        f'{cover_img(yt["banner"], w["banner_alt"], prefix)}</a></figure>\n</section>'
-    )
+    return section(anchor, None, youtube_showcase(lang, f'<ul class="series">{series}</ul>'))
 
 
 def opening(lang):
-    """The top of the home page: the fields of YUXA and a knot with one strand for each."""
     page = C.PAGES[lang]
     words = page["opening"]
-    t = lambda s: typo(lang, s)  # noqa: E731
     fields = {
-        key: f'<a class="{key}" href="#{page["ids"][key]}">{name}</a>'
+        key: f'<a href="#{page["ids"][key]}">{name}</a>'
         for key, name in words["fields"].items()
     }
     return (
-        '<div class="opening">\n'
-        f'<div class="text"><h1>{t(words["title"].format(**fields))}</h1>'
-        f'<p class="lead">{t(words["lead"])}</p></div>\n'
-        f'<figure>{inline_svg("trefoil.svg", t(words["drawing"]))}</figure>\n'
-        "</div>"
+        f'<h1 class="cu-heading">{typo(lang, words["title"].format(**fields))}</h1>'
+        f'<p class="lead">{typo(lang, words["lead"])}</p>'
     )
 
 
@@ -646,10 +619,11 @@ def home_page(lang):
     prefix = prefix_of(page["path"])
     body = "\n".join([
         header(lang=lang, prefix=prefix, current="home"),
-        '<main id="main">',
+        '<main id="main" class="cu-main">',
         opening(lang),
-        *(chapter(key, lang, prefix) for key in C.WORK_PAGES),
-        channel_chapter(lang, prefix),
+        directory(lang, prefix),
+        artwork(lang, prefix),
+        channel_chapter(lang),
         contact_section(
             page["ids"]["contact"], t(page["contact_title"]),
             contact_buttons(page, email_label=C.EMAIL),
@@ -759,22 +733,15 @@ def products(spec, lang, prefix, w):
     )
 
 
-VIEWER_BUTTONS = {
-    "close": "M6 6l12 12M18 6 6 18",
-    "prev": "M15 5l-7 7 7 7",
-    "next": "M9 5l7 7-7 7",
-}
-
-
 def viewer(lang, label):
     words = C.PAGES[lang]["viewer"]
     buttons = "".join(
-        f'<button class="{name}" type="button" aria-label="{words[name]}">'
-        f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg></button>'
-        for name, path in VIEWER_BUTTONS.items()
+        f'<button class="{name}" type="button">{words[name]}</button>'
+        for name in ("close", "prev", "next")
     )
     return (
-        f'<dialog class="viewer" aria-label="{esc(label)}">{buttons}'
+        f'<dialog class="viewer" aria-label="{esc(label)}">'
+        f'<div class="cu-bar">{buttons}</div>'
         '<div class="frame"></div>'
         '<p class="caption" aria-live="polite"><span class="text"></span> '
         '<span class="count"></span></p></dialog>'
@@ -806,7 +773,7 @@ def work_page(key, lang):
                 ids["album"],
                 t(w["album_title"]),
                 gallery(spec, lang, prefix, spec["album"]),
-                f'<button type="button" class="btn show-album" hidden>'
+                f'<button type="button" class="cu-button show-album" hidden>'
                 f'{t(w["show_album"].format(len(spec["album"])))}</button>',
                 viewer(lang, w["gallery_title"]),
             )
@@ -827,15 +794,16 @@ def work_page(key, lang):
         sections.append(section(ids["apps"], t(w["apps_title"]), f'<div class="pair apps">{apps}</div>'))
 
     if spec.get("show_youtube"):
-        sections.append(section(None, None, youtube_showcase(lang, prefix)))
+        details = illustrations(lang, channel_art(lang, prefix))
+        description = f'<p>{t(C.YOUTUBE["pages"][lang]["lead"])}</p>'
+        sections.append(section(None, None, youtube_showcase(lang, description + details)))
 
     if spec.get("show_kasik_callout") and "kasik_callout" in w:
         kc = w["kasik_callout"]
         kasik_href = f"{prefix}{route_path('kasik', lang)}"
         callout = (
-            f'<img class="app-icon" src="{prefix}{C.KASIK_APP["icon"]}" width="60" height="60" alt="" loading="lazy">'
-            f'<div><h2>{t(kc["title"])}</h2><p>{t(kc["text"])}</p>'
-            f'<a class="action" href="{kasik_href}">{t(kc["link"])}</a></div>'
+            f'<h2>{t(kc["title"])}</h2><p>{t(kc["text"])}</p>'
+            f'<a class="action" href="{kasik_href}">{t(kc["link"])}</a>'
         )
         sections.append(section(None, None, callout, cls="related-app"))
 
@@ -847,13 +815,11 @@ def work_page(key, lang):
     ))
     body = "\n".join([
         header(lang=lang, prefix=prefix, current=key),
-        '<main id="main">',
-        '<div class="wrap intro"><div>',
-        f'<p class="author">{person["name"]}</p>',
-        f'<h1>{t(w["heading"])}</h1>',
+        '<main id="main" class="cu-main">',
+        f'<div class="cu-heading"><h1>{t(w["heading"])}</h1>'
+        f'<span class="author">{person["name"]}</span></div>',
         f'<p class="lead">{t(w["lead"])}</p>',
         contact_buttons(page, email_label=page["cta_email"], **buttons),
-        f'</div><div class="drawing" aria-hidden="true"><span class="{spec["ornament"]}"></span></div></div>',
         *sections,
         "</main>",
         footer(lang=lang, prefix=prefix, current=key),
@@ -905,27 +871,25 @@ def studio_body(spec, lang, page, w, prefix):
     )
     support = (
         '<div class="buttons">'
-        f'<a class="btn primary" href="{mailto(w["mail_subject"], spec["support_email"])}">'
+        f'<a href="{mailto(w["mail_subject"], spec["support_email"])}">'
         f'{spec["support_email"]}</a>'
     )
     if C.WHATSAPP_LINK:
-        support += f'<a class="btn" {link(C.WHATSAPP_LINK)}>{page["cta_whatsapp"]}</a>'
+        support += f'<a {link(C.WHATSAPP_LINK)}>{page["cta_whatsapp"]}</a>'
     support += "</div>"
 
     return "\n".join([
         header(lang=lang, prefix=prefix, current=key),
-        '<main id="main">',
-        '<div class="wrap">'
-        '<div class="app-intro"><div>'
-        f'<h1>{t(w["heading"])}</h1>'
+        '<main id="main" class="cu-main">',
+        f'<h1 class="cu-heading">{t(w["heading"])}</h1>'
         f'<p class="lead">{t(w["lead"])}</p>'
         f'<p>{t(w["status"])}</p>'
         '<div class="buttons">'
-        f'<a class="btn primary" href="#{ids["contact"]}">{t(w["cta_contact"])}</a>'
-        f'<a class="btn" href="{privacy_href}">{t(w["cta_privacy"])}</a>'
-        '</div></div>'
-        f'{cover_img(spec["cover"], w["cover_alt"], prefix, eager=True)}</div>'
-        f'<dl class="specs">{specs}</dl></div>',
+        f'<a href="#{ids["contact"]}">{t(w["cta_contact"])}</a>'
+        f'<a href="{privacy_href}">{t(w["cta_privacy"])}</a>'
+        '</div>',
+        illustrations(lang, cover_img(spec["cover"], w["cover_alt"], prefix)),
+        f'<dl class="specs">{specs}</dl>',
         section(ids["features"], t(w["features_title"]), service_groups(w["pillars"], t)),
         section(
             ids["exports"], t(w["exports_title"]),
@@ -955,20 +919,19 @@ def rhythm_body(spec, lang, page, w, prefix):
     )
     return "\n".join([
         header(lang=lang, prefix=prefix, current=spec["key"]),
-        '<main id="main">',
-        '<div class="wrap app-intro"><div>'
-        f'<p class="platform">{t(w["platform"])}</p>'
-        f'<h1>{t(w["heading"])}</h1>'
+        '<main id="main" class="cu-main">',
+        f'<div class="cu-heading"><h1>{t(w["heading"])}</h1>'
+        f'<span class="platform">{t(w["platform"])}</span></div>',
         f'<p class="lead">{t(w["lead"])}</p>'
         '<div class="buttons">'
-        f'<a class="btn primary" href="#{ids["features"]}"><span>{t(w["free"])}</span></a>'
-        f'<a class="btn" href="#usta"><span>{t(w["usta"])}</span></a>'
-        '</div></div>'
-        '<figure class="rhythm-sample">'
-        f'{cover_img(spec["cover"], w["cover_alt"], prefix, eager=True)}'
+        f'<a href="#{ids["features"]}"><span>{t(w["free"])}</span></a>'
+        f'<a href="#usta"><span>{t(w["usta"])}</span></a>'
+        '</div>',
+        illustrations(lang, cover_img(spec["cover"], w["cover_alt"], prefix)),
+        '<figure class="rhythm-sample">',
         f'<figcaption id="sample">{t(w["sample"])}</figcaption>'
         f'<audio controls preload="none" aria-labelledby="sample" src="{prefix}{spec["audio"]}"></audio>'
-        '</figure></div>',
+        '</figure>',
         section(ids["features"], t(w["free"]), f'<div class="columns">{features}</div>'),
         section(
             "usta", t(w["usta"]),
@@ -976,8 +939,8 @@ def rhythm_body(spec, lang, page, w, prefix):
             f'<p>{t(w["extras"])}</p>',
             f'<p>{t(w["mic"])}</p>',
             '<div class="buttons">'
-            f'<a class="btn" href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["summary"]["privacy_link"])}</a>'
-            f'<a class="btn" href="{prefix}{C.RITIM_TERMS["path"]}" hreflang="tr">{t(w["terms_link"])}</a>'
+            f'<a href="{prefix}{spec["privacy_path"]}" hreflang="tr">{t(w["summary"]["privacy_link"])}</a>'
+            f'<a href="{prefix}{C.RITIM_TERMS["path"]}" hreflang="tr">{t(w["terms_link"])}</a>'
             '</div>',
         ),
         contact_section(
@@ -1041,19 +1004,16 @@ def rhythm_policy_page(policy, related):
     app_path = route_path("ritim", "tr")
     body = "\n".join([
         header(lang="tr", prefix=prefix, current=None),
-        '<main id="main">',
-        '<div class="hero"><div class="wrap">',
-        '<div class="app-hero-title">'
-        f'<img class="app-icon" src="{prefix}{app["icon"]}" width="60" height="60" alt="">'
-        f'<div><a class="subheading" href="{prefix}{app_path}">Ritim Kaşık</a>'
-        f'<h1>{policy["heading"]}</h1></div></div>',
+        '<main id="main" class="cu-main">',
+        f'<div class="cu-heading"><h1>{policy["heading"]}</h1>'
+        f'<a href="{prefix}{app_path}">Ritim Kaşık</a></div>',
         '<div class="policy-meta">'
         f'<span>Son güncelleme: {policy["updated"]}</span>'
-        f'<code>{app["package_id"]}</code>'
+        f'<span>{app["package_id"]}</span>'
         f'<a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div>',
         f'<a href="{prefix}{related["path"]}">{related["heading"]}</a>',
         policy_clauses(policy["sections"], "h2"),
-        '</div></div></main>',
+        '</main>',
         footer(lang="tr", prefix=prefix, current=None),
     ])
     return document(
@@ -1075,16 +1035,15 @@ def privacy_page():
     def policy_block(block_id, block_lang, data):
         return (
             f'<section id="{block_id}" lang="{block_lang}" class="policy-lang">'
-            '<div class="wrap">'
             f'<h2>{data["heading"]}</h2>'
             f'{policy_clauses(data["sections"], "h3")}'
-            "</div></section>"
+            "</section>"
         )
 
     meta_bar = (
         '<div class="policy-meta">'
-        f'<span><strong>Effective Date / Yürürlük:</strong> <code>{p["effective_date"]}</code></span>'
-        f'<span><strong>Package ID:</strong> <code>{p["package_id"]}</code></span>'
+        f'<span><strong>Effective Date / Yürürlük:</strong> {p["effective_date"]}</span>'
+        f'<span><strong>Package ID:</strong> {p["package_id"]}</span>'
         f'<span><strong>Contact / İletişim:</strong> '
         f'<a href="mailto:{p["contact_email"]}">{p["contact_email"]}</a></span>'
         "</div>"
@@ -1092,22 +1051,16 @@ def privacy_page():
 
     body = "\n".join([
         header(lang="tr", prefix=prefix, current=None),
-        '<main id="main">',
-        '<div class="hero">'
-        '<div class="wrap">'
-        '<div class="app-hero-title">'
-        f'<img class="app-icon" src="{prefix}{C.KASIK_APP["icon"]}" width="60" height="60" alt="" decoding="async">'
-        '<div>'
-        '<p class="subheading">Konya Spoon Studio / Konya Kaşığı Atölyesi</p>'
-        '<h1>Privacy Policy / Gizlilik Politikası</h1>'
-        "</div></div>"
+        '<main id="main" class="cu-main">',
+        '<div class="cu-heading"><h1>Privacy Policy / Gizlilik Politikası</h1>'
+        '<span>Konya Spoon Studio / Konya Kaşığı Atölyesi</span></div>'
         f"{meta_bar}"
         '<div class="buttons">'
-        f'<a class="btn primary" href="#english"><span>English</span></a>'
-        f'<a class="btn" href="#turkce"><span>Türkçe</span></a>'
-        f'<a class="btn" href="{prefix}{route_path("kasik", "tr")}"><span>Konya Kaşığı Atölyesi</span></a>'
-        f'<a class="btn" href="{prefix}{route_path("kasik", "en")}"><span>Konya Spoon Studio (EN)</span></a>'
-        "</div></div></div>",
+        f'<a href="#english"><span>English</span></a>'
+        f'<a href="#turkce"><span>Türkçe</span></a>'
+        f'<a href="{prefix}{route_path("kasik", "tr")}"><span>Konya Kaşığı Atölyesi</span></a>'
+        f'<a href="{prefix}{route_path("kasik", "en")}"><span>Konya Spoon Studio (EN)</span></a>'
+        "</div>",
         policy_block("english", "en", p["english"]),
         policy_block("turkce", "tr", p["turkish"]),
         "</main>",
@@ -1157,17 +1110,16 @@ def not_found_page():
     page = C.PAGES["tr"]
     body = "\n".join([
         header(lang="tr", prefix="/", current=None),
-        '<main id="main"><div class="hero">'
-        '<div class="wrap">',
+        '<main id="main" class="cu-main">',
         '<p class="subheading">404</p>',
         "<h1>Sayfa bulunamadı.</h1>",
         '<p class="lead"><span lang="en">Page not found.</span> '
         '<span lang="fr">Page introuvable.</span></p>',
         '<div class="buttons">'
-        f'<a class="btn primary" href="/"><span>Ana sayfa</span></a>'
-        f'<a class="btn" href="/en/"><span>Home</span></a>'
-        f'<a class="btn" href="/fr/"><span>Accueil</span></a>'
-        "</div></div></div></main>",
+        f'<a href="/"><span>Ana sayfa</span></a>'
+        f'<a href="/en/"><span>Home</span></a>'
+        f'<a href="/fr/"><span>Accueil</span></a>'
+        "</div></main>",
         footer(lang="tr", prefix="/", current=None),
     ])
     return document(

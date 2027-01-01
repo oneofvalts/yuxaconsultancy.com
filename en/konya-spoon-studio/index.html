@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="page-app">
+<html lang="en" class="classic-ui page-app">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,25 +23,24 @@
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222524">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191919">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("yuxa-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="preload" href="../../assets/fonts/Go-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/Go-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/Tinos-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.css?v=e439fa69">
-<script src="../../assets/symbols.js?v=378fc10f" defer></script>
+<link rel="stylesheet" href="../../assets/classic-ui.css?v=76525e96">
+<link rel="stylesheet" href="../../assets/style.css?v=55de4575">
+<script src="../../assets/symbols.js?v=b4b0e007" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://yuxaconsultancy.com/en/konya-spoon-studio/", "url": "https://yuxaconsultancy.com/en/konya-spoon-studio/", "name": "3D spoon design with Konya Spoon Studio for Android", "description": "Offline 3D CAD/CAM for traditional Konya spoons on Android. Create full-size PDF drawings, STL meshes and DXF templates from one model.", "inLanguage": "en", "isPartOf": {"@id": "https://yuxaconsultancy.com/#website"}, "primaryImageOfPage": "https://yuxaconsultancy.com/assets/og-kasik.png", "about": {"@id": "https://yuxaconsultancy.com/konya-kasigi/#app"}}, {"@type": "SoftwareApplication", "@id": "https://yuxaconsultancy.com/konya-kasigi/#app", "name": "Konya Spoon Studio", "alternateName": ["Konya Spoon Studio", "Konya Kaşığı Atölyesi"], "applicationCategory": "DesignApplication", "operatingSystem": "Android", "identifier": "com.goofysalamander.kasik", "description": "Offline 3D CAD/CAM for traditional Konya spoons on Android. Create full-size PDF drawings, STL meshes and DXF templates from one model.", "url": "https://yuxaconsultancy.com/en/konya-spoon-studio/", "inLanguage": ["tr", "en"], "publisher": {"@id": "https://yuxaconsultancy.com/#organisation"}}, {"@type": "ProfessionalService", "@id": "https://yuxaconsultancy.com/#organisation", "name": "YUXA Consultancy", "url": "https://yuxaconsultancy.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yuxaconsultancy.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Computer science", "item": "https://yuxaconsultancy.com/en/computer-science/"}, {"@type": "ListItem", "position": 3, "name": "Konya Spoon Studio", "item": "https://yuxaconsultancy.com/en/konya-spoon-studio/"}]}]}</script>
 </head>
 <body>
+<div class="cu-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap">
-<a class="wordmark" href="../../en/" aria-label="YUXA Consultancy">YUXA<span> Consultancy</span></a>
-<button class="menu-toggle" type="button" aria-label="Main menu" aria-controls="navigation" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="navigation" class="sections" aria-label="Main menu"><a href="../../en/maths/">Maths</a><a href="../../en/computer-science/" aria-current="true">Computer science</a><a href="../../en/art/">Art</a><a href="#contact">Contact</a></nav>
-</div></header><script>
+<header class="site cu-bar">
+<a href="../../en/">YUXA Consultancy</a>
+<button class="menu-toggle cu-push" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+<nav id="navigation" class="cu-row" aria-label="Main menu"><a href="../../en/maths/">Maths</a><a href="../../en/computer-science/" aria-current="true">Computer science</a><a href="../../en/art/">Art</a><a href="#contact">Contact</a></nav>
+</header><script>
 (() => {
   // With no script the links are shown in the normal flow.
   const menu = document.querySelector(".menu-toggle");
@@ -64,35 +63,40 @@
   });
 })();
 </script>
-<main id="main">
-<div class="wrap"><div class="app-intro"><div><h1>Konya Spoon Studio</h1><p class="lead">Design a traditional Konya spoon on your Android phone or tablet. Adjust the handle and bowl dimensions to update the drawings and the 3D model together.</p><p>We’re developing the app for release as a paid download on Google Play.</p><div class="buttons"><a class="btn primary" href="#contact">Contact us</a><a class="btn" href="../../konya-kasigi/privacy/#english">Privacy policy</a></div></div><img src="../../assets/kasik-cover.svg" width="600" height="400" alt="A Konya spoon drawn from above and from the side, with its tangent triangles and egg curves." decoding="async" fetchpriority="high"></div><dl class="specs"><div><dt>Parametric controls</dt><dd>69</dd></div><div><dt>Real-time 3D viewport</dt><dd>OpenGL ES 3.0</dd></div><div><dt>PDF, STL, DXF, PNG, JSON</dt><dd>5 formats</dd></div><div><dt>No internet, no tracking</dt><dd>0 permissions</dd></div></dl></div>
-<section id="features"><div class="wrap">
+<main id="main" class="cu-main">
+<h1 class="cu-heading">Konya Spoon Studio</h1><p class="lead">Design a traditional Konya spoon on your Android phone or tablet. Adjust the handle and bowl dimensions to update the drawings and the 3D model together.</p><p>We’re developing the app for release as a paid download on Google Play.</p><div class="buttons"><a href="#contact">Contact us</a><a href="../../konya-kasigi/privacy/#english">Privacy policy</a></div>
+<details class="illustrations"><summary><span>Show illustration</span><span>Hide illustration</span></summary><div class="plate"><img src="../../assets/kasik-cover.svg" width="600" height="400" alt="A Konya spoon drawn from above and from the side, with its tangent triangles and egg curves." decoding="async" loading="lazy"></div></details>
+<dl class="specs"><div><dt>Parametric controls</dt><dd>69</dd></div><div><dt>Real-time 3D viewport</dt><dd>OpenGL ES 3.0</dd></div><div><dt>PDF, STL, DXF, PNG, JSON</dt><dd>5 formats</dd></div><div><dt>No internet, no tracking</dt><dd>0 permissions</dd></div></dl>
+<section id="features">
 <h2>Designing a spoon</h2>
 <article class="service"><div><h3>Bowl and handle</h3><p>As you change the dimensions, the app calculates the volume of wood, the capacity of the bowl and the spoon’s centre of gravity.</p></div><div class="features"><div><h4>Two-egg model</h4><p>Two Hügelschäffer eggs define the inside and outside of the bowl. Set their spacing by hand in mode A or let mode B fit the bowl to the neck peak (l₂).</p></div><div><h4>Traditional bowl</h4><p>This model (f₂) has a constant rim width and a superelliptic outer profile. The 3D view shows the keel and the thinnest part of the wall.</p></div><div><h4>Symmetry</h4><p>Shape the two halves independently. Move the tip of the handle or bowl away from the centre line to make an asymmetric spoon.</p></div><div><h4>Profile curves</h4><p>Use tangent triangles to adjust concave and convex curves. Preview the rough outline of the blank for the band saw.</p></div></div></article><article class="service"><div><h3>Drawings and model</h3><p>Edit the plan and side views or work directly on the 3D model.</p></div><div class="features"><div><h4>Viewing the spoon</h4><p>Choose from seven camera angles, including a view along the rim. Rotate the spoon about its long axis and inspect the boxwood grain, wireframe or centre section.</p></div><div><h4>3D editing</h4><p>Drag control points from the plan and side drawings on the spoon’s surface to change its shape.</p></div><div><h4>2D drawing</h4><p>Zoom from 50% to 4000%. Enter exact dimensions or use the 10 mm grid. The editor marks areas that fall outside machining limits.</p></div><div><h4>Phones and tablets</h4><p>Adjust the split view on phones or use several panels on tablets. The app includes Konya presets, a local library, 50 levels of undo, light and dark themes and a choice of English or Turkish.</p></div></div></article>
-</div></section>
-<section id="exports"><div class="wrap">
+</section>
+<section id="exports">
 <h2>Export formats</h2>
 <p>Save the files to your device or share them directly from the app.</p><dl class="formats"><div><dt>PDF</dt><dd><h3>Full-size technical drawing</h3><p>Two A4 pages show the plan and side views, six cross sections, centre of gravity and dimensions. A 25 mm reference line lets you check the print scale.</p></dd></div><div><dt>STL</dt><dd><h3>3D mesh</h3><p>A closed triangle mesh in binary STL, in millimetres for CNC milling and 3D printing. The model sits on the Z = 0 plane.</p></dd></div><div><dt>DXF</dt><dd><h3>Cutting template</h3><p>An R12 ASCII file with plan and side outlines on separate layers for band saws, pantographs and 2D CAM.</p></dd></div><div><dt>PNG</dt><dd><h3>Reference images</h3><p>The current 3D view at 1920 x 1200 pixels and a reference sheet with six orthographic views.</p></dd></div><div><dt>JSON</dt><dd><h3>Design file</h3><p>Saves dimensions and settings so you can edit the model again or share it.</p></dd></div></dl>
-</div></section>
-<section id="privacy"><div class="wrap">
+</section>
+<section id="privacy">
 <h2>Privacy</h2>
 <p>The app works offline without internet permission. It requires no account, contains no ads or trackers and keeps your designs on your device.</p>
 <a class="action" href="../../konya-kasigi/privacy/#english">Privacy policy</a>
-</div></section>
-<section id="contact" class="contact"><div class="wrap">
+</section>
+<section id="contact" class="contact">
 
-<div><h2>Support and enquiries</h2><p>Write to us about the release or how to use the app in your workshop.</p></div>
-<div><div class="buttons"><a class="btn primary" href="mailto:goofysalamandersoftware@gmail.com?subject=Konya%20Spoon%20Studio%20enquiry">goofysalamandersoftware@gmail.com</a><a class="btn" href="https://wa.me/message/E5OQUKF24TRFM1" target="_blank" rel="noopener">WhatsApp</a></div><a class="back-link" href="../../en/computer-science/#apps">All apps</a></div>
-</div></section>
+<div class="section-bar"><h2>Support and enquiries</h2><a class="back-link" href="../../en/computer-science/#apps">All apps</a></div>
+<p>Write to us about the release or how to use the app in your workshop.</p>
+<div class="buttons"><a href="mailto:goofysalamandersoftware@gmail.com?subject=Konya%20Spoon%20Studio%20enquiry">goofysalamandersoftware@gmail.com</a><a href="https://wa.me/message/E5OQUKF24TRFM1" target="_blank" rel="noopener">WhatsApp</a></div>
+</section>
 </main>
-<footer class="site"><div class="wrap"><p class="copyright">© 2026 YUXA Consultancy</p><ul class="social"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58a2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg><span>YouTube</span></a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4v10.2a3.8 3.8 0 1 1-3-3.7"/><path d="M14.5 4c.9 2.4 2.7 4 5 4.3"/></svg><span>TikTok</span></a></li></ul><div class="settings"><nav class="langs" aria-label="Dil, Language, Langue"><a href="../../konya-kasigi/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/konya-spoon-studio/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../../fr/konya-spoon-studio/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="theme-toggle" hidden aria-label="Switch between dark and light theme" title="Switch between dark and light theme"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.2 8.2 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg></button></div></div></footer><script>
+<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul><div class="settings cu-row cu-push"><nav class="langs cu-row" aria-label="Dil, Language, Langue"><a href="../../konya-kasigi/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="../../en/konya-spoon-studio/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../../fr/konya-spoon-studio/" hreflang="fr" lang="fr" title="Français">FR</a></nav><button type="button" class="motion-toggle" hidden data-pause="Pause symbols" data-resume="Resume symbols">Pause symbols</button><button type="button" class="theme-toggle" hidden data-dark="Dark mode" data-light="Light mode"></button></div></footer><script>
 // The initial theme is applied in the head before the first paint.
 (() => {
   const root = document.documentElement;
   const system = matchMedia("(prefers-color-scheme: dark)");
   const toggle = document.querySelector(".theme-toggle");
   const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
-  const sync = () => toggle.setAttribute("aria-pressed", String(dark()));
+  const sync = () => {
+    toggle.textContent = dark() ? toggle.dataset.light : toggle.dataset.dark;
+  };
   toggle.hidden = false;
   sync();
   system.addEventListener("change", sync);
@@ -105,5 +109,6 @@
   });
 })();
 </script>
+</div>
 </body>
 </html>
