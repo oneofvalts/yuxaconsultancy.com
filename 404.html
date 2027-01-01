@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" class="classic-ui">
+<html lang="tr" class="classic-ui page-error">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,9 +55,47 @@
 <main id="main" class="cu-main">
 <p class="subheading">404</p>
 <h1>Sayfa bulunamadı.</h1>
-<p class="lead"><span lang="en">Page not found.</span> <span lang="fr">Page introuvable.</span></p>
 </main>
-<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer>
+<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer><script>
+// build.py supplies the localised routes or navigation for this page.
+(routes => {
+  function followLanguage() {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const language = preferences.map(tag => tag.toLowerCase().split("-")[0])
+      .find(code => Object.hasOwn(routes, code)) || "tr";
+    const route = routes[language];
+
+    // Shared policy and error pages have a single URL.
+    if (route.navigation) {
+      const header = document.querySelector("header.site");
+      const nav = header.querySelector("nav");
+      header.lang = language;
+      header.querySelector("a").href = route.home;
+      header.querySelector("button").textContent = route.menu;
+      nav.setAttribute("aria-label", route.label);
+      document.querySelector(".skip").textContent = route.skip;
+      nav.querySelectorAll("a").forEach((link, i) => {
+        const [name, href] = route.navigation[i];
+        link.textContent = name;
+        link.href = href;
+      });
+      if (route.error) {
+        document.documentElement.lang = language;
+        document.title = route.error;
+        document.querySelector("main h1").textContent = route.error;
+      }
+      return;
+    }
+
+    if (language === document.documentElement.lang) return;
+    const id = location.hash.slice(1);
+    const hash = Object.hasOwn(route.anchors, id) ? "#" + route.anchors[id] : location.hash;
+    location.replace(route.path + location.search + hash);
+  }
+  followLanguage();
+  addEventListener("languagechange", followLanguage);
+})
+({"tr": {"home": "/", "menu": "Menü", "label": "Ana menü", "skip": "İçeriğe geç", "navigation": [["Matematik", "/matematik/"], ["Bilgisayar bilimleri", "/bilgisayar-bilimleri/"], ["Sanat", "/sanat/"], ["İletişim", "/#iletisim"]], "error": "Sayfa bulunamadı."}, "en": {"home": "/en/", "menu": "Menu", "label": "Main menu", "skip": "Skip to content", "navigation": [["Maths", "/en/maths/"], ["Computer science", "/en/computer-science/"], ["Art", "/en/art/"], ["Contact", "/en/#contact"]], "error": "Page not found."}, "fr": {"home": "/fr/", "menu": "Menu", "label": "Menu principal", "skip": "Aller au contenu", "navigation": [["Maths", "/fr/maths/"], ["Informatique", "/fr/informatique/"], ["Art", "/fr/art/"], ["Contact", "/fr/#contact"]], "error": "Page introuvable."}});</script>
 </div>
 </body>
 </html>

@@ -152,7 +152,29 @@ def inline_script(name):
     return f"<script>\n{source}</script>"
 
 
-def locale_script(pages, lang, prefix):
+def shared_navigation(prefix, error):
+    """Localise the navigation without replacing the text of a policy."""
+    messages = {"tr": "Sayfa bulunamadı.", "en": "Page not found.", "fr": "Page introuvable."}
+    routes = {}
+    for code, page in C.PAGES.items():
+        home = prefix + page["path"]
+        routes[code] = {
+            "home": home, "menu": page["menu"], "label": page["nav_label"], "skip": page["skip"],
+            "navigation": [
+                (name, prefix + route_path(key, code) if key in C.WORK_PAGES else home + "#" + page["ids"][key])
+                for key, name in page["nav"]
+            ],
+            "error": messages[code] if error else None,
+        }
+    return locale_script(routes)
+
+
+def locale_script(routes):
+    script = (ROOT / "assets/locale.js").read_text(encoding="utf-8")
+    return f'<script>\n{script}({json.dumps(routes, ensure_ascii=False)});</script>'
+
+
+def translated_routes(pages, lang, prefix):
     """Map the current page and its translated anchors to all browser languages."""
     source = pages[lang]
     routes = {}
@@ -164,8 +186,7 @@ def locale_script(pages, lang, prefix):
             "path": prefix + page["path"] or "./",
             "anchors": {k: v for k, v in fragments.items() if k != v},
         }
-    script = (ROOT / "assets/locale.js").read_text(encoding="utf-8")
-    return f'<script>\n{script}({json.dumps(routes, ensure_ascii=False)});</script>'
+    return locale_script(routes)
 
 
 def document(
@@ -195,7 +216,9 @@ def document(
         f'<meta name="description" content="{esc(description)}">',
     ]
     if translations:
-        head.append(locale_script(translations, lang, prefix))
+        head.append(translated_routes(translations, lang, prefix))
+    else:
+        body += shared_navigation(prefix, error=page_class == "page-error")
     if not index:
         head.append('<meta name="robots" content="noindex">')
     if canonical:
@@ -831,7 +854,7 @@ def studio_body(spec, lang, page, w, prefix):
             lead=t(w["contact_lead"]),
         ),
         "</main>",
-        footer(lang, channel=spec.get("show_youtube")),
+        footer(lang),
     ])
 
 
@@ -1030,8 +1053,6 @@ def not_found_page():
         '<main id="main" class="cu-main">',
         '<p class="subheading">404</p>',
         "<h1>Sayfa bulunamadı.</h1>",
-        '<p class="lead"><span lang="en">Page not found.</span> '
-        '<span lang="fr">Page introuvable.</span></p>',
         "</main>",
         footer("tr"),
     ])
@@ -1044,6 +1065,7 @@ def not_found_page():
         locale="tr_TR",
         body=body,
         index=False,
+        page_class="page-error",
     )
 
 

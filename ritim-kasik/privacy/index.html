@@ -60,7 +60,46 @@
 <a href="../../ritim-kasik/terms/">Kullanım Koşulları</a>
 <div class="policy-clauses"><article class="policy-clause"><h2>1. Cihazda kullanılan bilgiler</h2><p>Ritim Kaşık’ta kaşık çalmak, ritim çalışmak ve hazır ezgilere eşlik etmek için internet bağlantısı gerekmez. Akort ve sahne tercihlerinizi cihazınızda saklarız.</p><p>Usta ile mikrofon analizini başlattığınızda mikrofon izni isteriz. Ses, nota ve tempo tahmini için cihazınızda işlenir. Mikrofon sesini kayda eklemeyiz veya geliştiriciye göndermeyiz. İzni Android ayarlarından kaldırabilirsiniz.</p><p>Telefondan seçtiğiniz parçayı cihazınızda çözümleriz. Sahne kaydı, kaşık seslerini ve varsa çalan altyapıyı içerir. Son kayıt uygulamanın geçici depolama alanında tutulur. Yeni kayıt öncekinin yerini alır.</p><p>MP3 dışa aktarımında dosya uygulamaya ve desteklenen cihazlarda Müzik klasörüne kaydedilir. Uygulama içindeki kopyayı stüdyodan, ortak klasördekini dosya yöneticinizden silebilirsiniz. Paylaşmayı seçerseniz dosya seçtiğiniz uygulamaya aktarılır.</p></article><article class="policy-clause"><h2>2. Google Play ve Usta satın alımı</h2><p>Google Play, Usta için tek seferlik ödemeyi işler. Uygulama kart bilgilerinizi almaz. Fiyatı göstermek, tamamlanan işlemi onaylamak ve satın alımı geri yüklemek için Google Play ile iletişim kurar. Ürün, işlem kimliği ve satın alma durumu bu kontrollerde kullanılır. Uygulama, çevrimdışı kullanım için cihazınızda Usta erişiminin onaylandığını belirten bir işaret tutar. Uygulama verilerini temizlemek bu işareti kaldırır. Aynı Google Play hesabıyla erişimi geri yükleyebilirsiniz. Google hizmetleri hakkında bilgi için <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a> sayfasını inceleyin.</p></article><article class="policy-clause"><h2>3. Müzik hizmetleri</h2><p>YouTube veya Spotify’ı açtığınızda, arama ve bağlantı bilgileriniz ilgili hizmete iletilebilir. Mini oynatıcılar internet bağlantısını ve tarayıcı depolama alanını kullanabilir. Spotify’ın cihazınızda paylaştığı parça bilgileri uygulamada gösterilebilir. Bu hizmetlerin veri uygulamaları için Google ve <a href="https://www.spotify.com/tr/legal/privacy-policy/">Spotify</a> gizlilik politikalarına bakabilirsiniz.</p></article><article class="policy-clause"><h2>4. İletişim</h2><p>Gizlilik politikamızla ilgili sorularınız için Google Play mağaza sayfasındaki geliştirici iletişim adresinden bize ulaşabilirsiniz.</p></article></div>
 </main>
-<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer>
+<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer><script>
+// build.py supplies the localised routes or navigation for this page.
+(routes => {
+  function followLanguage() {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const language = preferences.map(tag => tag.toLowerCase().split("-")[0])
+      .find(code => Object.hasOwn(routes, code)) || "tr";
+    const route = routes[language];
+
+    // Shared policy and error pages have a single URL.
+    if (route.navigation) {
+      const header = document.querySelector("header.site");
+      const nav = header.querySelector("nav");
+      header.lang = language;
+      header.querySelector("a").href = route.home;
+      header.querySelector("button").textContent = route.menu;
+      nav.setAttribute("aria-label", route.label);
+      document.querySelector(".skip").textContent = route.skip;
+      nav.querySelectorAll("a").forEach((link, i) => {
+        const [name, href] = route.navigation[i];
+        link.textContent = name;
+        link.href = href;
+      });
+      if (route.error) {
+        document.documentElement.lang = language;
+        document.title = route.error;
+        document.querySelector("main h1").textContent = route.error;
+      }
+      return;
+    }
+
+    if (language === document.documentElement.lang) return;
+    const id = location.hash.slice(1);
+    const hash = Object.hasOwn(route.anchors, id) ? "#" + route.anchors[id] : location.hash;
+    location.replace(route.path + location.search + hash);
+  }
+  followLanguage();
+  addEventListener("languagechange", followLanguage);
+})
+({"tr": {"home": "../../", "menu": "Menü", "label": "Ana menü", "skip": "İçeriğe geç", "navigation": [["Matematik", "../../matematik/"], ["Bilgisayar bilimleri", "../../bilgisayar-bilimleri/"], ["Sanat", "../../sanat/"], ["İletişim", "../../#iletisim"]], "error": null}, "en": {"home": "../../en/", "menu": "Menu", "label": "Main menu", "skip": "Skip to content", "navigation": [["Maths", "../../en/maths/"], ["Computer science", "../../en/computer-science/"], ["Art", "../../en/art/"], ["Contact", "../../en/#contact"]], "error": null}, "fr": {"home": "../../fr/", "menu": "Menu", "label": "Menu principal", "skip": "Aller au contenu", "navigation": [["Maths", "../../fr/maths/"], ["Informatique", "../../fr/informatique/"], ["Art", "../../fr/art/"], ["Contact", "../../fr/#contact"]], "error": null}});</script>
 </div>
 </body>
 </html>

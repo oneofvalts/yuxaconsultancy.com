@@ -60,7 +60,46 @@
 <a href="../../ritim-kasik/privacy/">Gizlilik Politikası</a>
 <div class="policy-clauses"><article class="policy-clause"><h2>1. Uygulamanın kapsamı</h2><p>Bu koşullar, YUXA Consultancy’nin sunduğu Ritim Kaşık Android uygulamasını kullanırken geçerlidir. Kaşık çalabilir, akordu elle yapabilir, ritim çalışabilir ve hazır ezgilere eşlik edebilirsiniz. Bu özellikler, sahne kaydı ve son kaydınızı dinleme ücretsizdir.</p></article><article class="policy-clause"><h2>2. Usta satın alımı ve erişim</h2><p>Usta, mikrofonla nota ve tempo analizi yapmanızı, telefonunuzdan parça eklemenizi ve kaydınızı MP3 olarak dışa aktarmanızı sağlar. Google Play, onay ekranında gördüğünüz tutarı bir kez tahsil eder. Abonelik veya otomatik yenileme yoktur.</p><p>Google Play satın alımın tamamlandığını doğruladığında Usta açılır. Ödeme beklemedeyken bu özellikler açılmaz. Uygulamayı yeniden kurduğunuzda satın alımı yaptığınız Google Play hesabını kullanın. Erişim otomatik olarak açılmazsa internete bağlanıp Usta ekranında “Satın alımı geri yükle” seçeneğine dokunun.</p></article><article class="policy-clause"><h2>3. Geri ödeme ve tüketici hakları</h2><p>Geri ödeme talebinizi bize iletebilir veya <a href="https://support.google.com/googleplay/answer/2479637?hl=tr">Google Play’in geri ödeme sayfasındaki</a> adımları izleyebilirsiniz. Google Play satın alıma bağlı erişimi kaldırırsa uygulama bunu doğruladığında Usta özellikleri kapanır. Ücretsiz özellikleri kullanmaya ve daha önce dışa aktardığınız MP3 dosyalarını paylaşmaya devam edebilirsiniz.</p><p>Bu koşullar, tüketici olarak kanundan doğan haklarınızı ve yetkili mercilere başvurma hakkınızı sınırlamaz.</p></article><article class="policy-clause"><h2>4. Kayıtlarınızı saklama</h2><p>Uygulama son sahne kaydını cihazınızda geçici olarak tutar. Her yeni kayıt öncekinin yerini alır. Bir kaydı saklamak istiyorsanız yeni bir kayıt başlatmadan önce Usta ile MP3 olarak dışa aktarın. Uygulamayı kaldırmadan veya verilerini silmeden önce saklamak istediğiniz dosyaları uygulama dışında yedekleyin. Satın alımı geri yüklemek silinen kayıtları geri getirmez.</p></article><article class="policy-clause"><h2>5. Uygulama ve müzik üzerindeki haklar</h2><p>Uygulamayı cihazınızda müzik yapmak ve kayıt almak için kullanabilirsiniz. Bu kullanım izni, uygulamanın kendisini veya içindeki ses örneklerini ayrı dosyalar olarak yeniden dağıtma hakkı vermez. Kanunun izin verdiği kullanımlar saklıdır.</p><p>Kendi icranız üzerindeki haklarınız sizde kalır. Bir parçayı uygulamaya eklemek veya bir ezgiye eşlik etmek, o müziği yayımlama hakkını kendiliğinden vermez. Kaydınızı paylaşmadan önce kullandığınız müzik için gerekli izinlere sahip olduğunuzdan emin olun.</p></article><article class="policy-clause"><h2>6. Mikrofon ve diğer müzik hizmetleri</h2><p>Mikrofonla analiz için izniniz gerekir. Uygulama nota ve tempoyu tahmin eder. Ortam gürültüsü ve cihazınızın mikrofonu sonucu etkileyebilir. Mikrofon sesi sahne kaydına eklenmez.</p><p>YouTube veya Spotify’ı açtığınızda ilgili hizmetin kullanım koşulları geçerlidir. Usta satın alımı bu hizmetlere abonelik veya bu hizmetlerdeki müziği kaydetme izni sağlamaz.</p></article><article class="policy-clause"><h2>7. İletişim</h2><p>Bu koşullar, satın alım veya kayıtlarınızla ilgili sorularınız için contact@yuxaconsultancy.com adresinden bize yazabilirsiniz. Ödeme desteği isterken kart bilgilerinizi veya şifrenizi göndermeyin.</p></article></div>
 </main>
-<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer>
+<footer class="site cu-row"><span class="copyright">© 2026 YUXA Consultancy</span><ul class="social cu-row cu-push"><li><a href="https://www.youtube.com/@yuxamatematik" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://www.instagram.com/yuxaconsultancy/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.tiktok.com/@yuxa.consultancy" target="_blank" rel="noopener me">TikTok</a></li></ul></footer><script>
+// build.py supplies the localised routes or navigation for this page.
+(routes => {
+  function followLanguage() {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const language = preferences.map(tag => tag.toLowerCase().split("-")[0])
+      .find(code => Object.hasOwn(routes, code)) || "tr";
+    const route = routes[language];
+
+    // Shared policy and error pages have a single URL.
+    if (route.navigation) {
+      const header = document.querySelector("header.site");
+      const nav = header.querySelector("nav");
+      header.lang = language;
+      header.querySelector("a").href = route.home;
+      header.querySelector("button").textContent = route.menu;
+      nav.setAttribute("aria-label", route.label);
+      document.querySelector(".skip").textContent = route.skip;
+      nav.querySelectorAll("a").forEach((link, i) => {
+        const [name, href] = route.navigation[i];
+        link.textContent = name;
+        link.href = href;
+      });
+      if (route.error) {
+        document.documentElement.lang = language;
+        document.title = route.error;
+        document.querySelector("main h1").textContent = route.error;
+      }
+      return;
+    }
+
+    if (language === document.documentElement.lang) return;
+    const id = location.hash.slice(1);
+    const hash = Object.hasOwn(route.anchors, id) ? "#" + route.anchors[id] : location.hash;
+    location.replace(route.path + location.search + hash);
+  }
+  followLanguage();
+  addEventListener("languagechange", followLanguage);
+})
+({"tr": {"home": "../../", "menu": "Menü", "label": "Ana menü", "skip": "İçeriğe geç", "navigation": [["Matematik", "../../matematik/"], ["Bilgisayar bilimleri", "../../bilgisayar-bilimleri/"], ["Sanat", "../../sanat/"], ["İletişim", "../../#iletisim"]], "error": null}, "en": {"home": "../../en/", "menu": "Menu", "label": "Main menu", "skip": "Skip to content", "navigation": [["Maths", "../../en/maths/"], ["Computer science", "../../en/computer-science/"], ["Art", "../../en/art/"], ["Contact", "../../en/#contact"]], "error": null}, "fr": {"home": "../../fr/", "menu": "Menu", "label": "Menu principal", "skip": "Aller au contenu", "navigation": [["Maths", "../../fr/maths/"], ["Informatique", "../../fr/informatique/"], ["Art", "../../fr/art/"], ["Contact", "../../fr/#contact"]], "error": null}});</script>
 </div>
 </body>
 </html>
